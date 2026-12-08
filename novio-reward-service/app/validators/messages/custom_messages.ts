@@ -1,0 +1,15 @@
+// app/validators/custom_messages.ts
+import { SimpleMessagesProvider } from '@vinejs/vine';
+
+/**
+ * Global messages provider translated into clean, generic terminology.
+ */
+export const customMessages = new SimpleMessagesProvider({
+  required: 'The {{ field }} field is mandatory.',
+  string: 'The {{ field }} field must be a valid text string.',
+  email: 'Please provide a valid email address.',
+  fixedLength: 'The {{ field }} must be exactly {{ expectedLength }} characters long.',
+  confirmed: 'The {{ field }} confirmation does not match.',
+  minLength: 'The {{ field }} must contain at least {{ min }} characters.',
+  unique: 'This {{ field }} has already been taken.',
+});

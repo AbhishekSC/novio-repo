@@ -1,0 +1,5 @@
+import {{ model }}Service from 'App/Services/{{ model }}Service';
+
+export default class {{ model }}Controller {
+
+}

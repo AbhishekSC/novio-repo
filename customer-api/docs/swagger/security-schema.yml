@@ -1,0 +1,30 @@
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-KEY
+    AdminAuth:
+      type: http
+      scheme: bearer
+    ClevertapWebhookAuth:
+      type: apiKey
+      in: header
+      name: authorization
+    OnArrivalJwtAuth:
+      type: http
+      scheme: bearer
+      description: OnArrival JWT token with organizationId and organizationCode
+    OnArrivalApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-KEY
+      description: OnArrival API key for server-to-server authentication
+    OnArrivalWebhookAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+      description: OnArrival webhook authentication using API key validation only

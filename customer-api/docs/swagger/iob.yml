@@ -1,0 +1,928 @@
+paths:
+  /customer/v1/iob/accept-tnc:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Accept Terms and Conditions
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_PAN_SCREEN
+
+  /customer/v1/iob/pan-details:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Get PAN details
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pan:
+                    type: string
+                    example: ABCDE1234F
+                  birthDate:
+                    type: string
+                    example: 1990-01-01
+                  fullName:
+                    type: string
+                    example: John Doe
+                  isPanVerified:
+                    type: boolean
+                    example: true
+
+  /customer/v1/iob/store-pan-details:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Store PAN details
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pan:
+                  type: string
+                  example: ABCDE1234F
+                fullName:
+                  type: string
+                  example: John Doe
+                birthDate:
+                  type: string
+                  example: 1990-01-01
+              required:
+                - pan
+                - fullName
+                - birthDate
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_AADHAAR_SCREEN
+
+  /customer/v1/iob/request-aadhaar-otp:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Request Aadhaar OTP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                aadhaar:
+                  type: string
+                  example: 123456789012
+              required:
+                - aadhaar
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_VERIFY_AADHAAR_OTP_SCREEN
+
+  /customer/v1/iob/verify-aadhaar-otp:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Verify Aadhaar OTP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                otp:
+                  type: string
+                  example: 123456
+              required:
+                - otp
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_FD_AMOUNT_SCREEN
+
+  /customer/v1/iob/select-fd-amount:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Select FD amount
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fdAmount:
+                  type: number
+                  example: 10000
+              required:
+                - fdAmount
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_BANK_ACCOUNT_SCREEN
+
+  /customer/v1/iob/verify-bank-account:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Verify bank account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                accountHolderName:
+                  type: string
+                  example: John Doe
+                accountNumber:
+                  type: string
+                  example: 1234567890
+                ifscCode:
+                  type: string
+                  example: SBIN0001234
+              required:
+                - accountHolderName
+                - accountNumber
+                - ifscCode
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+
+  /customer/v1/iob/create-razorpay-order:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Create Razorpay order
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  orderId:
+                    type: string
+                    example: order_ABC123XYZ
+                  amount:
+                    type: number
+                    example: 10000
+                  currency:
+                    type: string
+                    example: INR
+
+  /customer/v1/iob/verify-payment:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Verify payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                orderId:
+                  type: string
+                paymentId:
+                  type: string
+                signature:
+                  type: string
+              required:
+                - orderId
+                - paymentId
+                - signature
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: SUCCESS
+                  screen:
+                    type: string
+                    example: IOB_PERSONAL_INFO_SCREEN
+
+  /customer/v1/iob/check-payment-status:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Check payment status
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: SUCCESS
+                  transactionId:
+                    type: number
+                    example: 12345
+                  screen:
+                    type: string
+                    example: IOB_PERSONAL_INFO_SCREEN
+
+  /customer/v1/iob/personal-information:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Get personal information
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  email:
+                    type: string
+                    example: john@example.com
+                  maritalStatus:
+                    type: string
+                    example: MARRIED
+                  spouseName:
+                    type: string
+                    example: Jane Doe
+                  gender:
+                    type: string
+                    example: MALE
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Store personal information
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: john@example.com
+                maritalStatus:
+                  type: string
+                  example: MARRIED
+                spouseName:
+                  type: string
+                  example: Jane Doe
+                gender:
+                  type: string
+                  example: MALE
+              required:
+                - email
+                - maritalStatus
+                - gender
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_EMPLOYMENT_SCREEN
+
+  /customer/v1/iob/employment-details:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Get employment details
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  employmentType:
+                    type: string
+                    example: SALARIED
+                  monthlySalary:
+                    type: number
+                    example: 50000
+                  annualIncome:
+                    type: number
+                    example: 600000
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Store employment details
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                employmentType:
+                  type: string
+                  example: SALARIED
+                monthlySalary:
+                  type: number
+                  example: 50000
+                annualIncome:
+                  type: number
+                  example: 600000
+              required:
+                - employmentType
+                - monthlySalary
+                - annualIncome
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_ADDITIONAL_INFO_SCREEN
+
+  /customer/v1/iob/additional-information:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Get additional information
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fatherName:
+                    type: string
+                    example: John Doe Sr
+                  motherName:
+                    type: string
+                    example: Jane Doe
+                  highestQualification:
+                    type: string
+                    example: GRADUATE
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Store additional information
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fatherName:
+                  type: string
+                  example: John Doe Sr
+                motherName:
+                  type: string
+                  example: Jane Doe
+                highestQualification:
+                  type: string
+                  example: GRADUATE
+              required:
+                - fatherName
+                - motherName
+                - highestQualification
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_RELIGION_SCREEN
+
+  /customer/v1/iob/religion:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Get religion
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  religion:
+                    type: string
+                    example: HINDU
+
+  /customer/v1/iob/select-religion:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Store religion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                religion:
+                  type: string
+                  example: HINDU
+              required:
+                - religion
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_SOCIAL_STATUS_SCREEN
+
+  /customer/v1/iob/social-status:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Get social status
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  socialStatus:
+                    type: string
+                    example: GENERAL
+
+  /customer/v1/iob/select-social-status:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Store social status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                socialStatus:
+                  type: string
+                  example: GENERAL
+              required:
+                - socialStatus
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_ADDRESS_SCREEN
+
+  /customer/v1/iob/address-details:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Get address details
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  permanentAddress:
+                    type: object
+                  communicationAddress:
+                    type: object
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Store address details
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                permanentAddress:
+                  type: object
+                  properties:
+                    addressLine1:
+                      type: string
+                      example: 123 Main Street
+                    addressLine2:
+                      type: string
+                      example: Apartment 4B
+                    city:
+                      type: string
+                      example: Mumbai
+                    state:
+                      type: string
+                      example: Maharashtra
+                    pincode:
+                      type: string
+                      example: 400001
+                communicationAddress:
+                  type: object
+                  properties:
+                    addressLine1:
+                      type: string
+                      example: 456 Park Avenue
+                    addressLine2:
+                      type: string
+                      example: Building C
+                    city:
+                      type: string
+                      example: Delhi
+                    state:
+                      type: string
+                      example: Delhi
+                    pincode:
+                      type: string
+                      example: 110001
+              required:
+                - permanentAddress
+                - communicationAddress
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_SUMMARY_SCREEN
+
+  /customer/v1/iob/customer-summary:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Get customer summary
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /customer/v1/iob/submit-summary:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Submit customer summary
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_NOMINEE_SCREEN
+
+  /customer/v1/iob/nominee-details:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Get nominee details
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  nomineeFullName:
+                    type: string
+                    example: John Doe Jr
+                  nomineeBirthDate:
+                    type: string
+                    example: 2000-01-01
+                  relationshipWithNominee:
+                    type: string
+                    example: SON
+                  nomineeAddress:
+                    type: object
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Store nominee details
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nomineeFullName:
+                  type: string
+                  example: John Doe Jr
+                nomineeBirthDate:
+                  type: string
+                  example: 2000-01-01
+                relationshipWithNominee:
+                  type: string
+                  example: SON
+                nomineeAddress:
+                  type: object
+                  properties:
+                    addressLine1:
+                      type: string
+                      example: 789 Garden Road
+                    addressLine2:
+                      type: string
+                      example: Sector 5
+                    city:
+                      type: string
+                      example: Bangalore
+                    state:
+                      type: string
+                      example: Karnataka
+                    pincode:
+                      type: string
+                      example: 560001
+              required:
+                - nomineeFullName
+                - nomineeBirthDate
+                - relationshipWithNominee
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_NAME_ON_CARD_SCREEN
+
+  /customer/v1/iob/name-on-card:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Get name on card
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  nameOnCard:
+                    type: string
+                    example: JOHN DOE
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Store name on card
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nameOnCard:
+                  type: string
+                  example: JOHN DOE
+              required:
+                - nameOnCard
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_CHECK_SCREEN
+
+  /customer/v1/iob/check-screen:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Check current screen
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  screen:
+                    type: string
+                    example: IOB_PERSONAL_INFO_SCREEN
+
+  /customer/v1/iob/initiate-vkyc:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Initiate VKYC
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  vkycUrl:
+                    type: string
+                    example: https://vkyc.iob.in/session/abc123xyz
+
+  /customer/v1/iob/lender-master-data:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Get lender master data
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+          description: Type of master data
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /customer/v1/iob/iob-master-data:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - IOB
+      summary: Get IOB master data
+      parameters:
+        - name: type
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [state, city, pincode]
+          description: Type of master data (state, city, pincode)
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array

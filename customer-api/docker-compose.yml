@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  consumer-api:
+    build:
+      context: .
+      dockerfile: ./Dockerfile-node
+      target: dependencies
+    env_file:
+      - .env
+    image: ${PROJECT_NAME}-node
+    container_name: ${PROJECT_NAME}-node-${NODE_ENV}
+    command: dumb-init node ace serve --watch
+    environment:
+      WAIT_HOSTS: ${CREDILIO_PROJECT_NAME}-postgres-${NODE_ENV}:5432
+    ports:
+      - ${PORT}:${PORT}
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: 5
+    networks:
+      - credilio-services
+
+networks:
+  credilio-services:
+    external: true
+    name: credilio-services

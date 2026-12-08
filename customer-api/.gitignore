@@ -1,0 +1,14 @@
+node_modules
+build
+coverage
+.vscode
+.DS_STORE
+.env
+tmp
+.data
+certificates
+ace-manifest.json
+*-gcp-key.json
+logs
+vendor-libraries
+newrelic_agent.log

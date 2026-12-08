@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": [
+    "ace.js",
+    "adonisrc.ts",
+    "consumer.ts",
+    "app/**/*.ts",
+    "commands/**/*.ts",
+    "config/**/*.ts",
+    "contracts/**/*.ts",
+    "database/**/*.ts",
+    "providers/**/*.ts",
+    "start/**/*.ts",
+    "tests/**/*.ts"
+  ],
+  "exclude": ["node_modules", "build", "coverage", "tmp", ".adonisjs", ".scannerwork"]
+}

@@ -1,0 +1,7 @@
+.adonisjs/
+node_modules/
+build/
+.data/
+.env
+.env.*
+newrelic_agent.log

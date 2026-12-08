@@ -1,0 +1,5 @@
+
+
+*/5 * * * *   cd /usr/src/app/build && /usr/local/bin/node ace notification:retry >> /opt/cron-logs/notification-retry.log 2>&1
+
+# */10 * * * *   cd /usr/src/app/build && /usr/local/bin/node ace consumer:retry >> /opt/cron-logs/consumer-retry.log 2>&1

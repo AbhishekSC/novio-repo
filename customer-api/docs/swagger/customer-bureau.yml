@@ -1,0 +1,323 @@
+paths:
+  /customer/v1/bureau/report-details:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - customer bureau
+      summary: Get Details from bureau report
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  action:
+                    screen: BUREAU_SCORE
+                  bureau_band_details:
+                    poor:
+                      min: 300
+                      max: 579
+                      color: E90082
+                      description: Maintain your excellent score with timely payments, low credit utilization,
+                        and limited new accounts.
+                      description_color: 4DDEA9
+                      insights:
+                        - icon: ''
+                          title: Rebuilding Your Credit Journey
+                          body: You're embarking on a credit-rebuilding process, demonstrating a willingness
+                            to take control of your financial situation.
+                        - icon: ''
+                          title: Prioritize Debt Repayment
+                          body: Focus on addressing outstanding debts and delinquent payments to demonstrate
+                            a commitment to responsible credit management.
+                        - icon: ''
+                          title: Practice Prudent Credit Habits
+                          body: Make timely payments, keep credit utilization low, and consider seeking
+                            professional guidance to establish a solid credit history.
+                    fair:
+                      min: 580
+                      max: 669
+                      color: BF0086
+                      description: Strive for excellence with consistent on-time payments and low credit
+                        utilization.
+                      description_color: 4DDEA9
+                      insights:
+                        - icon: ''
+                          title: Taking Steps to Improve Credit
+                          body: You're on the path to credit improvement, demonstrating a commitment to
+                            responsible financial management.
+                        - icon: ''
+                          title: Lay the Foundation for Better Credit
+                          body: Address outstanding debts, reduce credit card usage, and consider seeking
+                            professional guidance to rebuild your credit score.
+                        - icon: ''
+                          title: Maintain Consistent Credit Habits
+                          body: Make timely payments, keep credit utilization low, and limit new credit
+                            inquiries to continue improving your credit standing.
+                    good:
+                      min: 670
+                      max: 739
+                      color: 7B167E
+                      description: Demonstrate creditworthiness by paying all bills on time, even the
+                        small ones.
+                      description_color: 4DDEA9
+                      insights:
+                        - icon: ''
+                          title: Responsible Credit Practices
+                          body: You're a reliable borrower, demonstrating responsible credit management
+                            through consistent payments and balanced usage.
+                        - icon: ''
+                          title: Enjoy Credit Benefits
+                          body: Your good credit score qualifies you for favorable interest rates, competitive
+                            loan terms, and a variety of financial products.
+                        - icon: ''
+                          title: Strive for Credit Excellence
+                          body: Further enhance your credit standing by making timely payments, keeping
+                            credit utilization low, and approaching new credit applications judiciously.
+                    very_good:
+                      min: 740
+                      max: 799
+                      color: 006FBC
+                      description: Limit credit usage to below 30% to show responsible spending habits.
+                      description_color: 4DDEA9
+                      insights:
+                        - icon: ''
+                          title: Credit Champion
+                          body: You're a highly responsible borrower, consistently managing your credit
+                            with utmost care.
+                        - icon: ''
+                          title: Unlock Financial Advantages
+                          body: Your excellent credit score opens doors to lower interest rates, favourable
+                            loan terms, and a wide range of financial products.
+                        - icon: ''
+                          title: Continue Wise Credit Management
+                          body: Maintain your excellent credit standing by making timely payments, keeping
+                            credit utilization low, and limiting new credit inquiries.
+                    exceptional:
+                      min: 800
+                      max: 900
+                      color: '004694'
+                      description: Focus on credit repair with on-time payments, limited credit usage,
+                        and debt reduction.
+                      description_color: 4DDEA9
+                      insights:
+                        - icon: ''
+                          title: Financially Elite
+                          body: You're a credit superstar, consistently demonstrating exceptional financial
+                            responsibility.
+                        - icon: ''
+                          title: Reap the Rewards
+                          body: Your impeccable credit score grants access to the most favorable loan
+                            terms, interest rates, and financial opportunities.
+                        - icon: ''
+                          title: Preserve Your Excellence
+                          body: Maintain your stellar credit history by making timely payments, keeping
+                            credit utilization low, and approaching new credit applications with caution.
+                  bureau_score_data:
+                    value: 886
+                    change: 0
+                    display_color: '004694'
+                    description: Focus on credit repair with on-time payments, limited credit usage,
+                      and debt reduction.
+                    description_color: 4DDEA9
+                    last_updated_date: '2023-12-06T19:55:31.226+05:30'
+                    insights:
+                      - icon: ''
+                        title: Financially Elite
+                        body: You're a credit superstar, consistently demonstrating exceptional financial
+                          responsibility.
+                      - icon: ''
+                        title: Reap the Rewards
+                        body: Your impeccable credit score grants access to the most favorable loan terms,
+                          interest rates, and financial opportunities.
+                      - icon: ''
+                        title: Preserve Your Excellence
+                        body: Maintain your stellar credit history by making timely payments, keeping
+                          credit utilization low, and approaching new credit applications with caution.
+                  credit_factor_data:
+                    on_time_payment:
+                      data: 97
+                      value: 97 %
+                      range: Good
+                    credit_utilization:
+                      data: 0
+                      value: 0 %
+                      range: Excellent
+                    credit_age:
+                      data: P10Y11M25.85583037037037D
+                      value: 10 years
+                      range: Excellent
+                    total_account_count:
+                      data: 3
+                      value: 3
+                      range: Good
+                    credit_enquiries:
+                      data: '1'
+                      value: '1'
+                      range: Excellent
+
+  /customer/v1/bureau/report/refresh:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - customer bureau
+      summary: Refresh customer bureau report
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: ''
+                  data:
+                    action:
+                      screen: BUREAU_SCORE
+                    bureau_band_details:
+                      poor:
+                        min: 300
+                        max: 579
+                        color: E90082
+                        description: Maintain your excellent score with timely payments, low credit utilization,
+                          and limited new accounts.
+                        description_color: 4DDEA9
+                        insights:
+                          - icon: ''
+                            title: Rebuilding Your Credit Journey
+                            body: You're embarking on a credit-rebuilding process, demonstrating a willingness
+                              to take control of your financial situation.
+                          - icon: ''
+                            title: Prioritize Debt Repayment
+                            body: Focus on addressing outstanding debts and delinquent payments to demonstrate
+                              a commitment to responsible credit management.
+                          - icon: ''
+                            title: Practice Prudent Credit Habits
+                            body: Make timely payments, keep credit utilization low, and consider seeking
+                              professional guidance to establish a solid credit history.
+                      fair:
+                        min: 580
+                        max: 669
+                        color: BF0086
+                        description: Strive for excellence with consistent on-time payments and low credit
+                          utilization.
+                        description_color: 4DDEA9
+                        insights:
+                          - icon: ''
+                            title: Taking Steps to Improve Credit
+                            body: You're on the path to credit improvement, demonstrating a commitment to
+                              responsible financial management.
+                          - icon: ''
+                            title: Lay the Foundation for Better Credit
+                            body: Address outstanding debts, reduce credit card usage, and consider seeking
+                              professional guidance to rebuild your credit score.
+                          - icon: ''
+                            title: Maintain Consistent Credit Habits
+                            body: Make timely payments, keep credit utilization low, and limit new credit
+                              inquiries to continue improving your credit standing.
+                      good:
+                        min: 670
+                        max: 739
+                        color: 7B167E
+                        description: Demonstrate creditworthiness by paying all bills on time, even the
+                          small ones.
+                        description_color: 4DDEA9
+                        insights:
+                          - icon: ''
+                            title: Responsible Credit Practices
+                            body: You're a reliable borrower, demonstrating responsible credit management
+                              through consistent payments and balanced usage.
+                          - icon: ''
+                            title: Enjoy Credit Benefits
+                            body: Your good credit score qualifies you for favorable interest rates, competitive
+                              loan terms, and a variety of financial products.
+                          - icon: ''
+                            title: Strive for Credit Excellence
+                            body: Further enhance your credit standing by making timely payments, keeping
+                              credit utilization low, and approaching new credit applications judiciously.
+                      very_good:
+                        min: 740
+                        max: 799
+                        color: 006FBC
+                        description: Limit credit usage to below 30% to show responsible spending habits.
+                        description_color: 4DDEA9
+                        insights:
+                          - icon: ''
+                            title: Credit Champion
+                            body: You're a highly responsible borrower, consistently managing your credit
+                              with utmost care.
+                          - icon: ''
+                            title: Unlock Financial Advantages
+                            body: Your excellent credit score opens doors to lower interest rates, favourable
+                              loan terms, and a wide range of financial products.
+                          - icon: ''
+                            title: Continue Wise Credit Management
+                            body: Maintain your excellent credit standing by making timely payments, keeping
+                              credit utilization low, and limiting new credit inquiries.
+                      exceptional:
+                        min: 800
+                        max: 900
+                        color: '004694'
+                        description: Focus on credit repair with on-time payments, limited credit usage,
+                          and debt reduction.
+                        description_color: 4DDEA9
+                        insights:
+                          - icon: ''
+                            title: Financially Elite
+                            body: You're a credit superstar, consistently demonstrating exceptional financial
+                              responsibility.
+                          - icon: ''
+                            title: Reap the Rewards
+                            body: Your impeccable credit score grants access to the most favorable loan
+                              terms, interest rates, and financial opportunities.
+                          - icon: ''
+                            title: Preserve Your Excellence
+                            body: Maintain your stellar credit history by making timely payments, keeping
+                              credit utilization low, and approaching new credit applications with caution.
+                    bureau_score_data:
+                      value: 886
+                      change: 0
+                      display_color: '004694'
+                      description: Focus on credit repair with on-time payments, limited credit usage,
+                        and debt reduction.
+                      description_color: 4DDEA9
+                      last_updated_date: '2023-12-06T19:55:31.226+05:30'
+                      insights:
+                        - icon: ''
+                          title: Financially Elite
+                          body: You're a credit superstar, consistently demonstrating exceptional financial
+                            responsibility.
+                        - icon: ''
+                          title: Reap the Rewards
+                          body: Your impeccable credit score grants access to the most favorable loan terms,
+                            interest rates, and financial opportunities.
+                        - icon: ''
+                          title: Preserve Your Excellence
+                          body: Maintain your stellar credit history by making timely payments, keeping
+                            credit utilization low, and approaching new credit applications with caution.
+                    credit_factor_data:
+                    on_time_payment:
+                      data: 97
+                      value: 97 %
+                      range: Good
+                    credit_utilization:
+                      data: 0
+                      value: 0 %
+                      range: Excellent
+                    credit_age:
+                      data: P10Y11M25.85583037037037D
+                      value: 10 years
+                      range: Excellent
+                    total_account_count:
+                      data: 3
+                      value: 3
+                      range: Good
+                    credit_enquiries:
+                      data: '1'
+                      value: '1'
+                      range: Excellent

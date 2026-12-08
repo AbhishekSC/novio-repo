@@ -1,0 +1,105 @@
+/customer/v1/masters/lenders:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Masters
+    summary: Get All Lenders
+    requestBody:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              term:
+                type: string
+                example: axis
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                example:
+                  - id: AMEX
+                    name: American Express
+                    short_name: AMEX
+                    is_active: true
+                    icon: https://cdn.credilio.in/static/lenders/logo/amex-icon.svg
+                  - id: AU_BANK
+                    name: AU Bank
+                    short_name: AU
+                    is_active: true
+                    icon: https://cdn.credilio.in/static/lenders/logo/au-bank-icon.svg
+
+/customer/v1/masters/card-variants:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Masters
+    summary: Get Credit Card Variants
+    requestBody:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              term:
+                type: string
+                example: axis
+              lenderId:
+                type: string
+                example: AXIS
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                example:
+                  - id: AMEX_001
+                    lender_id: AMEX
+                    name: American Express SmartEarn Credit Card
+                    image: https://cdn.credilio.in/static/credit-card/amex/smart-earn.png
+                    savings: Upto 8.3% p.a
+                    is_active: true
+                  - id: AU_001
+                    lender_id: AU_BANK
+                    name: AU Bank Altura Credit Card
+                    image: https://cdn.credilio.in/static/credit-card/au-bank/altura.png
+                    savings: Upto 8.3% p.a
+                    is_active: true
+
+/customer/v1/masters/card-networks:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Masters
+    summary: fetch customer cards Network list
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                  example:
+                    - id: AMEX
+                      name: American Express
+                      image: https://cdn.credilio.in/static/lenders/logo/amex-icon.svg
+                    - id: RUPAY
+                      name: RuPay
+                      image: https://cdn.credilio.in/static/lenders/logo/zest-icon.svg

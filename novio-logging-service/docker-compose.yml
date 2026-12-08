@@ -1,0 +1,48 @@
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: ${PROJECT_NAME}-clickhouse-${NODE_ENV}
+    ports:
+      - 8123:8123
+      - 9000:9000
+    volumes:
+      - ./.data/clickhouse:/var/lib/clickhouse:delegated
+    environment:
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: 5
+
+  sonarqube:
+    image: sonarqube:community
+    container_name: ${PROJECT_NAME}-sonarqube-${NODE_ENV}
+    ports:
+      - 9001:9000
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: 'true'
+    volumes:
+      - ./.data/sonarqube/data:/opt/sonarqube/data
+      - ./.data/sonarqube/logs:/opt/sonarqube/logs
+      - ./.data/sonarqube/extensions:/opt/sonarqube/extensions
+    restart: unless-stopped
+
+  sonar-scanner:
+    image: sonarsource/sonar-scanner-cli:latest
+    container_name: ${PROJECT_NAME}-sonar-scanner-${NODE_ENV}
+    depends_on:
+      - sonarqube
+    volumes:
+      - ./:/usr/src
+    working_dir: /usr/src
+    environment:
+      SONAR_HOST_URL: http://sonarqube:9000
+      SONAR_LOGIN: your_sonar_token

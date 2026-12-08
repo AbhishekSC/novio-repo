@@ -1,0 +1,1675 @@
+{
+	"info": {
+		"name": "novio-reward-service \u2014 End-to-End",
+		"description": "Full HTTP surface of novio-reward-service (/reward/v1/*). Internal-only API, auth via x-api-key. Run folders top-to-bottom for a realistic end-to-end pass; requests that create state auto-capture ids into collection variables for the next request.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "apikey",
+		"apikey": [
+			{
+				"key": "key",
+				"value": "x-api-key",
+				"type": "string"
+			},
+			{
+				"key": "value",
+				"value": "{{api_key}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3333"
+		},
+		{
+			"key": "api_key",
+			"value": "REPLACE_WITH_REWARD_SERVICE_API_KEY"
+		},
+		{
+			"key": "customer_id",
+			"value": "123456"
+		},
+		{
+			"key": "voucher_id",
+			"value": "REPLACE_WITH_A_REAL_VOUCHER_ID"
+		},
+		{
+			"key": "rewards_transaction_id",
+			"value": ""
+		},
+		{
+			"key": "customer_reward_id",
+			"value": ""
+		},
+		{
+			"key": "order_id",
+			"value": ""
+		},
+		{
+			"key": "onarrival_webhook_api_key",
+			"value": "REPLACE_WITH_ON_ARRIVAL_WEBHOOK_SECRET"
+		},
+		{
+			"key": "onarrival_jwt_token",
+			"value": "REPLACE_WITH_A_SIGNED_ONARRIVAL_JWT"
+		},
+		{
+			"key": "booking_id",
+			"value": "REPLACE_WITH_A_REAL_BOOKING_TRANSACTION_ID"
+		},
+		{
+			"key": "on_arrival_order_id",
+			"value": "REPLACE_WITH_A_REAL_ONARRIVAL_ORDER_ID"
+		},
+		{
+			"key": "utr",
+			"value": "REPLACE_WITH_A_REAL_UTR"
+		},
+		{
+			"key": "customer_code",
+			"value": "REPLACE_WITH_A_REAL_CUSTOMER_CODE"
+		},
+		{
+			"key": "airpay_transaction_id",
+			"value": "REPLACE_WITH_A_REAL_NUMERIC_GATEWAY_TRANSACTION_ID"
+		}
+	],
+	"item": [
+		{
+			"name": "0. Health Check",
+			"item": [
+				{
+					"name": "Ping",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "1. Reads (Balance & History)",
+			"item": [
+				{
+					"name": "Get Combined Balance",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/customers/{{customer_id}}/balance",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"customers",
+								"{{customer_id}}",
+								"balance"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Monthly Earned (current month)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/customers/{{customer_id}}/monthly-earned?month=current",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"customers",
+								"{{customer_id}}",
+								"monthly-earned"
+							],
+							"query": [
+								{
+									"key": "month",
+									"value": "current"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Current Month Coin Spent",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/customers/{{customer_id}}/current-month-coin-spent",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"customers",
+								"{{customer_id}}",
+								"current-month-coin-spent"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Transaction History",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/transaction/history?page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"transaction",
+								"history"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						},
+						"header": [
+							{
+								"key": "X-Customer-Id",
+								"value": "{{customer_id}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "Has Rewards Summary Bucket",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/customers/{{customer_id}}/has-rewards-summary-bucket?source=TRAVEL_PROMO_COINS",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"customers",
+								"{{customer_id}}",
+								"has-rewards-summary-bucket"
+							],
+							"query": [
+								{
+									"key": "source",
+									"value": "TRAVEL_PROMO_COINS"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Wallet Details (full composed screen)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/wallet/details?appVersion=2.0.0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"wallet",
+								"details"
+							],
+							"query": [
+								{
+									"key": "appVersion",
+									"value": "2.0.0"
+								}
+							]
+						},
+						"description": "Full wallet/home-screen composition \u2014 balance, voucher categories, card tier, header banner, tier-upgrade banner. Migrated from novio-api's CustomerWalletService.getCustomerWalletDetails.",
+						"header": [
+							{
+								"key": "X-Customer-Id",
+								"value": "{{customer_id}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "Get Discovery (Guest) Wallet Details",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/discovery-wallet-details?appVersion=2.0.0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"discovery-wallet-details"
+							],
+							"query": [
+								{
+									"key": "appVersion",
+									"value": "2.0.0"
+								}
+							]
+						},
+						"description": "Guest/logged-out user variant \u2014 static promo-coin balance, no customerId needed."
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Voucher Catalog & Purchase Prep",
+			"item": [
+				{
+					"name": "List Voucher Catalog",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/vouchers?customerId={{customer_id}}&page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"vouchers"
+							],
+							"query": [
+								{
+									"key": "customerId",
+									"value": "{{customer_id}}"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Voucher Details",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/voucher/details/{{voucher_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"voucher",
+								"details",
+								"{{voucher_id}}"
+							]
+						},
+						"header": [
+							{
+								"key": "X-Customer-Id",
+								"value": "{{customer_id}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "Prepare Purchase (eligibility check)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerId\": {{customer_id}},\n  \"voucherId\": \"{{voucher_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reward/v1/vouchers/purchase/prepare",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"vouchers",
+								"purchase",
+								"prepare"
+							]
+						}
+					}
+				},
+				{
+					"name": "Initiate Purchase (full orchestration: prepare + hold + payment-gateway)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/reward/v1/vouchers/purchase/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"vouchers",
+								"purchase",
+								"initiate"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerId\": \"{{customer_id}}\",\n  \"voucherId\": \"Amazon_Fresh_QC_1_500\",\n  \"appVersion\": \"5.0.0\"\n}"
+						},
+						"description": "New (purchase-flow migration): replaces customer-api's old purchaseRewardsVoucher() for mobile traffic once Kong routes it here. Resolves voucher + eligibility locally, creates the coin hold locally, then bridges to customer-api's /reward/v1/payment/initiate (new endpoint there) for the actual Airpay/PayU call \u2014 Payment stays owned by customer-api. Response shape matches the pre-migration contract exactly (chmod, action.screen, etc.) \u2014 verified field-for-field this session."
+					}
+				},
+				{
+					"name": "Get Rewards Listing (catalog + banners + coinSummary)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/list?page=1&limit=10&appVersion=2.0.0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"list"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "appVersion",
+									"value": "2.0.0"
+								}
+							]
+						},
+						"description": "Full catalog-listing composition \u2014 catalog rows + listing banners (bridged from novio-api's shared OfferBanner CMS) + coinSummary. Migrated from novio-api's RewardsService.getAllRewards/getAllRewardsV2.",
+						"header": [
+							{
+								"key": "X-Customer-Id",
+								"value": "{{customer_id}}"
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Burn Lifecycle \u2014 Voucher Purchase (initiate -> complete)",
+			"item": [
+				{
+					"name": "Initiate Hold (VOUCHER_PURCHASE)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('status 201', () => pm.response.to.have.status(201));",
+									"const body = pm.response.json();",
+									"pm.environment.set('rewards_transaction_id', body.id ?? body.rewardsTransactionId);",
+									"console.log('Captured rewards_transaction_id:', pm.environment.get('rewards_transaction_id'));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerId\": {{customer_id}},\n  \"coins\": 50,\n  \"voucherId\": \"{{voucher_id}}\",\n  \"orderId\": \"test-order-{{$timestamp}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"initiate"
+							]
+						}
+					}
+				},
+				{
+					"name": "Check Status (expect HELD)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"status"
+							]
+						}
+					}
+				},
+				{
+					"name": "Complete (hold -> spent, COMPLETED)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('status 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/complete",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"complete"
+							]
+						}
+					}
+				},
+				{
+					"name": "Check Status (expect COMPLETED)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"status"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Burn Lifecycle \u2014 Cancel a Hold (alternate path)",
+			"item": [
+				{
+					"name": "Initiate Hold (for cancel test)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const body = pm.response.json();",
+									"pm.environment.set('rewards_transaction_id', body.id ?? body.rewardsTransactionId);"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerId\": {{customer_id}},\n  \"coins\": 50,\n  \"voucherId\": \"{{voucher_id}}\",\n  \"orderId\": \"test-order-cancel-{{$timestamp}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"initiate"
+							]
+						}
+					}
+				},
+				{
+					"name": "Cancel Hold (payment declined simulation)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"isReprocess\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/cancel",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"cancel"
+							]
+						}
+					}
+				},
+				{
+					"name": "Check Status (expect CANCELLED, coins released)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"status"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Burn Lifecycle \u2014 OnArrival (initiate -> convert -> complete)",
+			"item": [
+				{
+					"name": "Initiate Hold (FLIGHT_BOOKING)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const body = pm.response.json();",
+									"pm.environment.set('rewards_transaction_id', body.id ?? body.rewardsTransactionId);"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerId\": {{customer_id}},\n  \"coins\": 100,\n  \"orderId\": \"flight-order-{{$timestamp}}\",\n  \"purpose\": \"FLIGHT_BOOKING\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"initiate"
+							]
+						}
+					}
+				},
+				{
+					"name": "Convert Hold to Spent (payment success stage)",
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/convert-hold-to-spent",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"convert-hold-to-spent"
+							]
+						}
+					}
+				},
+				{
+					"name": "Complete (airline confirmed booking, bank-sync fires)",
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/complete",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"complete"
+							]
+						}
+					}
+				},
+				{
+					"name": "Refund Spent Coins (partial, post-completion)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"coins\": 40,\n  \"totalRefundAmount\": 40,\n  \"totalAlreadyRefunded\": 0,\n  \"originalAmount\": 100,\n  \"refundReference\": \"refund-{{$timestamp}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/refund-spent",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"refund-spent"
+							]
+						}
+					}
+				},
+				{
+					"name": "Mark OnArrival Refund Initiated (allows COMPLETED)",
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/mark-onarrival-refund-initiated",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"mark-onarrival-refund-initiated"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Refund Status to Success",
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/update-refund-status-to-success",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"update-refund-status-to-success"
+							]
+						}
+					}
+				},
+				{
+					"name": "Clawback Coins (admin correction)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"coins\": 10,\n  \"reason\": \"Admin correction after dispute\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/clawback",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"clawback"
+							]
+						}
+					}
+				},
+				{
+					"name": "Force Fully Refunded (status-correction safety net)",
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/force-fully-refunded",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"force-fully-refunded"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Burn \u2014 Refund & Mark-Refund-Initiated (voucher variant)",
+			"item": [
+				{
+					"name": "Mark Refund Initiated (blocks on COMPLETED)",
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/mark-refund-initiated",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"mark-refund-initiated"
+							]
+						}
+					}
+				},
+				{
+					"name": "Refund a Still-Held Voucher Purchase",
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/burn/{{rewards_transaction_id}}/refund",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"burn",
+								"{{rewards_transaction_id}}",
+								"refund"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "7. Voucher Assignment",
+			"item": [
+				{
+					"name": "Get Assignment Status",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/vouchers/assignment/status?customerId={{customer_id}}&transactionId={{rewards_transaction_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"vouchers",
+								"assignment",
+								"status"
+							],
+							"query": [
+								{
+									"key": "customerId",
+									"value": "{{customer_id}}"
+								},
+								{
+									"key": "transactionId",
+									"value": "{{rewards_transaction_id}}"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Purchased Voucher Details (My Vouchers)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/voucher/purchased/details/{{rewards_transaction_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"voucher",
+								"purchased",
+								"details",
+								"{{rewards_transaction_id}}"
+							]
+						},
+						"header": [
+							{
+								"key": "X-Customer-Id",
+								"value": "{{customer_id}}"
+							}
+						]
+					}
+				},
+				{
+					"name": "Mark Assignment Refund Initiated",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerId\": {{customer_id}},\n  \"transactionId\": {{rewards_transaction_id}}\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reward/v1/vouchers/assignment/mark-refund-initiated",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"vouchers",
+								"assignment",
+								"mark-refund-initiated"
+							]
+						}
+					}
+				},
+				{
+					"name": "Retry or Create Stuck Assignment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerId\": {{customer_id}},\n  \"voucherId\": \"{{voucher_id}}\",\n  \"transactionId\": {{rewards_transaction_id}},\n  \"voucherPartner\": \"EDENRED\",\n  \"rewardTransactionId\": null,\n  \"customerName\": \"Test Customer\",\n  \"mobileNumber\": \"9999999999\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reward/v1/vouchers/assignment/retry-or-create",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"vouchers",
+								"assignment",
+								"retry-or-create"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "8. Tax Invoice",
+			"item": [
+				{
+					"name": "Get Max Invoice Number",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/customer-rewards/max-invoice-number",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"customer-rewards",
+								"max-invoice-number"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Reward for Invoice",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/customer-rewards/{{customer_reward_id}}/for-invoice",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"customer-rewards",
+								"{{customer_reward_id}}",
+								"for-invoice"
+							]
+						}
+					}
+				},
+				{
+					"name": "Assign Invoice Number (row-locked, atomic)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"minimumNumber\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reward/v1/customer-rewards/{{customer_reward_id}}/assign-invoice-number",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"customer-rewards",
+								"{{customer_reward_id}}",
+								"assign-invoice-number"
+							]
+						}
+					}
+				},
+				{
+					"name": "Set Invoice Document Id (cache PDF reference)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"documentId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reward/v1/customer-rewards/{{customer_reward_id}}/set-invoice-document-id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"customer-rewards",
+								"{{customer_reward_id}}",
+								"set-invoice-document-id"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "9. Admin & Ops",
+			"item": [
+				{
+					"name": "Admin \u2014 List Customer Voucher History",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/admin/vouchers/{{customer_id}}?page=1&limit=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"admin",
+								"vouchers",
+								"{{customer_id}}"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Rewards Summary Backfill (idempotent, one-time)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"legacyId\": 999999,\n  \"customerId\": {{customer_id}},\n  \"type\": \"EARNED\",\n  \"source\": \"TRAVEL_PROMO_COINS\",\n  \"coins\": 100,\n  \"hold\": 0,\n  \"spent\": 0,\n  \"status\": \"ACTIVE\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reward/v1/rewards-summary/backfill",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"rewards-summary",
+								"backfill"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Coins Used & Expired (admin)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/customers/{{customer_id}}/coins-used-and-expired",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"customers",
+								"{{customer_id}}",
+								"coins-used-and-expired"
+							]
+						},
+						"description": "Powers the admin 'Rewards Coins' screen's coinsUsed/coinsExpired numbers. Migrated from novio-api's frozen local RewardsSummary query to reward-service's own live table."
+					}
+				},
+				{
+					"name": "Customer Reward Report \u2014 Count Only (admin)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/admin/customer-reward-report?fromDate=2026-01-01%2000:00:00&toDate=2026-12-31%2023:59:59&customerId={{customer_id}}&countOnly=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"admin",
+								"customer-reward-report"
+							],
+							"query": [
+								{
+									"key": "fromDate",
+									"value": "2026-01-01 00:00:00"
+								},
+								{
+									"key": "toDate",
+									"value": "2026-12-31 23:59:59"
+								},
+								{
+									"key": "customerId",
+									"value": "{{customer_id}}"
+								},
+								{
+									"key": "countOnly",
+									"value": "true"
+								}
+							]
+						},
+						"description": "Backs the admin 'Customer Rewards Report' CSV download. Joins PaymentTransactionCache + RewardsTransaction + CustomerReward + CustomerCardTierCache, all locally owned by reward-service now. novio-api adds customer code/mobile on top from its own local Customer/Mobile tables."
+					}
+				},
+				{
+					"name": "Customer Reward Report \u2014 Rows (admin)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/reward/v1/admin/customer-reward-report?fromDate=2026-01-01%2000:00:00&toDate=2026-12-31%2023:59:59&customerId={{customer_id}}&offset=0&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"reward",
+								"v1",
+								"admin",
+								"customer-reward-report"
+							],
+							"query": [
+								{
+									"key": "fromDate",
+									"value": "2026-01-01 00:00:00"
+								},
+								{
+									"key": "toDate",
+									"value": "2026-12-31 23:59:59"
+								},
+								{
+									"key": "customerId",
+									"value": "{{customer_id}}"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Same endpoint as the count-only variant, without countOnly \u2014 returns the actual report rows for this page."
+					}
+				}
+			]
+		},
+		{
+			"name": "10. OnArrival Booking (Partner Endpoints)",
+			"description": "OnArrival's own partner-facing routes, migrated from customer-api. payment/init is JWT-gated (OnArrival's self-signed round trip) \u2014 every webhook/notification/status/refund route here uses onarrival_webhook_api_key (ON_ARRIVAL_WEBHOOK_SECRET), a DIFFERENT shared secret from the general reward/v1 api_key. transaction-status is the one exception \u2014 it's customer-facing and uses the general api_key. Check each request's Authorization tab.",
+			"item": [
+				{
+					"name": "Initiate Payment (JWT-gated)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('status 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/onarrival/v1/payment/init",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"onarrival",
+								"v1",
+								"payment",
+								"init"
+							]
+						},
+						"description": "Authenticated via a signed JWT (RS256) OnArrival's backend already holds from customer-api's getToken \u2014 not a shared-secret api key. userId/transactionId are strings here (customer code / UTR), not numeric IDs.",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"amountInCash\": 5000,\n  \"amountInCoins\": 0,\n  \"coinsRedeemed\": 0,\n  \"totalAmount\": 5000,\n  \"orderId\": \"{{on_arrival_order_id}}\",\n  \"timeoutInSeconds\": 900,\n  \"userId\": \"{{customer_code}}\",\n  \"transactionId\": \"{{utr}}\",\n  \"dateOfTravel\": \"2026-12-01\"\n}"
+						},
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{onarrival_jwt_token}}",
+									"type": "string"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Payment Status",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('status 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/onarrival/v1/payment/status?paymentId={{booking_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"onarrival",
+								"v1",
+								"payment",
+								"status"
+							],
+							"query": [
+								{
+									"key": "paymentId",
+									"value": "{{booking_id}}"
+								}
+							]
+						},
+						"auth": {
+							"type": "apikey",
+							"apikey": [
+								{
+									"key": "value",
+									"value": "{{onarrival_webhook_api_key}}",
+									"type": "string"
+								},
+								{
+									"key": "key",
+									"value": "x-api-key",
+									"type": "string"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Refund Details",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('status 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/onarrival/v1/refund?paymentId={{booking_id}}&refundId={{order_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"onarrival",
+								"v1",
+								"refund"
+							],
+							"query": [
+								{
+									"key": "paymentId",
+									"value": "{{booking_id}}"
+								},
+								{
+									"key": "refundId",
+									"value": "{{order_id}}"
+								}
+							]
+						},
+						"auth": {
+							"type": "apikey",
+							"apikey": [
+								{
+									"key": "value",
+									"value": "{{onarrival_webhook_api_key}}",
+									"type": "string"
+								},
+								{
+									"key": "key",
+									"value": "x-api-key",
+									"type": "string"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Initiate Refund",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('status 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/onarrival/v1/refund/initiate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"onarrival",
+								"v1",
+								"refund",
+								"initiate"
+							]
+						},
+						"description": "paymentId is numeric (the BookingTransaction id), left unquoted so {{booking_id}} substitutes as a number. Needs a booking that actually redeemed coins (has a linked rewardsTransactionId) \u2014 a booking seeded with coinsRedeemed=0 (like node ace onarrival:seed-demo-booking creates) will correctly 422 with 'Rewards transaction ID not found'.",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Idempotency-Key",
+								"value": "{{$guid}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paymentId\": {{booking_id}},\n  \"amountInCash\": 5000,\n  \"amountInCoins\": 0,\n  \"refundReference\": \"REFUND-REF-001\",\n  \"refundReason\": \"Customer requested cancellation\"\n}"
+						},
+						"auth": {
+							"type": "apikey",
+							"apikey": [
+								{
+									"key": "value",
+									"value": "{{onarrival_webhook_api_key}}",
+									"type": "string"
+								},
+								{
+									"key": "key",
+									"value": "x-api-key",
+									"type": "string"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Transaction Status",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('status 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/onarrival/v1/transaction-status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"onarrival",
+								"v1",
+								"transaction-status"
+							]
+						},
+						"description": "Uses the general reward/v1 api_key (middleware.auth()), not the OnArrival webhook secret \u2014 customer-facing, migrated from novio-api's customer/v1/onarrival/transaction-status. transactionId here is the numeric payment-gateway (Airpay/PayU) transaction id, NOT the UTR.",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"transactionId\": {{airpay_transaction_id}}\n}"
+						}
+					}
+				},
+				{
+					"name": "Webhook: Flight Booking Success",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('status 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/onarrival/v1/webhooks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"onarrival",
+								"v1",
+								"webhooks"
+							]
+						},
+						"description": "Simulates OnArrival's own backend confirming a flight booking. Processed asynchronously (Kafka) \u2014 poll Get Payment Status afterward to see bookingStatus flip to CONFIRMED.",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"{{customer_code}}\",\n  \"eventType\": \"FLIGHT_BOOKING_SUCCESS\",\n  \"flightData\": {\n    \"id\": \"{{on_arrival_order_id}}\",\n    \"bookingId\": \"OA-BOOK-001\",\n    \"tripEndDate\": \"2026-12-01\",\n    \"orderAmount\": { \"paymentSummary\": { \"transactionId\": \"{{utr}}\" } }\n  }\n}"
+						},
+						"auth": {
+							"type": "apikey",
+							"apikey": [
+								{
+									"key": "value",
+									"value": "{{onarrival_webhook_api_key}}",
+									"type": "string"
+								},
+								{
+									"key": "key",
+									"value": "x-api-key",
+									"type": "string"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Webhook: Flight Booking Cancelled",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('status 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/onarrival/v1/webhooks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"onarrival",
+								"v1",
+								"webhooks"
+							]
+						},
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"{{customer_code}}\",\n  \"eventType\": \"FLIGHT_BOOKING_CANCELLED\",\n  \"flightData\": { \"id\": \"{{on_arrival_order_id}}\" }\n}"
+						},
+						"auth": {
+							"type": "apikey",
+							"apikey": [
+								{
+									"key": "value",
+									"value": "{{onarrival_webhook_api_key}}",
+									"type": "string"
+								},
+								{
+									"key": "key",
+									"value": "x-api-key",
+									"type": "string"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Notification: Ticket Generated",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('status 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/onarrival/v1/notifications",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"onarrival",
+								"v1",
+								"notifications"
+							]
+						},
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"{{customer_code}}\",\n  \"notificationType\": \"TICKET_GENERATED\",\n  \"notificationId\": \"NOTIF-001\",\n  \"commonClientNotificationData\": {\n    \"orderId\": \"{{on_arrival_order_id}}\",\n    \"bookingId\": \"OA-BOOK-001\",\n    \"eticketDownloadLink\": \"https://example.com/eticket.pdf\"\n  }\n}"
+						},
+						"auth": {
+							"type": "apikey",
+							"apikey": [
+								{
+									"key": "value",
+									"value": "{{onarrival_webhook_api_key}}",
+									"type": "string"
+								},
+								{
+									"key": "key",
+									"value": "x-api-key",
+									"type": "string"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

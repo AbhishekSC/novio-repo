@@ -1,0 +1,123 @@
+/customer/v1/dashboard/needs-attention:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Dashboard
+    summary: get needs attention details
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  name:
+                    type: string
+                    example: Credit Card Application
+                  nextAction:
+                    type: string
+                    example: Select the Card to start your Application
+                  nextActionScreen:
+                    type: string
+                    example: MY_APPLICATION_SCREEN
+
+/customer/v1/dashboard:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Dashboard
+    summary: get dashboard details
+    parameters:
+      - in: query
+        name: all
+        schema:
+          type: boolean
+          example: false
+    responses:
+      200:
+        description: Success
+
+/customer/v1/dashboard/nav-urls:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Dashboard
+    summary: get dashboard details
+    responses:
+      200:
+        description: Success
+
+/customer/v1/dashboard/d2c-resume-journey:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Dashboard
+    summary: d2c-resume-journey
+    description: Resumes the D2C journey for a customer based on the lender ID provided in the request body.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              lenderId:
+                type: string
+                example: 'RBL_NOVIO'
+            required:
+              - lenderId
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                target:
+                  type: string
+                  example: 'WEBVIEW'
+                url:
+                  type: string
+                  example: 'https://example.com/redirect-url'
+                screen:
+                  type: string
+                  example: 'D2C_LEAD_REDIRECTION_SCREEN'
+                app:
+                  type: object
+                  nullable: true
+                  properties:
+                    backButton:
+                      type: string
+                      example: 'CUSTOMER_DASHBOARD'
+                    appBarColor:
+                      type: string
+                      example: '#24005A'
+                    appBarTextColor:
+                      type: string
+                      example: '#FFFFFF'
+                    appBarTitle:
+                      type: string
+                      example: 'RBL novio journey'
+      401:
+        description: Unauthorized. Bearer token is missing or invalid.
+      500:
+        description: Internal server error.
+
+/customer/v1/dashboard/nav-bar:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Navbar
+    summary: get navbar
+    responses:
+      200:
+        description: Success

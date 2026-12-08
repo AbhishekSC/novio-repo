@@ -1,0 +1,20 @@
+module.exports = {
+  types: [
+    { value: 'feat', name: 'feat:     Features' },
+    { value: 'fix', name: 'fix:      Bug Fixes' },
+    { value: 'docs', name: 'docs:     Documentation' },
+    { value: 'style', name: 'style:    Styling' },
+    { value: 'refactor', name: 'refactor: Refactors' },
+    { value: 'perf', name: 'perf:     Performance' },
+    { value: 'test', name: 'test:     Tests' },
+    { value: 'build', name: 'build:    Build System' },
+    { value: 'ci', name: 'ci:       CI' },
+    { value: 'chore', name: 'chore:    Chore' },
+    { value: 'revert', name: 'revert:   Reverts' },
+  ],
+  scopes: [],
+  allowCustomScopes: true,
+  allowBreakingChanges: ['feat', 'fix'],
+  skipQuestions: ['body'],
+  subjectLimit: 100,
+}

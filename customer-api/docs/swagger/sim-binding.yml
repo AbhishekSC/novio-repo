@@ -1,0 +1,405 @@
+paths:
+  /customer/v1/sim-binding/initiate:
+    post:
+      tags:
+        - SBM
+        - Sim Binding
+      summary: Initiate
+      description: Initiate
+      operationId: initiate
+      responses:
+        '200':
+          description: New Request
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Wed, 17 Jul 2024 14:46:51 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '98'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  action:
+                    type: object
+                    properties:
+                      screen:
+                        type: string
+                        example: SELECT_SIM_FOR_BINDING_SCREEN
+                  masked_mobile:
+                    type: string
+                    example: '***** *5579'
+                  success:
+                    type: boolean
+                    example: true
+              examples:
+                New Request:
+                  value:
+                    action:
+                      screen: SELECT_SIM_FOR_BINDING_SCREEN
+                    masked_mobile: '***** *5579'
+                    success: true
+      security:
+        - bearerAuth: []
+  /customer/v1/sim-binding/bind:
+    post:
+      tags:
+        - SBM
+        - Sim Binding
+      summary: Bind Sim Details
+      description: Bind Sim Details
+      operationId: bindSimDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                deviceInfo:
+                  type: object
+                  properties:
+                    deviceId:
+                      type: string
+                      example: device ID
+                    simIdentifier:
+                      type: string
+                      example: a31f7b207e30542fe364038dfe0a34dcf99981750a7cdde4560ee2fcc0d42d49
+            examples:
+              Bind Sim Details:
+                value:
+                  deviceInfo:
+                    deviceId: device ID
+                    simIdentifier: a31f7b207e30542fe364038dfe0a34dcf99981750a7cdde4560ee2fcc0d42d49
+      responses:
+        '200':
+          description: New Request
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Wed, 17 Jul 2024 14:54:01 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '58'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hash:
+                    type: string
+                    example: 4fc112604c89ab2cba25b86b1cfcaf53
+                  success:
+                    type: boolean
+                    example: true
+              examples:
+                New Request:
+                  value:
+                    hash: 4fc112604c89ab2cba25b86b1cfcaf53
+                    success: true
+      security:
+        - bearerAuth: []
+  /kaleyra/sim-binding/callback:
+    post:
+      tags:
+        - SBM
+        - Sim Binding
+      summary: Verify Sim Binding
+      description: Verify Sim Binding
+      operationId: verifySimBinding
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                from:
+                  type: string
+                  example: '7977937694'
+                message:
+                  type: string
+                  example: 4fc112604c89ab2cba25b86b1cfcaf53
+            examples:
+              Verify Sim Binding:
+                value:
+                  from: '7977937694'
+                  message: 4fc112604c89ab2cba25b86b1cfcaf53
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearerAuth: []
+  /customer/v1/sim-binding/status:
+    get:
+      tags:
+        - SBM
+        - Sim Binding
+      summary: Status
+      description: Status
+      operationId: status
+      responses:
+        '200':
+          description: Status
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Content-Length:
+              schema:
+                type: string
+                example: '70'
+            Date:
+              schema:
+                type: string
+                example: Fri, 19 Jul 2024 10:32:28 GMT
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  action:
+                    type: object
+                    properties:
+                      screen:
+                        type: string
+                        example: MPIN_SETUP_SCREEN
+                  error:
+                    type: boolean
+                    example: false
+                  success:
+                    type: boolean
+                    example: true
+              examples:
+                Status:
+                  value:
+                    action:
+                      screen: MPIN_SETUP_SCREEN
+                    error: false
+                    success: true
+      security:
+        - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+
+/customer/v1/sim-binding/mpin/setup:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Sim Binding
+    summary: Setup/Generate MPIN
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+                action:
+                  type: object
+                  properties:
+                    screen:
+                      type: string
+                      example: CUSTOMER_DASHBOARD
+
+/customer/v1/sim-binding/mpin/register-biometric:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Sim Binding
+    summary: Enable Biometric
+    responses:
+      200:
+        description: Successful Response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+
+/customer/v1/sim-binding/mpin/get-name:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Sim Binding
+    summary: Get Customer Name on Enter MPIN Screen
+    responses:
+      200:
+        description: Successful Response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: 'Carl Johnson'
+
+/customer/v1/sim-binding/mpin/validate:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Sim Binding
+    summary: Validate MPIN
+    requestBody:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              isMpinCorrect:
+                type: boolean
+                example: false
+    responses:
+      201:
+        description: Response for isMpinCorrect true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: false
+                action:
+                  type: object
+                  properties:
+                    screen:
+                      type: string
+                      enum:
+                        - MPIN_SCREEN
+                retries_left:
+                  type: integer
+                  example: 4
+      200:
+        description: Response for isMpinCorrect false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+                action:
+                  type: object
+                  properties:
+                    screen:
+                      type: string
+                      enum:
+                        - CUSTOMER_DASHBOARD
+                        - SMT_CARD_MANAGEMENT_WEBVIEW
+
+/customer/v1/sim-binding/mpin/reset/get-pan:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Sim Binding
+    summary: Get Masked PAN on Forgot MPIN
+    responses:
+      200:
+        description: Successful Response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                start:
+                  type: string
+                  example: 'DFQ'
+                end:
+                  type: string
+                  example: 'H'
+
+/customer/v1/sim-binding/mpin/reset/validate:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Sim Binding
+    summary: Reset MPIN Validate
+    responses:
+      200:
+        description: Successful Response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+                next_screen:
+                  type: string
+                  example: 'MPIN_SETUP_SCREEN'
+
+/customer/v1/sim-binding/mpin/lock/status:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Sim Binding
+    summary: Account Unlock Status
+    responses:
+      200:
+        description: Response for account unlock status
+        content:
+          application/json:
+            schema:
+              type: object
+              oneOf:
+                - properties:
+                    isUnlocked:
+                      type: boolean
+                      example: false
+                    unlocksIn:
+                      type: string
+                      example: 'Retry in 12:24 hrs'
+                - properties:
+                    isUnlocked:
+                      type: boolean
+                      example: true
+                    action:
+                      type: object
+                      properties:
+                        screen:
+                          type: string
+                          example: 'MPIN_SCREEN'
+tags:
+  - name: Sim Binding

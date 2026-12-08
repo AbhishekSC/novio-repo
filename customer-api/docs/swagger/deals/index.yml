@@ -1,0 +1,681 @@
+/customer/v1/deals/bureau/address-suggestion:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Get addresses suggestion for Deals Location
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  city:
+                    type: string
+                    example: NAVI MUMBAI
+                  state:
+                    type: string
+                    example: MAHARASHTRA
+                  pincode:
+                    type: number
+                    example: 400709
+                  landmark:
+                    type: string
+                    example: Balaji Garden
+                  address_line_one:
+                    type: string
+                    example: Kopar Khairane sec 12
+                  address_line_two:
+                    type: string
+                    example: House Number 00XX/00X
+                  address_line_three:
+                    type: string
+                    example: Khairane Lake
+
+/customer/v1/deals/filters:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Retrieve customer online deals filters
+    description: Retrieve customer online deals filters.
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    categories:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            description: ID of the category
+                          display_value:
+                            type: string
+                            description: Display value of the category
+                    brands:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            description: ID of the brand
+                          display_value:
+                            type: string
+                            description: Display value of the brand
+                    offer_type:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            description: ID of the offer type
+                          display_value:
+                            type: string
+                            description: Display value of the offer type
+                    cards:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            description: ID of the card
+                          display_value:
+                            type: string
+                            description: Display value of the card
+                          image:
+                            type: string
+                            description: URL of the card image
+                          count:
+                            type: integer
+                            description: Count of the card
+                            example: 170
+
+/customer/v1/deals/offline/filters:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Retrieve customer offline deals filters
+    description: Retrieve customer offline deals filters based on latitude and longitude
+    parameters:
+      - name: latitude
+        in: query
+        description: Latitude of the customer's location
+        required: true
+        schema:
+          type: number
+        example: 17.384962
+      - name: longitude
+        in: query
+        description: Longitude of the customer's location
+        required: true
+        schema:
+          type: number
+        example: 78.487405
+    responses:
+      '200':
+        description: Success
+
+/customer/v1/deals:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Retrieve customer online deals
+    description: Retrieve customer online deals.
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    categories:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            description: ID of the category
+                          display_value:
+                            type: string
+                            description: Display value of the category
+                          image:
+                            type: string
+                            description: URL of the category image
+                    hot_deals:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            description: ID of the hot deal
+                          display_value:
+                            type: string
+                            description: Display value of the hot deal
+                          distance:
+                            type: number
+                            description: Distance of the hot deal from the customer's location
+                          image:
+                            type: string
+                            description: URL of the hot deal image
+                    brands:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            description: ID of the brand
+                          display_value:
+                            type: string
+                            description: Display value of the brand
+                          image:
+                            type: string
+                            description: URL of the brand image
+                    trending_offers:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          image:
+                            type: string
+                            description: URL of the trending offer image
+                          target_screen:
+                            type: string
+                            description: Target screen for the trending offer
+                          target_url:
+                            type: string
+                            description: Target URL for the trending offer
+                    cards:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            description: ID of the card
+                          display_value:
+                            type: string
+                            description: Display value of the card
+                          image:
+                            type: string
+                            description: URL of the card image
+                          offer_count:
+                            type: integer
+                            description: Offer count of the card
+                            example: 13
+
+/customer/v1/deals/offline:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Retrieve customer offline deals
+    description: Retrieve customer offline deals based on latitude and longitude
+    parameters:
+      - name: latitude
+        in: query
+        description: Latitude of the customer's location
+        required: true
+        schema:
+          type: number
+        example: 17.384962
+      - name: longitude
+        in: query
+        description: Longitude of the customer's location
+        required: true
+        schema:
+          type: number
+        example: 78.487405
+    responses:
+      '200':
+        description: Success
+
+/customer/v1/deals/get-cities:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Search for cities
+    description: |
+      Search for cities by term.
+    parameters:
+      - name: term
+        in: query
+        description: Search term
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  city:
+                    type: string
+                    description: The name of the city
+                  latitude:
+                    type: string
+                    description: The latitude of the city
+                  longitude:
+                    type: string
+                    description: The longitude of the city
+
+/customer/v1/deals/list:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: List online deals
+    description: |
+      List online deals based on optional parameters.
+    parameters:
+      - name: brand_name
+        in: query
+        description: Name of the brand (optional)
+        schema:
+          type: array
+          items:
+            type: string
+      - name: category
+        in: query
+        description: Category of the deal (optional)
+        schema:
+          type: array
+          items:
+            type: string
+      - name: cards
+        in: query
+        description: List of cards (optional)
+        schema:
+          type: array
+          items:
+            type: string
+    responses:
+      '200':
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                unverified_cards_count:
+                  type: integer
+                  description: Number of unverified cards
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      brand_name:
+                        type: string
+                        description: The name of the brand
+                      image_url:
+                        type: string
+                        format: uri
+                        description: URL to the image of the deal
+                      outlet_distance:
+                        type: integer
+                        description: The distance to the outlet
+                      brand_code:
+                        type: string
+                        description: The code of the brand
+                      offer_code:
+                        type: string
+                        description: The code of the offer
+                      highlight:
+                        type: string
+                        description: A highlight or description of the offer
+                      category:
+                        type: string
+                        description: The category of the deal
+                      expiry_date:
+                        type: string
+                        format: date
+                        description: The expiry date of the offer
+                      offer_type:
+                        type: string
+                        description: The type of offer (e.g., online, offline)
+                      brand_display_name:
+                        type: string
+                        description: The display name of the brand
+                      card_images:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            image:
+                              type: string
+                              description: URLs to images of associated cards
+                            name:
+                              type: string
+                              description: Name of the associated cards
+                      cards:
+                        type: array
+                        items:
+                          type: string
+                        description: List of associated cards
+                      lender_icons:
+                        type: array
+                        items:
+                          type: string
+                          format: uri
+                        description: URLs to images of associated lenders
+
+/customer/v1/deals/offline/list:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: List offline deals
+    description: |
+      List offline deals based on location and optional parameters.
+    parameters:
+      - name: latitude
+        in: query
+        description: Latitude of the location
+        required: true
+        schema:
+          type: number
+      - name: longitude
+        in: query
+        description: Longitude of the location
+        required: true
+        schema:
+          type: number
+      - name: brand_name
+        in: query
+        description: Name of the brand (optional)
+        schema:
+          type: array
+          items:
+            type: string
+      - name: category
+        in: query
+        description: Category of the deal (optional)
+        schema:
+          type: array
+          items:
+            type: string
+      - name: cards
+        in: query
+        description: List of cards (optional)
+        schema:
+          type: array
+          items:
+            type: string
+    responses:
+      '200':
+        description: Successful response
+
+/customer/v1/deals/search:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Search for online deals
+    description: |
+      Search for online deals by term, latitude, and longitude.
+    parameters:
+      - name: term
+        in: query
+        description: Search term
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  brand_name:
+                    type: string
+                    description: The name of the brand
+                  category:
+                    type: string
+                    description: The category of the deal
+                  image_url:
+                    type: string
+                    format: uri
+                    description: URL to the image of the deal
+                  brand_display_name:
+                    type: string
+                    description: The display name of the brand
+                  filter_key:
+                    type: string
+                    description: The filter key for the category
+
+/customer/v1/deals/offline/search:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Search for offline deals
+    description: |
+      Search for offline deals by term, latitude, and longitude.
+    parameters:
+      - name: term
+        in: query
+        description: Search term
+        required: true
+        schema:
+          type: string
+      - name: latitude
+        in: query
+        description: Latitude of the location
+        required: true
+        schema:
+          type: number
+      - name: longitude
+        in: query
+        description: Longitude of the location
+        required: true
+        schema:
+          type: number
+    responses:
+      '200':
+        description: Successful response
+
+/customer/v1/deals/detail:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Get deal details
+    description: |
+      Retrieve details of a specific deal based on location and offer code.
+    parameters:
+      - name: latitude
+        in: query
+        description: Latitude of the location
+        required: true
+        schema:
+          type: number
+          example: 17.384962
+      - name: longitude
+        in: query
+        description: Longitude of the location
+        required: true
+        schema:
+          type: number
+          example: 78.487405
+      - name: brand_code
+        in: query
+        description: Brand code
+        required: true
+        schema:
+          type: string
+          example: CNmKgFjrjKWQnRCQBVnd
+    responses:
+      '200':
+        description: Successful response
+
+/customer/v1/deals/calculate-discount:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Get deal details
+    description: |
+      Retrieve details of a specific deal based on location and offer code.
+    parameters:
+      - name: brandCode
+        in: query
+        description: Brand code
+        required: true
+        schema:
+          type: string
+          example: CNmKgFjrjKWQnRCQBVnd
+      - name: purchaseAmount
+        in: query
+        description: Purchase Amount
+        required: true
+        schema:
+          type: number
+          example: 10000
+    responses:
+      '200':
+        description: Successful response
+
+/customer/v1/deals/fetch-offer-description:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Get deal details
+    description: |
+      Retrieve details of a specific deal based on location and offer code.
+    parameters:
+      - name: brandCode
+        in: query
+        description: Brand code
+        required: true
+        schema:
+          type: string
+          example: CNmKgFjrjKWQnRCQBVnd
+      - name: offerCode
+        in: query
+        description: Offer Code
+        required: true
+        schema:
+          type: string
+          example: CNmKgFjrjKWQnRCQBVnd
+    responses:
+      '200':
+        description: Successful response
+
+/customer/v1/deals/recommendation:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Get deal details
+    description: |
+      Retrieve details of a specific deal based on location and offer code.
+    parameters:
+      - name: brandCode
+        in: query
+        description: Brand code
+        required: true
+        schema:
+          type: string
+          example: WEsbx2WcukKg0MiKQzy7
+      - name: maxSaving
+        in: query
+        description: Max saving
+        required: true
+        schema:
+          type: number
+          example: 500
+      - name: brandDisplayName
+        in: query
+        description: Brand display name
+        required: true
+        schema:
+          type: string
+          example: Amazon
+      - name: purchaseAmountByUser
+        in: query
+        description: Purchase amount
+        required: false
+        schema:
+          type: number
+          example: 5000
+    responses:
+      '200':
+        description: Successful response
+
+/customer/v1/deals/share-deal:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Deals
+    summary: Share deal details
+    description: |
+      Retrieve details of a specific deal based on location and offer code.
+    parameters:
+      - name: brandCode
+        in: query
+        description: Brand code
+        required: true
+        schema:
+          type: string
+          example: CNmKgFjrjKWQnRCQBVnd
+      - name: offerCode
+        in: query
+        description: Offer Code
+        required: true
+        schema:
+          type: string
+          example: CNmKgFjrjKWQnRCQBVnd
+    responses:
+      '200':
+        description: Successful response

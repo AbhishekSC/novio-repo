@@ -1,0 +1,67 @@
+name: notification-main
+
+on:
+  workflow_dispatch:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted
+    env:
+      GITHUB_BRANCH: ${{ github.ref_name }}-${{ github.sha }}
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        role-to-assume: ${{ vars.AWS_ROLE_ARN_PROD_NOTIFICATION }}
+        aws-region: ${{ vars.AWS_REGION_PROD }}
+    
+    # - name: Copy certificates from S3
+    #   run: |
+    #     mkdir -p certificates
+    #     aws s3 sync s3://${{ vars.AWS_S3_CERTFICATE_BUCKET_PROD_NOVIO }}/ certificates/
+
+    - name: Login to ECR
+      id: ecr
+      uses: aws-actions/amazon-ecr-login@v2
+
+    - name: Build Docker image
+      env:
+        IMAGE_TAG: ${{ env.GITHUB_BRANCH }}
+      run: |
+        docker build -t ${{ vars.AWS_ECR_REPOSITORY_PROD_NOTIFICATION }}:$IMAGE_TAG -f notification-service.Dockerfile .
+
+    - name: Tag and push to ECR
+      env:
+        IMAGE_TAG: ${{ env.GITHUB_BRANCH }}
+      run: |
+        docker tag ${{ vars.AWS_ECR_REPOSITORY_PROD_NOTIFICATION }}:$IMAGE_TAG ${{ steps.ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_PROD_NOTIFICATION }}:$IMAGE_TAG
+        docker push ${{ steps.ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_PROD_NOTIFICATION }}:$IMAGE_TAG
+        git clone https://${{ secrets.GIT_OPS_GITHUB_TOKEN }}@github.com/credilio/gitops.git
+        cd gitops
+        ls
+        git checkout aws-prod
+        git config user.name "$GITHUB_ACTOR"
+        git config user.email "$GITHUB_ACTOR@wohlig.com"
+        yq e '.image.name = "'${{ steps.ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_PROD_NOTIFICATION }}'"' -i notification-consumer/values.yaml
+        yq e '.image.tag = "'${{ env.GITHUB_BRANCH }}'"' -i notification-consumer/values.yaml
+        yq e '.image.name = "'${{ steps.ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_PROD_NOTIFICATION }}'"' -i notification-cron/values.yaml
+        yq e '.image.tag = "'${{ env.GITHUB_BRANCH }}'"' -i notification-cron/values.yaml
+        git add .
+        git commit --allow-empty -m "updating newer image"
+        git push --set-upstream origin aws-prod
+    
+    - name: Verify deployment
+      env:
+        IMAGE_TAG: ${{ env.GITHUB_BRANCH }}
+      run: |
+        echo "Image pushed to ECR: ${{ steps.ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_PROD_NOTIFICATION }}:$IMAGE_TAG"

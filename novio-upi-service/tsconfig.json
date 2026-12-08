@@ -1,0 +1,25 @@
+{
+  "extends": "@adonisjs/tsconfig/tsconfig.app.json",
+  "exclude": [
+    "node_modules",
+    "build",
+    "logs",
+    ".git",
+    ".data",
+    ".vscode",
+    ".adonisjs",
+    ".idea",
+    ".scannerwork",
+    "models/*.ts",
+  ],
+  "compilerOptions": {
+    "rootDir": "./",
+    "outDir": "./build",
+    "alwaysStrict": true,
+    "noImplicitAny": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "resolveJsonModule": true,
+    "allowJs": true
+  }
+}

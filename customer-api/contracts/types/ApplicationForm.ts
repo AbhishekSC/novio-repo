@@ -1,0 +1,35 @@
+import { BureauStatusEnum } from 'Contracts/enums/Core';
+import { LenderEnum } from 'Contracts/enums/Lender';
+import { CreditCardSubProductEnum, ProductEnum } from 'Contracts/enums/ProductEnum';
+import { DateTime } from 'luxon';
+
+export type ApplicationFormType = {
+  id: string;
+  userId: number;
+  lenderProductId: string;
+  lenderId: LenderEnum;
+  productId: ProductEnum;
+  createdBy: string;
+  platform: string;
+  source: string;
+  isBankDetail: boolean;
+  bankApplicationReferenceNumber: string;
+  bankDetailId: number;
+  milestone: string;
+  status: string;
+  subStatus: string | null;
+  remark: string | null;
+  bankApplicationId: string;
+  isTermsAccepted: boolean;
+  submitDate: DateTime | string;
+  cardIssuedDate: DateTime | string;
+  approvedDate: DateTime | string;
+  rejectedDate: DateTime | string;
+  applicationCode: string;
+  subProductId: CreditCardSubProductEnum;
+  organizationId: number;
+  bureauStatus: BureauStatusEnum;
+  isReassigned: boolean;
+  otherCardStatus: boolean;
+  meta: Record<string, unknown>;
+};

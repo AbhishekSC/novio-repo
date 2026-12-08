@@ -1,0 +1,41 @@
+#Dependencies & build output
+node_modules
+build
+coverage
+vendor-libraries
+
+#Environment & config
+.env.*
+*.properties
+
+#Logs
+logs
+*.log
+.nyc_output
+newrelic_agent.log
+
+#Editor/IDE
+.vscode
+.idea
+
+#OS
+.DS_STORE
+
+#Temp & misc
+tmp
+.scannerwork
+*.md
+.git
+.gitignore
+trivy.yaml
+sonar-project-example.properties
+sonar-project.properties
+
+#Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+#Data
+.data/*
+!.data/*.json

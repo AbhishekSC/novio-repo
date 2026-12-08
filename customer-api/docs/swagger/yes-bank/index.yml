@@ -1,0 +1,606 @@
+/customer/v1/yes-bank/sim-binding/status:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: Retrieve SIM binding status
+    description: Endpoint to retrieve the SIM binding status for a given device.
+    parameters:
+      - in: query
+        name: deviceId
+        description: The ID of the device for which to retrieve the SIM binding status.
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Successful retrieval of SIM binding status.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  description: Status of the SIM binding (e.g., "bound", "unbound").
+                message:
+                  type: string
+                  description: Additional details about the SIM binding status.
+
+/customer/v1/yes-bank/sim-binding/store:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: store Yes bank deviceId
+    requestBody:
+      description: simbinding store payload
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              deviceId:
+                example: 'deviceId'
+    responses:
+      200:
+        description: Success
+
+/customer/v1/yes-bank/consent/status:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: Get sim binding status
+    parameters:
+      - in: query
+        name: cardType
+        description: Card type for which consent status should be checked.
+        required: false
+        schema:
+          type: string
+          enum: [ace_card, master_card, rupay_card]
+    responses:
+      200:
+        description: Success
+
+/customer/v1/yes-bank/consent/store:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: store Yes bank consent
+    requestBody:
+      description: consent store payload
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              consentToken:
+                example: 'consentToken'
+    responses:
+      200:
+        description: Success
+
+/customer/v1/yes-bank/log/store:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: store sdk response and error
+    requestBody:
+      description: store sdk response and error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              response:
+                example:
+                  meta:
+                    status: 200
+                    message: 'success'
+                  data:
+                    consentToken: 'exampleToken'
+    responses:
+      200:
+        description: Success
+
+/customer/v1/yes-bank/fetch-mask-cc-numbers:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: Fetch Masked Credit Card Numbers
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: SUCCESS
+                responseCode:
+                  type: string
+                  example: '00'
+                responseMessage:
+                  type: string
+                  example: Masked Card list Fetched Successfully
+                partnerReferenceNumber:
+                  type: string
+                  example: TEST123
+                payload:
+                  type: string
+                  example: EncryptedData
+
+/customer/v1/yes-bank/fetch-cc-account-details:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: Fetch Credit Card Account Details
+    description: Payload to fetch credit card account details (empty payload)
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: SUCCESS
+                responseCode:
+                  type: string
+                  example: '00'
+                responseMessage:
+                  type: string
+                  example: Masked Card list Fetched Successfully
+                partnerReferenceNumber:
+                  type: string
+                  example: TEST123
+                payload:
+                  type: string
+                  example: EncryptedData
+
+/customer/v1/yes-bank/fetch-short-cc-information:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: Fetch Short Credit Card Information
+    requestBody:
+      description: Payload to fetch short credit card information
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              lastFourDigits:
+                type: string
+                example: '1234'
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: SUCCESS
+                responseCode:
+                  type: string
+                  example: '00'
+                responseMessage:
+                  type: string
+                  example: Masked Card list Fetched Successfully
+                partnerReferenceNumber:
+                  type: string
+                  example: TEST123
+                payload:
+                  type: string
+                  example: EncryptedData
+
+/customer/v1/yes-bank/activate-cc:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: Activate Credit Card
+    requestBody:
+      description: Payload to activate a credit card
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              lastFourDigits:
+                type: string
+                example: '1234'
+              activationFlag:
+                type: string
+                example: 'N'
+              serviceType:
+                type: string
+                example: 'A'
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: SUCCESS
+                responseCode:
+                  type: string
+                  example: '00'
+                responseMessage:
+                  type: string
+                  example: Masked Card list Fetched Successfully
+                partnerReferenceNumber:
+                  type: string
+                  example: TEST123
+                payload:
+                  type: string
+                  example: EncryptedData
+
+/customer/v1/yes-bank/fetch-cc-transactions-details:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: Fetch Credit Card Transactions Details
+    requestBody:
+      description: Payload to fetch credit card transactions details
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              txnStartDate:
+                type: string
+                format: date
+                example: '2023-01-01'
+              txnEndDate:
+                type: string
+                format: date
+                example: '2023-01-31'
+              startSequenceNumber:
+                type: integer
+                example: 1
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: SUCCESS
+                responseCode:
+                  type: string
+                  example: '00'
+                responseMessage:
+                  type: string
+                  example: Masked Card list Fetched Successfully
+                partnerReferenceNumber:
+                  type: string
+                  example: TEST123
+                payload:
+                  type: string
+                  example: EncryptedData
+/customer/v1/yes-bank/fetch-cc-controls:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: Fetch Credit Card Controls
+    requestBody:
+      description: Payload to fetch credit card controls
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              lastFourDigits:
+                type: string
+                example: '1234'
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: SUCCESS
+                responseCode:
+                  type: string
+                  example: '00'
+                responseMessage:
+                  type: string
+                  example: Masked Card list Fetched Successfully
+                partnerReferenceNumber:
+                  type: string
+                  example: TEST123
+                payload:
+                  type: string
+                  example: EncryptedData
+
+/customer/v1/yes-bank/fetch-cc-details:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: Fetch Credit Card Details
+    requestBody:
+      description: Payload to fetch credit card details
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              lastFourDigits:
+                type: string
+                example: '1234'
+              mode2Fa:
+                type: string
+                example: MPIN
+              value2Fa:
+                type: string
+                example: '123456'
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: SUCCESS
+                responseCode:
+                  type: string
+                  example: '00'
+                responseMessage:
+                  type: string
+                  example: Credit Card Details Fetched Successfully
+                partnerReferenceNumber:
+                  type: string
+                  example: hgj62
+                decReferenceNumber:
+                  type: string
+                  example: DEC0000A0000000000008700
+                yppMetadata:
+                  type: string
+                  example: EncryptedMetadata
+
+/customer/v1/yes-bank/fetch-set-pin-reference-number:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: Fetch Set PIN Reference Number
+    requestBody:
+      description: Payload to fetch set PIN reference number
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              lastFourDigits:
+                type: string
+                example: '1234'
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: SUCCESS
+                responseCode:
+                  type: string
+                  example: '00'
+                responseMessage:
+                  type: string
+                  example: Encrypted Credit Card Number Fetched Successfully
+                partnerReferenceNumber:
+                  type: string
+                  example: SP36
+                decReferenceNumber:
+                  type: string
+                  example: DEC0000A0000000000009675
+                yppMetadata:
+                  type: string
+                  example: EncryptedData
+
+/customer/v1/yes-bank/generate-cc-pin:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: Generate Credit Card PIN
+    requestBody:
+      description: Payload to generate credit card PIN
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              lastFourDigits:
+                type: string
+                example: '1234'
+              mode2Fa:
+                type: string
+                example: MPIN
+              value2Fa:
+                type: string
+                example: '123456'
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: SUCCESS
+                responseCode:
+                  type: string
+                  example: '00'
+                responseMessage:
+                  type: string
+                  example: Credit Card PIN Generated Successfully
+                partnerReferenceNumber:
+                  type: string
+                  example: SP36
+
+/customer/v1/yes-bank/set-cc-controls:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: Set Credit Card Controls
+    requestBody:
+      description: Payload to set credit card controls
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              lastFourDigits:
+                type: string
+                example: '1234'
+              mode2Fa:
+                type: string
+                example: MPIN
+              value2Fa:
+                type: string
+                example: '123456'
+              posRestrictFlg:
+                type: integer
+                example: 1
+              posDomSingleTxnLimit:
+                type: integer
+                example: 10000
+              posIntlSingleTxn:
+                type: integer
+                example: 5000
+              atmRestrictFlg:
+                type: integer
+                example: 0
+              atmDomSingleTxnLimit:
+                type: integer
+                example: 2000
+              atmIntlSingleTxnLimit:
+                type: integer
+                example: 1000
+              ecomRestrictFlg:
+                type: integer
+                example: 1
+              ecomDomSingleTxnLimit:
+                type: integer
+                example: 5000
+              ecomIntlSingleTxnLimit:
+                type: integer
+                example: 3000
+              contactlessRestrictFlg:
+                type: integer
+                example: 1
+              contactlessDomSingleTxnLimit:
+                type: integer
+                example: 2000
+              contactlessIntlSingleTxnLimit:
+                type: integer
+                example: 1000
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: SUCCESS
+                responseCode:
+                  type: string
+                  example: '00'
+                responseMessage:
+                  type: string
+                  example: Credit Card Controls Details updated successfully
+                partnerReferenceNumber:
+                  type: string
+                  example: ST57
+
+/customer/v1/yes-bank/redeem-reward:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Yes Bank
+    summary: get reward or pay now url
+    description: get reward or pay now url
+    parameters:
+      - in: query
+        name: action
+        description: ''
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: ''
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                redirectUrl:
+                  type: string
+                  description: https://yesbankreward.com

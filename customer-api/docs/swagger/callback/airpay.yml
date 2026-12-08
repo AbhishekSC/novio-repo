@@ -1,0 +1,27 @@
+/airpay/callback:
+  post:
+    tags:
+      - Value Pack Airpay Webhook
+    summary: Customer airpay value pack transaction webhook callback
+    requestBody:
+      description: purchase value pack payload
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              MERCID:
+                type: number
+                example: 24576
+              AMOUNT:
+                type: number
+                example: 199
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                success: true

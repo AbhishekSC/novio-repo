@@ -1,0 +1,1483 @@
+paths:
+  /customer/v1/onarrival/token:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - OnArrival Flight Booking
+      summary: Generate JWT token for OnArrival authentication
+      description: Returns a JWT token that can be used to authenticate with OnArrival services. The token includes user ID, organization ID, and organization code.
+      responses:
+        200:
+          description: JWT token generated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    example: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
+                    description: JWT token for OnArrival authentication
+                  userId:
+                    type: string
+                    example: "12345"
+                    description: User ID from OnArrival or internal customer ID
+                  organizationId:
+                    type: string
+                    example: "org_123456"
+                    description: OnArrival organization ID
+                  organizationCode:
+                    type: string
+                    example: "ORG123"
+                    description: OnArrival organization code
+        401:
+          description: Unauthorized - Authentication required
+        422:
+          description: Unprocessable Entity - Mobile number not found
+
+/onarrival/v1/user/profile:
+  get:
+    security:
+      - OnArrivalJwtAuth: []
+    tags:
+      - OnArrival Flight Booking
+    summary: Fetch user profile from OnArrival
+    description: Retrieves user profile data from OnArrival including applicable campaigns, burn configuration, and convenience fee configuration. Updates local customer profile with OnArrival data.
+    responses:
+      200:
+        description: User profile retrieved successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                profile:
+                  type: object
+                  description: Full user profile from OnArrival
+                  properties:
+                    userId:
+                      type: string
+                      example: "user_12345"
+                    email:
+                      type: string
+                      example: "user@example.com"
+                    firstName:
+                      type: string
+                      example: "John"
+                    lastName:
+                      type: string
+                      example: "Doe"
+                    dateOfBirth:
+                      type: string
+                      format: date
+                      example: "1990-01-15"
+                    nationality:
+                      type: string
+                      example: "IN"
+                    passportNumber:
+                      type: string
+                      example: "AB1234567"
+                    passportExpiry:
+                      type: string
+                      format: date
+                      example: "2025-12-31"
+                    userTags:
+                      type: array
+                      items:
+                        type: string
+                      example: ["FREQUENT_FLYER", "PREMIUM"]
+                campaigns:
+                  type: array
+                  description: Applicable campaigns for the user
+                  items:
+                    type: object
+                    properties:
+                      campaignId:
+                        type: string
+                        example: "camp_001"
+                      campaignName:
+                        type: string
+                        example: "New Year Special"
+                      maxBurnPercentage:
+                        type: number
+                        example: 70
+                      conversionRate:
+                        type: number
+                        example: 0.25
+                convenienceFeeConfig:
+                  type: array
+                  description: Convenience fee configuration
+                  items:
+                    type: object
+                    properties:
+                      isInternational:
+                        type: boolean
+                        example: false
+                      tripType:
+                        type: string
+                        enum: [ONE_WAY, ROUND_TRIP]
+                        example: "ROUND_TRIP"
+                      priceRange:
+                        type: object
+                        properties:
+                          min:
+                            type: number
+                            example: 0
+                          max:
+                            type: number
+                            example: 5000
+                      fee:
+                        type: number
+                        example: 150
+      401:
+        description: Unauthorized - Valid OnArrival JWT required
+      422:
+        description: Unprocessable Entity - Failed to fetch profile
+
+/onarrival/v1/payment/init:
+  post:
+    security:
+      - OnArrivalJwtAuth: []
+    tags:
+      - OnArrival Flight Booking
+    summary: Initiate flight booking payment
+    description: |
+      Initiates payment for a flight booking. This endpoint:
+      - Validates the payment amounts (total = cash + coins)
+      - HOLDs coins if being redeemed
+      - Creates booking transaction record (immutable after success)
+      - Creates transaction breakups for transparency
+      - Initiates Airpay payment if cash amount > 0
+      - Returns payment data for completing the payment
+      
+      **Critical**: Coins go through HOLD state and are converted to SPENT only after successful payment callback.
+    requestBody:
+      required: true
+      description: Payment initiation parameters
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              amountInCash:
+                type: number
+                example: 8000
+                description: Cash payment amount in INR
+                minimum: 0
+                maximum: 10000000
+              amountInCoins:
+                type: number
+                example: 500
+                description: Value of coins being redeemed in INR
+                minimum: 0
+                maximum: 10000000
+              coinsRedeemed:
+                type: number
+                example: 2000
+                description: Number of coins being redeemed
+                minimum: 0
+                maximum: 1000000
+              totalAmount:
+                type: number
+                example: 8500
+                description: Total booking amount (must equal amountInCash + amountInCoins)
+                minimum: 1
+                maximum: 10000000
+              orderId:
+                type: string
+                example: "ORD123456789"
+                description: OnArrival order ID (unique identifier)
+                maxLength: 255
+              timeoutInSeconds:
+                type: number
+                example: 300
+                description: Payment timeout duration in seconds
+                minimum: 60
+                maximum: 3600
+              userId:
+                type: string
+                example: "USER123456"
+                description: OnArrival user ID
+                maxLength: 255
+              transactionId:
+                type: string
+                example: "TXN987654321"
+                description: OnArrival transaction ID
+                maxLength: 255
+              dateOfTravel:
+                type: string
+                format: date-time
+                example: "2025-03-13T14:29:30+00:00"
+                description: Date of travel in ISO 8601 format
+              metaInfo:
+                type: object
+                description: Optional metadata (flexible key-value pairs)
+                example:
+                  entityName: "FLIGHT"
+                  paymentMethod: "CARD"
+                  deviceType: "MOBILE"
+                  returnUrl: "https://partner.app/pay/callback"
+                  customerPhone: "+1234567890"
+            required:
+              - amountInCash
+              - amountInCoins
+              - coinsRedeemed
+              - totalAmount
+              - orderId
+              - timeoutInSeconds
+              - userId
+              - transactionId
+              - dateOfTravel
+    responses:
+      200:
+        description: Payment initiated successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                paymentId:
+                  type: number
+                  example: 12345
+                  description: Payment ID (maps to internal booking transaction ID, used by OnArrival as payment identifier)
+                orderId:
+                  type: string
+                  example: "ORD123456789"
+                  description: OnArrival order ID
+                transactionId:
+                  type: string
+                  example: "TXN987654321"
+                  description: OnArrival transaction ID
+                paymentGatewayMetaInfo:
+                  type: object
+                  description: Payment gateway metadata (Airpay transaction reference)
+                  properties:
+                    gatewayReferenceId:
+                      type: string
+                      example: "AIRPAY_ORD_123456"
+                      description: Gateway order ID reference
+                    gatewayTransactionId:
+                      type: number
+                      example: 98765
+                      description: Gateway transaction ID
+                amountInCash:
+                  type: number
+                  example: 8000
+                  description: Cash amount to be paid
+                amountInCoins:
+                  type: number
+                  example: 500
+                  description: Coins value in INR
+                coinsRedeemed:
+                  type: number
+                  example: 2000
+                  description: Number of coins redeemed
+                totalAmount:
+                  type: number
+                  example: 8500
+                  description: Total booking amount
+                createdAt:
+                  type: string
+                  format: date-time
+                  example: "2026-01-05T10:30:00.000Z"
+                  description: Payment initiation timestamp in ISO 8601 format
+      400:
+        description: Bad request - Validation errors in request body
+      401:
+        description: Unauthorized - Valid OnArrival JWT required
+      422:
+        description: Unprocessable Entity - Invalid amounts, insufficient coins, or other business logic errors
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: false
+                message:
+                  type: string
+                  example: "Total amount must equal sum of cash and coins amount"
+
+/onarrival/v1/payment/status:
+  get:
+    security:
+      - OnArrivalApiKeyAuth: []
+    tags:
+      - OnArrival Flight Booking
+    summary: Get payment and booking status
+    description: |
+      Retrieves the current status of a payment and associated booking.
+      
+      **Transaction Status:**
+      - INITIATED - Payment initiated but not completed
+      - PROCESSING - Payment is being processed
+      - SUCCESS - Payment completed successfully (coins converted from HOLD to SPENT)
+      - FAILED - Payment failed (HOLD coins released back to BALANCE)
+      - CANCELLED - Payment cancelled (HOLD coins released)
+      - PAYMENT_TIMEOUT - Payment timed out without completion (HOLD coins released)
+      - REFUND_INITIATED - Refund process started
+      - REFUNDED - Full refund completed (coins reverted from SPENT to BALANCE)
+      
+      **Booking Status:**
+      - PENDING - Awaiting payment
+      - CONFIRMED - Booking confirmed after successful payment
+      - CANCELLED - Booking cancelled
+      - COMPLETED - Journey completed
+    parameters:
+      - name: paymentId
+        in: query
+        required: true
+        description: Payment ID (booking transaction ID)
+        schema:
+          type: integer
+          example: 12345
+    responses:
+      200:
+        description: Status retrieved successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                transactionId:
+                  type: string
+                  example: "12345"
+                  description: Transaction ID (string representation of paymentId)
+                paymentId:
+                  type: string
+                  example: "12345"
+                  description: Payment ID (same as transactionId)
+                amountInCash:
+                  type: number
+                  example: 8000
+                  description: Cash amount paid
+                amountInCoins:
+                  type: number
+                  example: 500
+                  description: Coins value in INR
+                totalAmount:
+                  type: number
+                  example: 8500
+                  description: Total amount (cash + coins)
+                coinRedeemed:
+                  type: number
+                  example: 2000
+                  description: Number of coins redeemed
+                status:
+                  type: string
+                  enum: [PAYMENT_INITIATED, PAYMENT_PROCESSING, PAYMENT_SUCCESSFUL, PAYMENT_FAILED, PAYMENT_CANCELLED, PAYMENT_TIMEOUT, REFUND_INITIATED, REFUNDED]
+                  example: "PAYMENT_SUCCESSFUL"
+                  description: Current payment status
+                paymentGateway:
+                  type: string
+                  example: "AIRPAY"
+                  description: Payment gateway used
+                paymentMode:
+                  type: string
+                  example: "UPI"
+                  description: Mode of payment (if completed)
+                userId:
+                  type: string
+                  example: "12345"
+                  description: User/Customer ID
+                currency:
+                  type: string
+                  example: "INR"
+                  description: Currency code
+                payedAt:
+                  type: string
+                  format: date-time
+                  example: "2026-01-05T10:35:00.000Z"
+                  description: Payment completion timestamp
+                createdAt:
+                  type: string
+                  format: date-time
+                  example: "2026-01-05T10:30:00.000Z"
+                  description: Payment initiation timestamp
+                gatewayResponseCode:
+                  type: string
+                  example: "SUCCESS"
+                  description: Gateway response code
+                utr:
+                  type: string
+                  example: "CRED1704634200ORD789"
+                  description: Unique Transaction Reference
+                rrn:
+                  type: string
+                  example: "206101234567"
+                  description: Retrieval Reference Number
+                metadata:
+                  type: object
+                  description: Additional metadata
+                  properties:
+                    deviceId:
+                      type: string
+                      example: "device_123"
+                    ipAddress:
+                      type: string
+                      example: "192.168.1.1"
+                    userAgent:
+                      type: string
+                      example: "Mozilla/5.0..."
+                    transactionStatus:
+                      type: string
+                      example: "SUCCESS"
+                    bookingStatus:
+                      type: string
+                      example: "CONFIRMED"
+                    airpayStatus:
+                      type: string
+                      example: "SUCCESS"
+      401:
+        description: Unauthorized - Valid OnArrival JWT required
+      404:
+        description: Not found - Transaction ID does not exist
+      422:
+        description: Unprocessable Entity
+
+/customer/v1/onarrival/airpay-transaction-details:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - OnArrival Flight Booking
+    summary: Get Airpay transaction details
+    description: |
+      Retrieves Airpay transaction details by airpayTransactionId. This endpoint returns the payment data needed to invoke Airpay, including merchant ID, checksum, and transaction parameters.
+      
+      **Use Cases:**
+      - App needs to re-invoke Airpay after app crash or user closed it
+      - Resume a pending payment
+      - Retrieve payment details for display
+      
+      **Important:** This endpoint only returns data for transactions that have `initiateTransactionData` in meta.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - airpayTransactionId
+            properties:
+              airpayTransactionId:
+                type: integer
+                example: 98765
+                description: The Airpay transaction ID to fetch details for
+    responses:
+      200:
+        description: Transaction details retrieved successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                airpayTransactionId:
+                  type: integer
+                  example: 98765
+                  description: Airpay transaction ID
+                orderId:
+                  type: string
+                  example: "AIRPAY_ORD_123456"
+                  description: Unique order ID for Airpay
+                transactionStatus:
+                  type: string
+                  example: "PENDING"
+                  description: Current transaction status
+                amount:
+                  type: number
+                  example: 8000
+                  description: Transaction amount in INR
+                onArrivalOrderId:
+                  type: string
+                  nullable: true
+                  example: "OA_123456789"
+                  description: OnArrival order ID from booking transaction
+                paymentData:
+                  type: object
+                  description: Complete Airpay payment initialization data
+                  properties:
+                    merchantId:
+                      type: string
+                      example: "12345"
+                    data:
+                      type: object
+                      properties:
+                        buyerEmail:
+                          type: string
+                          example: "user@example.com"
+                        buyerPhone:
+                          type: string
+                          example: "9876543210"
+                        buyerFirstName:
+                          type: string
+                          example: "John"
+                        buyerLastName:
+                          type: string
+                          example: "Doe"
+                        amount:
+                          type: string
+                          example: "8000.00"
+                        orderid:
+                          type: string
+                          example: "AIRPAY_ORD_123456"
+                        currency:
+                          type: string
+                          example: "INR"
+                        isocurrency:
+                          type: string
+                          example: "356"
+                    privateKey:
+                      type: string
+                      example: "abc123def456..."
+                    checksum:
+                      type: string
+                      example: "xyz789abc123..."
+                    protoDomain:
+                      type: string
+                      example: "https://api.novio.in/airpay/callback"
+                    successUrl:
+                      type: string
+                      example: "https://api.novio.in/airpay/callback"
+                    failureUrl:
+                      type: string
+                      example: "https://api.novio.in/airpay/callback"
+      400:
+        description: Bad request - Validation errors
+      401:
+        description: Unauthorized - Valid OnArrival JWT required
+      404:
+        description: Airpay transaction not found
+      422:
+        description: Payment data not available for this transaction
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: false
+                message:
+                  type: string
+                  example: "Payment data not found for this transaction"
+
+/customer/v1/onarrival/transaction-status:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - OnArrival Flight Booking
+    summary: Get booking transaction status
+    description: |
+      Retrieves the current status and complete details of a booking transaction by airpayTransactionId. This endpoint returns essential transaction information for app display.
+      
+      **Use Cases:**
+      - Check current transaction status (INITIATED, PAYMENT_SUCCESS, SUCCESS, FAILED, etc.)
+      - Display transaction details to user
+      - Get booking reference after successful booking
+      - Check refund status and history
+      
+      **Returns:**
+      - Transaction and booking status
+      - UTR and RRN for payment tracking
+      - Complete refund history if applicable
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - airpayTransactionId
+            properties:
+              airpayTransactionId:
+                type: integer
+                example: 98765
+                description: The Airpay transaction ID to fetch status for
+    responses:
+      200:
+        description: Transaction status retrieved successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                bookingTransactionId:
+                  type: integer
+                  example: 12345
+                  description: Booking transaction ID
+                bookingReference:
+                  type: string
+                  nullable: true
+                  example: "BOOK123456"
+                  description: OnArrival booking reference (null if booking not yet confirmed)
+                transactionStatus:
+                  type: string
+                  enum: [INITIATED, PAYMENT_SUCCESS, SUCCESS, FAILED, REFUND_INITIATED, REFUNDED, CANCELLED]
+                  example: "SUCCESS"
+                  description: Current transaction status
+                bookingStatus:
+                  type: string
+                  enum: [PENDING, PAYMENT_SUCCESS, CONFIRMED, CANCELLED]
+                  example: "CONFIRMED"
+                  description: Current booking status
+                onArrivalOrderId:
+                  type: string
+                  example: "ORD123456789"
+                  description: OnArrival order ID
+                utr:
+                  type: string
+                  nullable: true
+                  example: "UTR123456789"
+                  description: Unique Transaction Reference from payment gateway
+                rrn:
+                  type: string
+                  nullable: true
+                  example: "123456789012"
+                  description: Retrieval Reference Number from Airpay
+                refundDetails:
+                  type: array
+                  description: List of refunds processed for this transaction
+                  items:
+                    type: object
+                    properties:
+                      refundAmount:
+                        type: number
+                        example: 2000
+                        description: Total refund amount
+                      refundPercentage:
+                        type: number
+                        example: 25
+                        description: Percentage of original amount refunded
+                      refundDate:
+                        type: string
+                        format: date-time
+                        example: "2026-01-30T10:30:00Z"
+                      coinsReleased:
+                        type: integer
+                        example: 500
+                        description: Coins released back to customer
+                      coinsBurned:
+                        type: integer
+                        example: 200
+                        description: Coins permanently burned (forfeited)
+                      cashRefund:
+                        type: number
+                        example: 1500
+                        description: Cash refund amount
+                      refundReference:
+                        type: string
+                        example: "REF123456"
+                        description: Refund reference ID
+      400:
+        description: Bad request - Validation errors
+      401:
+        description: Unauthorized - Authentication required
+      404:
+        description: Booking transaction not found
+      422:
+        description: Unprocessable Entity - Transaction data issue
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: false
+                message:
+                  type: string
+                  example: "Booking transaction not found for Airpay transaction ID: 98765"
+
+
+/onarrival/v1/refund/initiate:
+  post:
+    security:
+      - OnArrivalApiKeyAuth: []
+    tags:
+      - OnArrival Flight Booking
+    summary: Initiate a refund for a booking
+    description: |
+      Initiates a full or partial refund for a completed booking. Follows the documented flow from OnArrival_ER_Diagram_And_Flows.md:
+      1. Validates refund amounts (cannot exceed original amounts)
+      2. Creates Refund Sub-Transaction (hidden from history) in tbl_rewards_sub_transactions
+      3. Refunds coins: SPENT → BALANCE (via CoinsManagementService)
+      4. Creates negative breakup entry in tbl_rewards_transaction_breakups (ledger)
+      5. Refunds cash via Airpay (if cashRefund > 0)
+      6. Updates BookingTransaction.meta.refundDetails[] array
+      7. Updates BookingTransaction status (SUCCESS → REFUND_INITIATED or REFUNDED)
+      
+      **Partial Refunds:** Multiple partial refunds are supported per booking. Total refunds cannot exceed original amounts.
+      
+      **Idempotency:** 
+      - Requires `Idempotency-Key` header (stored in tbl_idempotency_keys with 24-hour expiry)
+      - Same idempotency key returns cached response without processing
+      - Secondary check via refundReference in BookingTransaction.meta
+    parameters:
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+        description: Unique idempotency key for this refund request (prevents duplicate refunds)
+        example: "refund_abc123def456"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - paymentId
+              - amountInCash
+              - amountInCoins
+              - refundReference
+            properties:
+              paymentId:
+                type: number
+                description: The payment ID (booking transaction ID) to refund
+                example: 12345
+                minimum: 1
+              amountInCash:
+                type: number
+                description: Amount of cash to refund in INR (0 to 10,000,000)
+                example: 4000
+                minimum: 0
+                maximum: 10000000
+              amountInCoins:
+                type: number
+                description: Monetary value of coins being refunded in INR (0 to 1,000,000)
+                example: 50
+                minimum: 0
+                maximum: 1000000
+              coinsToRefund:
+                type: number
+                description: |
+                  Optional: Number of coins to refund (0 to 1,000,000).
+                  If not provided, will be calculated from amountInCoins using conversion ratio: 5 coins = 1 rupee.
+                  Example: 50 INR = 250 coins
+                example: 250
+                minimum: 0
+                maximum: 1000000
+              userId:
+                type: string
+                description: Optional user ID for tracking
+                example: "USER123"
+                maxLength: 255
+              refundReference:
+                type: string
+                description: Unique reference for idempotency (e.g., OnArrival cancellation ID)
+                example: "CANCEL_ORD123_001"
+                minLength: 1
+                maxLength: 255
+              refundReason:
+                type: object
+                description: Reason for refund with additional details (optional)
+                example:
+                  reason: "Flight cancellation by airline"
+                  cancellationType: "AIRLINE_INITIATED"
+                  ticketId: "TICKET789"
+              metaInfo:
+                type: object
+                description: Additional metadata (optional)
+                example:
+                  source: "CUSTOMER_REQUEST"
+                  channel: "WEB"
+    responses:
+      200:
+        description: Refund initiated successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refundId:
+                  type: string
+                  example: "CANCEL_ORD123_001"
+                  description: Refund reference ID
+                paymentId:
+                  type: number
+                  example: 12345
+                  description: Payment ID (booking transaction ID)
+                refundAmount:
+                  type: number
+                  example: 4050
+                  description: Total refund amount (cash + coins value in INR)
+                cashRefunded:
+                  type: number
+                  example: 4000
+                  description: Cash amount refunded in INR
+                coinsRefunded:
+                  type: number
+                  example: 250
+                  description: Number of coins refunded
+                status:
+                  type: string
+                  enum: [REFUND_INITIATED, REFUNDED, FAILED]
+                  example: "REFUND_INITIATED"
+                  description: Current refund status
+                refundGateway:
+                  type: string
+                  example: "AIRPAY"
+                  description: Payment gateway used for refund
+                rrn:
+                  type: string
+                  example: "206101234567"
+                  description: Retrieval Reference Number from payment gateway
+                utr:
+                  type: string
+                  example: "CRED1704634200ORD789"
+                  description: Unique Transaction Reference
+                initiatedAt:
+                  type: string
+                  format: date-time
+                  example: "2026-01-07T12:30:00.000Z"
+                  description: Refund initiation timestamp
+                processedAt:
+                  type: string
+                  format: date-time
+                  example: "2026-01-07T12:30:00.000Z"
+                  description: Refund processing timestamp
+                completedAt:
+                  type: string
+                  format: date-time
+                  example: "2026-01-07T12:35:00.000Z"
+                  description: Refund completion timestamp (only for full refunds)
+                metadata:
+                  type: object
+                  description: Additional metadata passed in request
+                  example:
+                    source: "CUSTOMER_REQUEST"
+                    channel: "WEB"
+                    ticketId: "TICKET789"
+      400:
+        description: Bad request - Validation errors in request body
+      401:
+        description: Unauthorized - Valid OnArrival JWT required
+      422:
+        description: Unprocessable Entity - Business logic error (e.g., refund exceeds original amount, booking not successful)
+
+/onarrival/v1/refund:
+  get:
+    security:
+      - OnArrivalApiKeyAuth: []
+    tags:
+      - OnArrival Flight Booking
+    summary: Get refund details by refundId
+    description: Retrieves specific refund details for a booking transaction by refundId.
+    parameters:
+      - in: query
+        name: paymentId
+        required: true
+        schema:
+          type: integer
+        description: The payment ID (booking transaction ID)
+        example: 12345
+      - in: query
+        name: refundId
+        required: true
+        schema:
+          type: string
+        description: The unique refund reference ID
+        example: "REFUND_ABC123"
+    responses:
+      200:
+        description: Refund details retrieved successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refundId:
+                  type: string
+                  example: "REFUND_ABC123"
+                  description: Unique refund reference ID
+                paymentId:
+                  type: string
+                  example: "12345"
+                  description: Payment ID (booking transaction ID)
+                status:
+                  type: string
+                  enum: [REFUNDED, REFUND_INITIATED]
+                  example: "REFUNDED"
+                  description: Current refund status
+                refundAmount:
+                  type: number
+                  example: 4250
+                  description: Total refund amount (cash + coins value)
+                cashRefunded:
+                  type: number
+                  example: 4000
+                  description: Cash amount refunded
+                coinsRefunded:
+                  type: number
+                  example: 250
+                  description: Number of coins refunded
+                coinsRefundedValue:
+                  type: number
+                  example: 250
+                  description: Coin value refunded
+                refundGateway:
+                  type: string
+                  example: "AIRPAY"
+                  description: Payment gateway used for refund
+                isPartialRefund:
+                  type: boolean
+                  example: false
+                  description: Whether this is a partial refund
+                createdAt:
+                  type: string
+                  format: date-time
+                  example: "2024-01-15T10:30:00.000Z"
+                  description: Refund creation timestamp
+                refundedAt:
+                  type: string
+                  format: date-time
+                  example: "2024-01-15T10:35:00.000Z"
+                  description: Refund processed timestamp
+                completedAt:
+                  type: string
+                  format: date-time
+                  example: "2024-01-15T10:35:00.000Z"
+                  description: Refund completion timestamp (only for full refunds)
+      401:
+        description: Unauthorized - Valid OnArrival JWT required
+      404:
+        description: Not found - Booking transaction ID does not exist
+      422:
+        description: Unprocessable Entity
+
+/onarrival/v1/webhooks:
+  post:
+    security:
+      - OnArrivalWebhookAuth: []
+    tags:
+      - OnArrival Webhooks
+    summary: Receive webhook events from OnArrival
+    description: |
+      Webhook endpoint for receiving event notifications from OnArrival.
+      
+      **Authentication:**
+      - Requires `x-api-key` header with valid OnArrival webhook API key
+      
+      **Supported Event Types:
+      - `USER_LOADED_FLIGHT`: User loaded flight booking page (analytics)
+      - `FLIGHT_SEARCHED`: User searched for flights (analytics)
+      - `FLIGHT_SELECTED`: User selected a flight (analytics)
+      - `FLIGHT_BOOKING_INITIATED`: Booking process started
+      - `FLIGHT_BOOKING_SUCCESS`: Booking confirmed successfully
+      - `FLIGHT_BOOKING_FAILED`: Booking failed
+      - `FLIGHT_BOOKING_CANCELLED`: Booking cancelled
+      - `FLIGHT_PAYMENT_INITIATED`: Payment process started
+      - `FLIGHT_PAYMENT_COMPLETED`: Payment completed successfully
+      - `FLIGHT_PAYMENT_FAILED`: Payment failed
+      - `FLIGHT_PAYMENT_CANCELLED`: Payment cancelled by user
+      - `FLIGHT_REFUND_INITIATED`: Refund process started
+      - `FLIGHT_REFUND_SUCCESS`: Refund completed successfully
+      - `FLIGHT_REFUND_FAILED`: Refund failed
+      - `FLIGHT_RESCHEDULE_REQUESTED`: Flight reschedule requested
+      - `FLIGHT_RESCHEDULED`: Flight rescheduled successfully
+      
+      **Payload Structure:**
+      All events follow a common envelope:
+      - `userId`: User identifier
+      - `eventType`: Event type from the list above
+      - `flightData`: Event-specific data (null for USER_LOADED_FLIGHT)
+      
+      **Processing:**
+      - Webhook is logged immediately in `tbl_on_arrival_webhook_logs`
+      - Pushed to queue for asynchronous processing
+      - Returns 200 OK immediately (webhook best practice)
+      - Retry logic handles failed processing (max 5 attempts)
+      
+      **Idempotency:**
+      - Same event can be safely received multiple times
+      - Processing logic checks existing state before updates
+    parameters:
+      - in: header
+        name: x-api-key
+        required: true
+        schema:
+          type: string
+        description: OnArrival webhook API key for authentication
+        example: "your-webhook-api-key-here"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - userId
+              - eventType
+            properties:
+              userId:
+                type: string
+                description: User identifier
+                example: "12345"
+              eventType:
+                type: string
+                enum: [
+                  USER_LOADED_FLIGHT,
+                  FLIGHT_SEARCHED,
+                  FLIGHT_SELECTED,
+                  FLIGHT_BOOKING_INITIATED,
+                  FLIGHT_BOOKING_SUCCESS,
+                  FLIGHT_BOOKING_FAILED,
+                  FLIGHT_BOOKING_CANCELLED,
+                  FLIGHT_PAYMENT_INITIATED,
+                  FLIGHT_PAYMENT_COMPLETED,
+                  FLIGHT_PAYMENT_FAILED,
+                  FLIGHT_PAYMENT_CANCELLED,
+                  FLIGHT_REFUND_INITIATED,
+                  FLIGHT_REFUND_SUCCESS,
+                  FLIGHT_REFUND_FAILED,
+                  FLIGHT_RESCHEDULE_REQUESTED,
+                  FLIGHT_RESCHEDULED
+                ]
+                description: Type of webhook event
+                example: "FLIGHT_PAYMENT_COMPLETED"
+              flightData:
+                type: object
+                description: |
+                  Event-specific data. Structure varies by event type:
+                  - null for USER_LOADED_FLIGHT
+                  - Contains search details for FLIGHT_SEARCHED
+                  - Contains order details for booking/payment/refund events
+                nullable: true
+                properties:
+                  id:
+                    type: string
+                    description: Order ID for order events, Search ID for search events
+                    example: "ORD_123456"
+                  flightSearchId:
+                    type: string
+                    description: Search ID (for order events)
+                    example: "SEARCH_1234567890"
+                  bookingId:
+                    type: string
+                    description: Booking ID (for booking events)
+                    example: "BKG_789012"
+                  bookingStatus:
+                    type: string
+                    description: Current booking status
+                    example: "BOOKING_CONFIRMED"
+                  flights:
+                    type: array
+                    description: Flight details (for order events)
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        departure:
+                          type: string
+                          description: Departure IATA code
+                        arrival:
+                          type: string
+                          description: Arrival IATA code
+                        pnrNumber:
+                          type: string
+                  travellers:
+                    type: array
+                    description: Traveller information (for order events)
+                    items:
+                      type: object
+                      properties:
+                        firstName:
+                          type: string
+                        lastName:
+                          type: string
+                        type:
+                          type: string
+                          enum: [ADULT, CHILD, INFANT]
+                        gender:
+                          type: string
+                          enum: [MALE, FEMALE, OTHER]
+                  contactDetails:
+                    type: object
+                    description: Contact information (for order events)
+                    properties:
+                      firstName:
+                        type: string
+                      lastName:
+                        type: string
+                      email:
+                        type: string
+                      phoneNumber:
+                        type: string
+                  orderAmount:
+                    type: object
+                    description: Payment and amount details (for order events)
+                    properties:
+                      currency:
+                        type: string
+                        example: "INR"
+                      totalAmount:
+                        type: number
+                        example: 8000
+                      paymentSummary:
+                        type: object
+                        properties:
+                          status:
+                            type: string
+                            enum: [PAYMENT_SUCCESSFUL, PAYMENT_FAILED, PAYMENT_PENDING, PAYMENT_TIMEOUT]
+                          amountInCash:
+                            type: number
+                          paymentId:
+                            type: string
+                          transactionId:
+                            type: string
+                          amountRefunded:
+                            type: number
+                  tripType:
+                    type: string
+                    enum: [ONE_WAY, ROUND_TRIP]
+                  international:
+                    type: boolean
+                  tripStartDate:
+                    type: string
+                    format: date-time
+                  tripEndDate:
+                    type: string
+                    format: date-time
+                  bookingDate:
+                    type: string
+                    format: date-time
+          examples:
+            flightSearched:
+              summary: Flight Searched Event
+              value:
+                userId: "12345"
+                eventType: "FLIGHT_SEARCHED"
+                flightData:
+                  id: "SEARCH_1234567890"
+                  flightSearchId: "SEARCH_1234567890"
+                  flightSearchInfo:
+                    from:
+                      code: "DEL"
+                      city: "Delhi"
+                    to:
+                      code: "BOM"
+                      city: "Mumbai"
+                    tripType: "ONE_WAY"
+                    departureDate: "2024-02-15"
+                    travellerCount:
+                      adult: 1
+                      child: 0
+                      infant: 0
+            paymentCompleted:
+              summary: Payment Completed Event
+              value:
+                userId: "12345"
+                eventType: "FLIGHT_PAYMENT_COMPLETED"
+                flightData:
+                  id: "ORD_123456"
+                  bookingId: "BKG_789012"
+                  bookingStatus: "BOOKING_IN_PROGRESS"
+                  orderAmount:
+                    currency: "INR"
+                    totalAmount: 8000
+                    paymentSummary:
+                      status: "PAYMENT_SUCCESSFUL"
+                      amountInCash: 7500
+                      paymentId: "PAY_123"
+                      transactionId: "TXN_456"
+                  tripType: "ONE_WAY"
+                  international: false
+            bookingSuccess:
+              summary: Booking Success Event
+              value:
+                userId: "12345"
+                eventType: "FLIGHT_BOOKING_SUCCESS"
+                flightData:
+                  id: "ORD_123456"
+                  bookingId: "BKG_789012"
+                  bookingStatus: "BOOKING_CONFIRMED"
+                  flights:
+                    - id: "FLT_001"
+                      departure: "DEL"
+                      arrival: "BOM"
+                      pnrNumber: "ABC123"
+                  travellers:
+                    - firstName: "John"
+                      lastName: "Doe"
+                      type: "ADULT"
+                      gender: "MALE"
+                  contactDetails:
+                    firstName: "John"
+                    lastName: "Doe"
+                    email: "john@example.com"
+                    phoneNumber: "+919876543210"
+            refundSuccess:
+              summary: Refund Success Event
+              value:
+                userId: "12345"
+                eventType: "FLIGHT_REFUND_SUCCESS"
+                flightData:
+                  id: "ORD_123456"
+                  bookingStatus: "CANCELLED"
+                  orderAmount:
+                    currency: "INR"
+                    totalAmount: 8000
+                    paymentSummary:
+                      amountRefunded: 7200
+    responses:
+      200:
+        description: Webhook received successfully and queued for processing
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+                message:
+                  type: string
+                  example: "Webhook received successfully"
+                webhookLogId:
+                  type: number
+                  example: 789
+                  description: ID of the webhook log entry
+      401:
+        description: Unauthorized - Invalid API key
+      422:
+        description: Unprocessable Entity - Invalid payload structure
+
+/onarrival/v1/notifications:
+  post:
+    security:
+      - OnArrivalWebhookAuth: []
+    tags:
+      - OnArrival Webhooks
+    summary: Receive notification events from OnArrival
+    description: |
+      Notification endpoint for receiving notification updates from OnArrival about booking status changes.
+      
+      **Authentication:**
+      - Requires `x-api-key` header with valid OnArrival webhook API key
+      
+      **Supported Notification Types:
+      - `AWAITING_PNR`: Booking confirmed, waiting for PNR generation
+      - `TICKET_GENERATED`: E-ticket has been generated and is available
+      - `INVOICE_GENERATED`: Invoice has been generated and is available
+      - `CANCELLED_REFUNDABLE`: Booking cancelled with refund eligibility
+      - `CANCELLED_NON_REFUNDABLE`: Booking cancelled without refund
+      - `BOOKING_FAILED`: Booking failed due to an error
+      
+      **Payload Structure:**
+      - `userId`: User identifier (customer code)
+      - `notificationId`: Unique notification ID (UUID)
+      - `notificationType`: Type from the supported list above
+      - `commonClientNotificationData`: Notification-specific data including booking details, download links, etc.
+      
+      **Processing:**
+      - Notification is logged immediately in `tbl_on_arrival_notification_logs`
+      - Pushed to queue for asynchronous processing
+      - Returns 200 OK immediately (webhook best practice)
+      - Links notification to booking transaction using bookingId
+      - Stores eTicket and invoice download links in booking metadata
+      - Retry logic handles failed processing (max 5 attempts)
+      
+      **Idempotency:**
+      - Same notification can be safely received multiple times using notificationId
+      - Processing logic checks existing state before updates
+    parameters:
+      - in: header
+        name: x-api-key
+        required: true
+        schema:
+          type: string
+        description: OnArrival webhook API key for authentication
+        example: "your-webhook-api-key-here"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - userId
+              - notificationId
+              - notificationType
+              - commonClientNotificationData
+            properties:
+              userId:
+                type: string
+                description: User identifier (customer code)
+                example: "N829983253"
+              notificationId:
+                type: string
+                format: uuid
+                description: Unique notification identifier
+                example: "e845d0f2-4377-4356-b3d5-ef15da8943fb"
+              notificationType:
+                type: string
+                enum: [
+                  AWAITING_PNR,
+                  TICKET_GENERATED,
+                  INVOICE_GENERATED,
+                  CANCELLED_REFUNDABLE,
+                  CANCELLED_NON_REFUNDABLE,
+                  BOOKING_FAILED
+                ]
+                description: Type of notification
+                example: "TICKET_GENERATED"
+              commonClientNotificationData:
+                type: object
+                description: Common notification data shared across all notification types
+                properties:
+                  to:
+                    type: string
+                    description: Destination city/airport
+                    example: "Ghaziabad"
+                  from:
+                    type: string
+                    description: Origin city/airport
+                    example: "Bengaluru"
+                  email:
+                    type: string
+                    format: email
+                    description: Customer email address
+                    example: "gautam.pawar@credilio.in"
+                  phone:
+                    type: string
+                    description: Customer phone number
+                    example: "+917887920166"
+                  flightNo:
+                    type: string
+                    description: Flight number
+                    example: "IX1970"
+                  bookingId:
+                    type: string
+                    description: Booking ID/reference
+                    example: "260213269648"
+                  bookingOn:
+                    type: string
+                    description: Booking timestamp
+                    example: "13-Feb-2026, 05:08 AM"
+                  firstName:
+                    type: string
+                    description: Customer first name
+                    example: "Chaman jhinga"
+                  totalAmount:
+                    type: string
+                    description: Total booking amount
+                    example: "6020.0"
+                  refundAmount:
+                    type: string
+                    description: Refund amount (if applicable)
+                    example: "0.0"
+                  eticketDownloadLink:
+                    type: string
+                    format: uri
+                    description: Download link for e-ticket PDF (available for TICKET_GENERATED)
+                    example: "https://onarrival-e-tickets-dev.s3.ap-south-1.amazonaws.com/260213269648/e-tickets/BLR_TO_Ghaziabad_260213269648.pdf"
+                  invoiceDownloadLink:
+                    type: string
+                    format: uri
+                    description: Download link for invoice PDF (available for INVOICE_GENERATED)
+                    example: ""
+          examples:
+            ticketGenerated:
+              summary: Ticket Generated Notification
+              value:
+                userId: "N829983253"
+                notificationId: "e845d0f2-4377-4356-b3d5-ef15da8943fb"
+                notificationType: "TICKET_GENERATED"
+                commonClientNotificationData:
+                  to: "Ghaziabad"
+                  from: "Bengaluru"
+                  email: "gautam.pawar@credilio.in"
+                  phone: "+917887920166"
+                  flightNo: "IX1970"
+                  bookingId: "260213269648"
+                  bookingOn: "13-Feb-2026, 05:08 AM"
+                  firstName: "Chaman jhinga"
+                  totalAmount: "6020.0"
+                  refundAmount: "0.0"
+                  eticketDownloadLink: "https://onarrival-e-tickets-dev.s3.ap-south-1.amazonaws.com/260213269648/e-tickets/BLR_TO_Ghaziabad_260213269648.pdf"
+                  invoiceDownloadLink: ""
+            invoiceGenerated:
+              summary: Invoice Generated Notification
+              value:
+                userId: "N829983253"
+                notificationId: "f956e1g3-5488-5467-c4e6-fg26eb9954gc"
+                notificationType: "INVOICE_GENERATED"
+                commonClientNotificationData:
+                  to: "Mumbai"
+                  from: "Delhi"
+                  email: "customer@example.com"
+                  phone: "+919876543210"
+                  flightNo: "6E2345"
+                  bookingId: "260213269649"
+                  bookingOn: "13-Feb-2026, 10:30 AM"
+                  firstName: "John Doe"
+                  totalAmount: "5500.0"
+                  refundAmount: "0.0"
+                  eticketDownloadLink: "https://onarrival-e-tickets-dev.s3.ap-south-1.amazonaws.com/260213269649/e-tickets/DEL_TO_BOM_260213269649.pdf"
+                  invoiceDownloadLink: "https://onarrival-invoices-dev.s3.ap-south-1.amazonaws.com/260213269649/invoices/260213269649.pdf"
+            cancelledRefundable:
+              summary: Cancelled Refundable Notification
+              value:
+                userId: "N829983253"
+                notificationId: "a123b456-7890-1234-c5d6-e789f012g345"
+                notificationType: "CANCELLED_REFUNDABLE"
+                commonClientNotificationData:
+                  to: "Chennai"
+                  from: "Bangalore"
+                  email: "customer@example.com"
+                  phone: "+919876543210"
+                  flightNo: "SG8901"
+                  bookingId: "260213269650"
+                  bookingOn: "13-Feb-2026, 02:15 PM"
+                  firstName: "Jane Smith"
+                  totalAmount: "4200.0"
+                  refundAmount: "3780.0"
+                  eticketDownloadLink: ""
+                  invoiceDownloadLink: ""
+            bookingFailed:
+              summary: Booking Failed Notification
+              value:
+                userId: "N829983253"
+                notificationId: "b234c567-8901-2345-d6e7-f890g123h456"
+                notificationType: "BOOKING_FAILED"
+                commonClientNotificationData:
+                  to: "Hyderabad"
+                  from: "Pune"
+                  email: "customer@example.com"
+                  phone: "+919876543210"
+                  flightNo: "UK4567"
+                  bookingId: "260213269651"
+                  bookingOn: "13-Feb-2026, 04:45 PM"
+                  firstName: "Rahul Kumar"
+                  totalAmount: "3800.0"
+                  refundAmount: "3800.0"
+                  eticketDownloadLink: ""
+                  invoiceDownloadLink: ""
+    responses:
+      200:
+        description: Notification received successfully and queued for processing
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+                message:
+                  type: string
+                  example: "Notification received successfully"
+                notificationLogId:
+                  type: number
+                  example: 456
+                  description: ID of the notification log entry
+      401:
+        description: Unauthorized - Invalid API key
+      422:
+        description: Unprocessable Entity - Invalid payload structure

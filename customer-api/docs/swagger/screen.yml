@@ -1,0 +1,123 @@
+/customer/v1/screen/can-refresh:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Screen
+    summary: Check if screen can be refreshed
+    description: Returns a boolean flag indicating if the customer screen can be refreshed.
+    responses:
+      200:
+        description: Success
+
+/customer/v1/screen/view:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Screen
+    summary: Get customer screen view data
+    description: Fetches screen view components for a specific screen.
+    parameters:
+      - in: query
+        name: screen
+        schema:
+          type: string
+          enum:
+            - CUSTOMER_DASHBOARD
+            - APP_SETTINGS_SCREEN
+            - REWARDS_DETAILS_SCREEN
+            - NOVIO_CARD_SCREEN
+        required: true
+        description: Screen identifier for which to fetch view data
+      - in: query
+        name: theme
+        schema:
+          type: string
+          enum:
+            - LIGHT
+            - DARK
+        required: false
+        description: Theme preference for the screen view
+      - in: header
+        name: x-binding-signature
+        schema:
+          type: string
+        required: false
+        description: Optional SIM binding signature
+    responses:
+      200:
+        description: Success
+
+/customer/v1/screen/bottom-navbar:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Screen
+    summary: Get bottom navbar
+    description: Fetches data for the customer app's bottom navigation bar.
+    responses:
+      200:
+        description: Success
+
+/customer/v1/screen/card-activation:
+  get:
+    summary: Get SBM card activation screen type
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                screen:
+                  type: string
+                  nullable: true
+                  enum:
+                    - SBM_CARD_SETUP_SCREEN
+                    - null
+                  description: The screen to navigate to. Returns null if virtual card is activated (no navigation needed), otherwise returns SBM_CARD_SETUP_SCREEN
+
+/customer/v1/cc/secured-card/details:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Screen
+    summary: Get customer secured card screen view data
+    description: Fetches screen view data by fd amount
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              fdAmount:
+                type: number
+                example: 5000
+    responses:
+      200:
+        description: Success
+
+/customer/v1/cc/secured-card/deeplink/screen:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Screen
+    requestBody:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              variation:
+                type: string
+                example: BENEFIT_VARIATION_A
+    summary: Calculate which screen shown to be customer when come through deeplink
+    responses:
+      200:
+        description: Success

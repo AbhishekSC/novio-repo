@@ -1,0 +1,75 @@
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-text font-family="'Helvetica Neue', Arial, sans-serif" font-size="14px" line-height="22px" color="#555555" />
+      <mj-section padding="0" />
+    </mj-attributes>
+    <mj-style>
+      .tableStyle th, .tableStyle td {
+        border: 1px solid black;
+        text-align: left;
+        padding: 8px;
+      }
+    </mj-style>
+  </mj-head>
+
+  <mj-body background-color="#f9f9f9">
+    <mj-wrapper padding="40px 0 0 0" />
+
+    <mj-section background-color="#ffffff" border="1px solid #dddddd" border-bottom="0">
+      <mj-column>
+        <mj-divider border-color="#26479b" border-width="5px" padding="0" />
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" border="1px solid #dddddd" border-top="0" padding="20px 10px 10px 10px">
+      <mj-column>
+        <mj-text>
+          Hi Team,<br /><br />
+          An Airpay charge-back (refund) event has been detected. Please find the details below:<br /><br />
+          <table class="tableStyle" style="border-collapse: collapse; width: 100%;">
+            <tr>
+              <th>Field</th>
+              <th>Value</th>
+            </tr>
+            <tr>
+              <td>Order ID</td>
+              <td>{{ orderId }}</td>
+            </tr>
+            <tr>
+              <td>Customer ID</td>
+              <td>{{ customerId }}</td>
+            </tr>
+            <tr>
+              <td>Product Type</td>
+              <td>{{ productType }}</td>
+            </tr>
+            <tr>
+              <td>Amount Paid</td>
+              <td>{{ amountPaid }}</td>
+            </tr>
+            <tr>
+              <td>Transaction Status</td>
+              <td>{{ transactionStatus }}</td>
+            </tr>
+            <tr>
+              <td>Payment Status</td>
+              <td>{{ transactionPaymentStatus }}</td>
+            </tr>
+          </table>
+          <br />
+          Thanks,<br />
+          Tech Support
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section>
+      <mj-column>
+        <mj-text font-size="12px" font-weight="400" color="#999999" align="center" padding-bottom="0">
+          Credilio Financial Technologies Private Limited
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

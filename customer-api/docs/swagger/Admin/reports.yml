@@ -1,0 +1,3477 @@
+paths:
+  /admin/v1/report/onboarding:
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Reports
+      summary: Create Onboarding
+      description: Create Onboarding
+      operationId: createOnboarding
+      parameters:
+        - name: from
+          in: query
+          schema:
+            type: string
+            example: '2000-01-01'
+        - name: to
+          in: query
+          schema:
+            type: string
+            example: '2024-01-01'
+      responses:
+        '200':
+          description: New Request
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Tue, 19 Mar 2024 10:05:44 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '16'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+              examples:
+                New Request:
+                  value:
+                    success: true
+
+  /admin/v1/report/onboarding/logs:
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Reports
+      summary: Fetch Onboarding Logs
+      description: Fetch Onboarding Logs
+      operationId: fetchOnboardingLogs
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: string
+            example: '2'
+        - name: limit
+          in: query
+          schema:
+            type: string
+            example: '10'
+      responses:
+        '200':
+          description: Create Onboarding Copy
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Tue, 19 Mar 2024 13:25:44 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '10286'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        admin_id:
+                          type: number
+                          example: 1
+                        created_at:
+                          type: string
+                          example: '2024-03-19T15:35:45.060+05:30'
+                        error:
+                          type: boolean
+                          example: false
+                        error_details:
+                          nullable: true
+                          example: null
+                        file_url:
+                          type: string
+                          example: >-
+                            https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-39-03.csv
+                        from:
+                          type: string
+                          example: '1998-10-16T00:00:00.000+05:30'
+                        id:
+                          type: number
+                          example: 1710842744841114
+                        params:
+                          type: object
+                          properties:
+                            report_type:
+                              type: string
+                              example: CUSTOMER_ONBOARDING
+                        status:
+                          type: string
+                          example: PROCESSED
+                        success:
+                          type: boolean
+                          example: true
+                        to:
+                          type: string
+                          example: '2024-10-16T23:59:59.999+05:30'
+                        type:
+                          type: string
+                          example: CUSTOMER_ONBOARDING
+                        updated_at:
+                          type: string
+                          example: '2024-03-19T15:39:06.811+05:30'
+                    example:
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:35:45.060+05:30'
+                        error: false
+                        error_details: null
+                        file_url: >-
+                          https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-39-03.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842744841114
+                        params:
+                          report_type: CUSTOMER_ONBOARDING
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CUSTOMER_ONBOARDING
+                        updated_at: '2024-03-19T15:39:06.811+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:34:15.810+05:30'
+                        error: false
+                        error_details: null
+                        file_url: >-
+                          https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-38-57-FArme.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842655773188
+                        params:
+                          report_type: CUSTOMER_ONBOARDING
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CUSTOMER_ONBOARDING
+                        updated_at: '2024-03-19T15:39:00.207+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:32:52.806+05:30'
+                        error: false
+                        error_details: null
+                        file_url: >-
+                          https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-36-40-IbgEt.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842572724113
+                        params:
+                          report_type: CUSTOMER_ONBOARDING
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CUSTOMER_ONBOARDING
+                        updated_at: '2024-03-19T15:38:54.971+05:30'
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        nullable: true
+                        example: null
+                      first_page:
+                        type: number
+                        example: 1
+                      first_page_url:
+                        type: string
+                        example: /?page=1
+                      last_page:
+                        type: number
+                        example: 1
+                      last_page_url:
+                        type: string
+                        example: /?page=1
+                      next_page_url:
+                        nullable: true
+                        example: null
+                      per_page:
+                        type: number
+                        example: 10
+                      previous_page_url:
+                        nullable: true
+                        example: null
+                      total:
+                        type: number
+                        example: 3
+              examples:
+                Create Onboarding Copy:
+                  value:
+                    data:
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:35:45.060+05:30'
+                        error: false
+                        error_details: null
+                        file_url: >-
+                          https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-39-03.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842744841114
+                        params:
+                          report_type: CUSTOMER_ONBOARDING
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CUSTOMER_ONBOARDING
+                        updated_at: '2024-03-19T15:39:06.811+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:34:15.810+05:30'
+                        error: false
+                        error_details: null
+                        file_url: >-
+                          https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-38-57-FArme.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842655773188
+                        params:
+                          report_type: CUSTOMER_ONBOARDING
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CUSTOMER_ONBOARDING
+                        updated_at: '2024-03-19T15:39:00.207+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:32:52.806+05:30'
+                        error: false
+                        error_details: null
+                        file_url: >-
+                          https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-36-40-IbgEt.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842572724113
+                        params:
+                          report_type: CUSTOMER_ONBOARDING
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CUSTOMER_ONBOARDING
+                        updated_at: '2024-03-19T15:38:54.971+05:30'
+                    meta:
+                      current_page: null
+                      first_page: 1
+                      first_page_url: /?page=1
+                      last_page: 1
+                      last_page_url: /?page=1
+                      next_page_url: null
+                      per_page: 10
+                      previous_page_url: null
+                      total: 3
+
+  /admin/v1/report/credit-score:
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Reports
+      summary: Create Credit Score Report
+      description: Create Credit Score Report
+      operationId: generateCreditScoreReport
+      parameters:
+        - name: from
+          in: query
+          schema:
+            type: string
+            example: '2000-01-01'
+        - name: to
+          in: query
+          schema:
+            type: string
+            example: '2024-01-01'
+      responses:
+        '200':
+          description: New Request
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Tue, 19 Mar 2024 10:05:44 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '16'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+              examples:
+                New Request:
+                  value:
+                    success: true
+
+  /admin/v1/report/credit-score/logs:
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Reports
+      summary: Fetch Credit Score Report Logs
+      description: Fetch Credit Score Report Logs
+      operationId: fetchCreditScoreReportLogs
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: string
+            example: '2'
+        - name: limit
+          in: query
+          schema:
+            type: string
+            example: '10'
+      responses:
+        '200':
+          description: Create Onboarding Copy
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Tue, 19 Mar 2024 13:25:44 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '10286'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        admin_id:
+                          type: number
+                          example: 1
+                        created_at:
+                          type: string
+                          example: '2024-03-19T15:35:45.060+05:30'
+                        error:
+                          type: boolean
+                          example: false
+                        error_details:
+                          nullable: true
+                          example: null
+                        file_url:
+                          type: string
+                          example: >-
+                            https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-39-03.csv
+                        from:
+                          type: string
+                          example: '1998-10-16T00:00:00.000+05:30'
+                        id:
+                          type: number
+                          example: 1710842744841114
+                        params:
+                          type: object
+                          properties:
+                            report_type:
+                              type: string
+                              example: CREDIT_SCORE
+                        status:
+                          type: string
+                          example: PROCESSED
+                        success:
+                          type: boolean
+                          example: true
+                        to:
+                          type: string
+                          example: '2024-10-16T23:59:59.999+05:30'
+                        type:
+                          type: string
+                          example: CREDIT_SCORE
+                        updated_at:
+                          type: string
+                          example: '2024-03-19T15:39:06.811+05:30'
+                    example:
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:35:45.060+05:30'
+                        error: false
+                        error_details: null
+                        file_url: >-
+                          https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-39-03.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842744841114
+                        params:
+                          report_type: CREDIT_SCORE
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CREDIT_SCORE
+                        updated_at: '2024-03-19T15:39:06.811+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:34:15.810+05:30'
+                        error: false
+                        error_details: null
+                        file_url: >-
+                          https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-38-57-FArme.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842655773188
+                        params:
+                          report_type: CREDIT_SCORE
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CREDIT_SCORE
+                        updated_at: '2024-03-19T15:39:00.207+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:32:52.806+05:30'
+                        error: false
+                        error_details: null
+                        file_url: >-
+                          https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-36-40-IbgEt.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842572724113
+                        params:
+                          report_type: CREDIT_SCORE
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CREDIT_SCORE
+                        updated_at: '2024-03-19T15:38:54.971+05:30'
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        nullable: true
+                        example: null
+                      first_page:
+                        type: number
+                        example: 1
+                      first_page_url:
+                        type: string
+                        example: /?page=1
+                      last_page:
+                        type: number
+                        example: 1
+                      last_page_url:
+                        type: string
+                        example: /?page=1
+                      next_page_url:
+                        nullable: true
+                        example: null
+                      per_page:
+                        type: number
+                        example: 10
+                      previous_page_url:
+                        nullable: true
+                        example: null
+                      total:
+                        type: number
+                        example: 3
+              examples:
+                Create Onboarding Copy:
+                  value:
+                    data:
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:35:45.060+05:30'
+                        error: false
+                        error_details: null
+                        file_url: >-
+                          https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-39-03.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842744841114
+                        params:
+                          report_type: CREDIT_SCORE
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CREDIT_SCORE
+                        updated_at: '2024-03-19T15:39:06.811+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:34:15.810+05:30'
+                        error: false
+                        error_details: null
+                        file_url: >-
+                          https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-38-57-FArme.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842655773188
+                        params:
+                          report_type: CREDIT_SCORE
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CREDIT_SCORE
+                        updated_at: '2024-03-19T15:39:00.207+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:32:52.806+05:30'
+                        error: false
+                        error_details: null
+                        file_url: >-
+                          https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-36-40-IbgEt.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842572724113
+                        params:
+                          report_type: CREDIT_SCORE
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CREDIT_SCORE
+                        updated_at: '2024-03-19T15:38:54.971+05:30'
+                    meta:
+                      current_page: null
+                      first_page: 1
+                      first_page_url: /?page=1
+                      last_page: 1
+                      last_page_url: /?page=1
+                      next_page_url: null
+                      per_page: 10
+                      previous_page_url: null
+                      total: 3
+
+  /admin/v1/report/credit-cards:
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Reports
+      summary: Generate Credit Card Report
+      description: Generate Credit Card Report
+      operationId: generateCreditCardsReport
+      parameters:
+        - name: from
+          in: query
+          schema:
+            type: string
+            example: '2000-01-01'
+        - name: to
+          in: query
+          schema:
+            type: string
+            example: '2024-01-01'
+      responses:
+        '200':
+          description: New Request
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Tue, 19 Mar 2024 10:05:44 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '16'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+              examples:
+                New Request:
+                  value:
+                    success: true
+
+  /admin/v1/report/credit-cards/logs:
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Reports
+      summary: Fetch Credit Card Report Logs
+      description: Fetch Credit Card Report Logs
+      operationId: fetchCreditCardsReportLogs
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: string
+            example: '2'
+        - name: limit
+          in: query
+          schema:
+            type: string
+            example: '10'
+      responses:
+        '200':
+          description: Create Onboarding Copy
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Tue, 19 Mar 2024 13:25:44 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '10286'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        admin_id:
+                          type: number
+                          example: 1
+                        created_at:
+                          type: string
+                          example: '2024-03-19T15:35:45.060+05:30'
+                        error:
+                          type: boolean
+                          example: false
+                        error_details:
+                          nullable: true
+                          example: null
+                        file_url:
+                          type: string
+                          example: https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-39-03.csv
+                        from:
+                          type: string
+                          example: '1998-10-16T00:00:00.000+05:30'
+                        id:
+                          type: number
+                          example: 1710842744841114
+                        params:
+                          type: object
+                          properties:
+                            report_type:
+                              type: string
+                              example: CREDIT_CARDS
+                        status:
+                          type: string
+                          example: PROCESSED
+                        success:
+                          type: boolean
+                          example: true
+                        to:
+                          type: string
+                          example: '2024-10-16T23:59:59.999+05:30'
+                        type:
+                          type: string
+                          example: CREDIT_CARDS
+                        updated_at:
+                          type: string
+                          example: '2024-03-19T15:39:06.811+05:30'
+                    example:
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:35:45.060+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-39-03.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842744841114
+                        params:
+                          report_type: CREDIT_CARDS
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CREDIT_CARDS
+                        updated_at: '2024-03-19T15:39:06.811+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:34:15.810+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-38-57-FArme.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842655773188
+                        params:
+                          report_type: CREDIT_CARDS
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CREDIT_CARDS
+                        updated_at: '2024-03-19T15:39:00.207+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:32:52.806+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-36-40-IbgEt.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842572724113
+                        params:
+                          report_type: CREDIT_CARDS
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CREDIT_CARDS
+                        updated_at: '2024-03-19T15:38:54.971+05:30'
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        nullable: true
+                        example: null
+                      first_page:
+                        type: number
+                        example: 1
+                      first_page_url:
+                        type: string
+                        example: /?page=1
+                      last_page:
+                        type: number
+                        example: 1
+                      last_page_url:
+                        type: string
+                        example: /?page=1
+                      next_page_url:
+                        nullable: true
+                        example: null
+                      per_page:
+                        type: number
+                        example: 10
+                      previous_page_url:
+                        nullable: true
+                        example: null
+                      total:
+                        type: number
+                        example: 3
+                    example:
+                      current_page: null
+                      first_page: 1
+                      first_page_url: /?page=1
+                      last_page: 1
+                      last_page_url: /?page=1
+                      next_page_url: null
+                      per_page: 10
+                      previous_page_url: null
+                      total: 3
+
+  /admin/v1/report/customer-listing:
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Reports
+      summary: Generate Customer Listing Report
+      description: Generate Customer Listing Report
+      operationId: generateCustomerListingReport
+      parameters:
+        - name: from
+          in: query
+          schema:
+            type: string
+            example: '2000-01-01'
+        - name: to
+          in: query
+          schema:
+            type: string
+            example: '2024-01-01'
+      responses:
+        '200':
+          description: New Request
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Tue, 19 Mar 2024 10:05:44 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '16'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+              examples:
+                New Request:
+                  value:
+                    success: true
+
+  /admin/v1/report/customer-listing/logs:
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Reports
+      summary: Fetch Customer Listing Report Logs
+      description: Fetch Customer Listing Report Logs
+      operationId: fetchCustomerListingReportLogs
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: string
+            example: '2'
+        - name: limit
+          in: query
+          schema:
+            type: string
+            example: '10'
+      responses:
+        '200':
+          description: Create Onboarding Copy
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Tue, 19 Mar 2024 13:25:44 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '10286'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        admin_id:
+                          type: number
+                          example: 1
+                        created_at:
+                          type: string
+                          example: '2024-03-19T15:35:45.060+05:30'
+                        error:
+                          type: boolean
+                          example: false
+                        error_details:
+                          nullable: true
+                          example: null
+                        file_url:
+                          type: string
+                          example: https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-39-03.csv
+                        from:
+                          type: string
+                          example: '1998-10-16T00:00:00.000+05:30'
+                        id:
+                          type: number
+                          example: 1710842744841114
+                        params:
+                          type: object
+                          properties:
+                            report_type:
+                              type: string
+                              example: CUSTOMER_LISTING
+                        status:
+                          type: string
+                          example: PROCESSED
+                        success:
+                          type: boolean
+                          example: true
+                        to:
+                          type: string
+                          example: '2024-10-16T23:59:59.999+05:30'
+                        type:
+                          type: string
+                          example: CUSTOMER_LISTING
+                        updated_at:
+                          type: string
+                          example: '2024-03-19T15:39:06.811+05:30'
+                    example:
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:35:45.060+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-39-03.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842744841114
+                        params:
+                          report_type: CUSTOMER_LISTING
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CUSTOMER_LISTING
+                        updated_at: '2024-03-19T15:39:06.811+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:34:15.810+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-38-57-FArme.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842655773188
+                        params:
+                          report_type: CUSTOMER_LISTING
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CUSTOMER_LISTING
+                        updated_at: '2024-03-19T15:39:00.207+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:32:52.806+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-36-40-IbgEt.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842572724113
+                        params:
+                          report_type: CUSTOMER_LISTING
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CUSTOMER_LISTING
+                        updated_at: '2024-03-19T15:38:54.971+05:30'
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        nullable: true
+                        example: null
+                      first_page:
+                        type: number
+                        example: 1
+                      first_page_url:
+                        type: string
+                        example: /?page=1
+                      last_page:
+                        type: number
+                        example: 1
+                      last_page_url:
+                        type: string
+                        example: /?page=1
+                      next_page_url:
+                        nullable: true
+                        example: null
+                      per_page:
+                        type: number
+                        example: 10
+                      previous_page_url:
+                        nullable: true
+                        example: null
+                      total:
+                        type: number
+                        example: 3
+              examples:
+                Create Onboarding Copy:
+                  value:
+                    data:
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:35:45.060+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-39-03.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842744841114
+                        params:
+                          report_type: CUSTOMER_LISTING
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CUSTOMER_LISTING
+                        updated_at: '2024-03-19T15:39:06.811+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:34:15.810+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-38-57-FArme.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842655773188
+                        params:
+                          report_type: CUSTOMER_LISTING
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CUSTOMER_LISTING
+                        updated_at: '2024-03-19T15:39:00.207+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:32:52.806+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://dev-cdn.credilio.in/reports/onboarding-report-2024-03-19-15-36-40-IbgEt.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842572724113
+                        params:
+                          report_type: CUSTOMER_LISTING
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: CUSTOMER_LISTING
+                        updated_at: '2024-03-19T15:38:54.971+05:30'
+                    meta:
+                      current_page: null
+                      first_page: 1
+                      first_page_url: /?page=1
+                      last_page: 1
+                      last_page_url: /?page=1
+                      next_page_url: null
+                      per_page: 10
+                      previous_page_url: null
+                      total: 3
+
+  /admin/v1/report/value-pack:
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Reports
+      summary: Generate Value Pack Report
+      description: Generate Value Pack Report
+      operationId: generateValuePackReport
+      parameters:
+        - name: from
+          in: query
+          schema:
+            type: string
+            example: '2000-01-01'
+        - name: to
+          in: query
+          schema:
+            type: string
+            example: '2024-01-01'
+      responses:
+        '200':
+          description: New Request
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Tue, 19 Mar 2024 10:05:44 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '16'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+              examples:
+                New Request:
+                  value:
+                    success: true
+
+  /admin/v1/report/value-pack/logs:
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Reports
+      summary: Fetch Value Pack Report Logs
+      description: Fetch Value Pack Report Logs
+      operationId: fetchValuePackReportLogs
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: string
+            example: '1'
+        - name: limit
+          in: query
+          schema:
+            type: string
+            example: '10'
+      responses:
+        '200':
+          description: Create Value Pack Copy
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Tue, 19 Mar 2024 13:25:44 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '10286'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        admin_id:
+                          type: number
+                          example: 1712572422165807
+                        created_at:
+                          type: string
+                          example: '2024-03-19T15:35:45.060+05:30'
+                        error:
+                          type: boolean
+                          example: false
+                        error_details:
+                          nullable: true
+                          example: null
+                        file_url:
+                          type: string
+                          example: https://reports-cdn.novio.in/reports/value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                        from:
+                          type: string
+                          example: '1998-10-16T00:00:00.000+05:30'
+                        id:
+                          type: number
+                          example: 1712664942782142
+                        params:
+                          type: object
+                          properties:
+                            report_type:
+                              type: string
+                              example: VALUE_PACKS
+                        status:
+                          type: string
+                          example: PROCESSED
+                        success:
+                          type: boolean
+                          example: true
+                        to:
+                          type: string
+                          example: '2024-10-16T23:59:59.999+05:30'
+                        type:
+                          type: string
+                          example: VALUE_PACKS
+                        updated_at:
+                          type: string
+                          example: '2024-03-19T15:39:06.811+05:30'
+                    example:
+                      - admin_id: 1712572422165807
+                        created_at: '2024-03-19T15:35:45.060+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://reports-cdn.novio.in/reports/value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842744841114
+                        params:
+                          report_type: VALUE_PACKS
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: VALUE_PACKS
+                        updated_at: '2024-03-19T15:39:06.811+05:30'
+                      - admin_id: 1712572422165807
+                        created_at: '2024-03-19T15:34:15.810+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://reports-cdn.novio.in/reports/value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842655773188
+                        params:
+                          report_type: VALUE_PACKS
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: VALUE_PACKS
+                        updated_at: '2024-03-19T15:39:00.207+05:30'
+                      - admin_id: 1712572422165807
+                        created_at: '2024-03-19T15:32:52.806+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://reports-cdn.novio.in/reports/value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842572724113
+                        params:
+                          report_type: VALUE_PACKS
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: VALUE_PACKS
+                        updated_at: '2024-03-19T15:38:54.971+05:30'
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        nullable: true
+                        example: null
+                      first_page:
+                        type: number
+                        example: 1
+                      first_page_url:
+                        type: string
+                        example: /?page=1
+                      last_page:
+                        type: number
+                        example: 1
+                      last_page_url:
+                        type: string
+                        example: /?page=1
+                      next_page_url:
+                        nullable: true
+                        example: null
+                      per_page:
+                        type: number
+                        example: 10
+                      previous_page_url:
+                        nullable: true
+                        example: null
+                      total:
+                        type: number
+                        example: 3
+              examples:
+                Create Value Pack Copy:
+                  value:
+                    data:
+                      - admin_id: 1710842572724113
+                        created_at: '2024-03-19T15:35:45.060+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://reports-cdn.novio.in/reports/value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842744841114
+                        params:
+                          report_type: VALUE_PACKS
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: VALUE_PACKS
+                        updated_at: '2024-03-19T15:39:06.811+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:34:15.810+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://reports-cdn.novio.in/reports/value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842655773188
+                        params:
+                          report_type: VALUE_PACKS
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: VALUE_PACKS
+                        updated_at: '2024-03-19T15:39:00.207+05:30'
+                      - admin_id: 1
+                        created_at: '2024-03-19T15:32:52.806+05:30'
+                        error: false
+                        error_details: null
+                        file_url: https://reports-cdn.novio.in/reports/value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                        from: '1998-10-16T00:00:00.000+05:30'
+                        id: 1710842572724113
+                        params:
+                          report_type: VALUE_PACKS
+                        status: PROCESSED
+                        success: true
+                        to: '2024-10-16T23:59:59.999+05:30'
+                        type: VALUE_PACKS
+                        updated_at: '2024-03-19T15:38:54.971+05:30'
+                    meta:
+                      current_page: null
+                      first_page: 1
+                      first_page_url: /?page=1
+                      last_page: 1
+                      last_page_url: /?page=1
+                      next_page_url: null
+                      per_page: 10
+                      previous_page_url: null
+                      total: 3
+
+/admin/v1/report/customer-value-pack:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Generate Customer Value Pack Report
+    description: Generate Customer Value Pack Report
+    operationId: generateCustomerValuePackReport
+    parameters:
+      - name: from
+        in: query
+        schema:
+          type: string
+          example: '2000-01-01'
+      - name: to
+        in: query
+        schema:
+          type: string
+          example: '2024-01-01'
+      - name: customerCode
+        in: query
+        schema:
+          type: string
+          example: ABCD006601
+      - name: customerMobileNumber
+        in: query
+        schema:
+          type: number
+          example: 6068376685
+      - name: airpayId
+        in: query
+        schema:
+          type: number
+          example: 488606
+    responses:
+      '200':
+        description: New Request
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 10:05:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '16'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+            examples:
+              New Request:
+                value:
+                  success: true
+
+/admin/v1/report/customer-value-pack/logs:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Fetch Customer Value Pack Report Logs
+    description: Fetch Customer Value Pack Report Logs
+    operationId: fetchCustomerValuePackReportLogs
+    parameters:
+      - name: page
+        in: query
+        schema:
+          type: string
+          example: '1'
+      - name: limit
+        in: query
+        schema:
+          type: string
+          example: '10'
+    responses:
+      '200':
+        description: Create Customer Value Pack Copy
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 13:25:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '10286'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      admin_id:
+                        type: number
+                        example: 1712572422165807
+                      created_at:
+                        type: string
+                        example: '2024-03-19T15:35:45.060+05:30'
+                      error:
+                        type: boolean
+                        example: false
+                      error_details:
+                        nullable: true
+                        example: null
+                      file_url:
+                        type: string
+                        example: https://reports-cdn.novio.in/reports/customer-value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                      from:
+                        type: string
+                        example: '1998-10-16T00:00:00.000+05:30'
+                      id:
+                        type: number
+                        example: 1712664942782142
+                      params:
+                        type: object
+                        properties:
+                          report_type:
+                            type: string
+                            example: CUSTOMER_VALUE_PACKS
+                      status:
+                        type: string
+                        example: PROCESSED
+                      success:
+                        type: boolean
+                        example: true
+                      to:
+                        type: string
+                        example: '2024-10-16T23:59:59.999+05:30'
+                      type:
+                        type: string
+                        example: CUSTOMER_VALUE_PACKS
+                      updated_at:
+                        type: string
+                        example: '2024-03-19T15:39:06.811+05:30'
+                  example:
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:35:45.060+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842744841114
+                      params:
+                        report_type: CUSTOMER_VALUE_PACKS
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_VALUE_PACKS
+                      updated_at: '2024-03-19T15:39:06.811+05:30'
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:34:15.810+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842655773188
+                      params:
+                        report_type: CUSTOMER_VALUE_PACKS
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_VALUE_PACKS
+                      updated_at: '2024-03-19T15:39:00.207+05:30'
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:32:52.806+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842572724113
+                      params:
+                        report_type: CUSTOMER_VALUE_PACKS
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_VALUE_PACKS
+                      updated_at: '2024-03-19T15:38:54.971+05:30'
+                meta:
+                  type: object
+                  properties:
+                    current_page:
+                      nullable: true
+                      example: null
+                    first_page:
+                      type: number
+                      example: 1
+                    first_page_url:
+                      type: string
+                      example: /?page=1
+                    last_page:
+                      type: number
+                      example: 1
+                    last_page_url:
+                      type: string
+                      example: /?page=1
+                    next_page_url:
+                      nullable: true
+                      example: null
+                    per_page:
+                      type: number
+                      example: 10
+                    previous_page_url:
+                      nullable: true
+                      example: null
+                    total:
+                      type: number
+                      example: 3
+            examples:
+              Create Value Pack Copy:
+                value:
+                  data:
+                    - admin_id: 1710842572724113
+                      created_at: '2024-03-19T15:35:45.060+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842744841114
+                      params:
+                        report_type: CUSTOMER_VALUE_PACKS
+                        customer_id: 1710147529419552
+                        airpay_id: 488606
+                        customer_mobile_number: 6068376685
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_VALUE_PACKS
+                      updated_at: '2024-03-19T15:39:06.811+05:30'
+                    - admin_id: 1
+                      created_at: '2024-03-19T15:34:15.810+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842655773188
+                      params:
+                        report_type: CUSTOMER_VALUE_PACKS
+                        customer_id: 1710147529419552
+                        airpay_id: 488606
+                        customer_mobile_number: 6068376685
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_VALUE_PACKS
+                      updated_at: '2024-03-19T15:39:00.207+05:30'
+                    - admin_id: 1
+                      created_at: '2024-03-19T15:32:52.806+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-value-pack-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842572724113
+                      params:
+                        report_type: CUSTOMER_VALUE_PACKS
+                        customer_id: 1710147529419552
+                        airpay_id: 488606
+                        customer_mobile_number: 6068376685
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_VALUE_PACKS
+                      updated_at: '2024-03-19T15:38:54.971+05:30'
+                  meta:
+                    current_page: null
+                    first_page: 1
+                    first_page_url: /?page=1
+                    last_page: 1
+                    last_page_url: /?page=1
+                    next_page_url: null
+                    per_page: 10
+                    previous_page_url: null
+                    total: 3
+
+/admin/v1/report/customer-reward:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Generate Customer Reward Report
+    description: Generate Customer Reward Report
+    operationId: generateCustomerRewardReport
+    parameters:
+      - name: from
+        in: query
+        schema:
+          type: string
+          example: '2025-05-01'
+      - name: to
+        in: query
+        schema:
+          type: string
+          example: '2025-05-19'
+      - name: customerCode
+        in: query
+        schema:
+          type: string
+          example: ABCD006601
+      - name: customerMobileNumber
+        in: query
+        schema:
+          type: number
+          example: 6068376685
+      - name: airpayId
+        in: query
+        schema:
+          type: number
+          example: 488606
+    responses:
+      '200':
+        description: New Request
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 10:05:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '16'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+            examples:
+              New Request:
+                value:
+                  success: true
+
+/admin/v1/report/customer-reward/logs:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Fetch Customer Reward Report Logs
+    description: Fetch Customer Reward Report Logs
+    operationId: fetchCustomerRewardReportLogs
+    parameters:
+      - name: page
+        in: query
+        schema:
+          type: string
+          example: '1'
+      - name: limit
+        in: query
+        schema:
+          type: string
+          example: '10'
+    responses:
+      '200':
+        description: Create Customer Reward Copy
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 13:25:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '10286'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      admin_id:
+                        type: number
+                        example: 1712572422165807
+                      created_at:
+                        type: string
+                        example: '2024-03-19T15:35:45.060+05:30'
+                      error:
+                        type: boolean
+                        example: false
+                      error_details:
+                        nullable: true
+                        example: null
+                      file_url:
+                        type: string
+                        example: https://reports-cdn.novio.in/reports/customer-reward-report-2025-05-09-17-45-42-z60NW.csv
+                      from:
+                        type: string
+                        example: '1998-10-16T00:00:00.000+05:30'
+                      id:
+                        type: number
+                        example: 1712664942782142
+                      params:
+                        type: object
+                        properties:
+                          report_type:
+                            type: string
+                            example: CUSTOMER_REWARDS
+                      status:
+                        type: string
+                        example: PROCESSED
+                      success:
+                        type: boolean
+                        example: true
+                      to:
+                        type: string
+                        example: '2024-10-16T23:59:59.999+05:30'
+                      type:
+                        type: string
+                        example: CUSTOMER_REWARDS
+                      updated_at:
+                        type: string
+                        example: '2024-03-19T15:39:06.811+05:30'
+                  example:
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:35:45.060+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-reward-report-2025-05-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842744841114
+                      params:
+                        report_type: CUSTOMER_VALUE_PACKS
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_VALUE_PACKS
+                      updated_at: '2024-03-19T15:39:06.811+05:30'
+                meta:
+                  type: object
+                  properties:
+                    current_page:
+                      nullable: true
+                      example: null
+                    first_page:
+                      type: number
+                      example: 1
+                    first_page_url:
+                      type: string
+                      example: /?page=1
+                    last_page:
+                      type: number
+                      example: 1
+                    last_page_url:
+                      type: string
+                      example: /?page=1
+                    next_page_url:
+                      nullable: true
+                      example: null
+                    per_page:
+                      type: number
+                      example: 10
+                    previous_page_url:
+                      nullable: true
+                      example: null
+                    total:
+                      type: number
+                      example: 3
+            examples:
+              Create Reward Copy:
+                value:
+                  data:
+                    - admin_id: 1710842572724113
+                      created_at: '2024-03-19T15:35:45.060+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-reward-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842744841114
+                      params:
+                        report_type: CUSTOMER_VALUE_PACKS
+                        customer_id: 1710147529419552
+                        airpay_id: 488606
+                        customer_mobile_number: 6068376685
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_VALUE_PACKS
+                      updated_at: '2024-03-19T15:39:06.811+05:30'
+                    - admin_id: 1
+                      created_at: '2024-03-19T15:34:15.810+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-reward-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842655773188
+                      params:
+                        report_type: CUSTOMER_VALUE_PACKS
+                        customer_id: 1710147529419552
+                        airpay_id: 488606
+                        customer_mobile_number: 6068376685
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_VALUE_PACKS
+                      updated_at: '2024-03-19T15:39:00.207+05:30'
+                    - admin_id: 1
+                      created_at: '2024-03-19T15:32:52.806+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-reward-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842572724113
+                      params:
+                        report_type: CUSTOMER_VALUE_PACKS
+                        customer_id: 1710147529419552
+                        airpay_id: 488606
+                        customer_mobile_number: 6068376685
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_VALUE_PACKS
+                      updated_at: '2024-03-19T15:38:54.971+05:30'
+                  meta:
+                    current_page: null
+                    first_page: 1
+                    first_page_url: /?page=1
+                    last_page: 1
+                    last_page_url: /?page=1
+                    next_page_url: null
+                    per_page: 10
+                    previous_page_url: null
+                    total: 3
+
+
+/admin/v1/report/sbm-welcome-offers:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Generate Sbm Customer Welcome Offer Report
+    description: Generate Sbm Customer Welcome Offer Report
+    operationId: generateSbmCustomerWelcomeOfferReport
+    parameters:
+      - name: from
+        in: query
+        schema:
+          type: string
+          example: '2025-01-01'
+        required: true
+      - name: to
+        in: query
+        schema:
+          type: string
+          example: '2025-02-01'
+        required: true
+      - name: customerCode
+        in: query
+        schema:
+          type: string
+          example: ABCD006601
+      - name: customerMobileNumber
+        in: query
+        schema:
+          type: number
+          example: 6068376685
+      - name: welcomeOfferPromoCode
+        in: query
+        schema:
+          type: number
+          example: AHBVEH1NRFG
+    responses:
+      '200':
+        description: success
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 10:05:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '16'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+            examples:
+              New Request:
+                value:
+                  success: true
+
+/admin/v1/report/sbm-welcome-offers/logs:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    description: Sbm Customer Logs
+    summary: Fetch Sbm Customer Welcome Offer Report Logs
+    operationId: fetchSbmCustomerWelcomeOfferReportLogs
+    parameters:
+      - name: page
+        in: query
+        schema:
+          type: string
+          example: '1'
+      - name: limit
+        in: query
+        schema:
+          type: string
+          example: '10'
+    responses:
+      '200':
+        description: success
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 13:25:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '10286'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      admin_id:
+                        type: number
+                        example: 1712572422165807
+                      created_at:
+                        type: string
+                        example: '2024-03-19T15:35:45.060+05:30'
+                      error:
+                        type: boolean
+                        example: false
+                      error_details:
+                        nullable: true
+                        example: null
+                      file_url:
+                        type: string
+                        example: https://reports-cdn.novio.in/reports/sbm-welcome-offer-report-2024-04-09-17-45-42-z60NW.csv
+                      from:
+                        type: string
+                        example: '1998-10-16T00:00:00.000+05:30'
+                      id:
+                        type: number
+                        example: 1712664942782142
+                      params:
+                        type: object
+                        properties:
+                          report_type:
+                            type: string
+                            example: SBM_WELCOME_OFFER
+                      status:
+                        type: string
+                        example: PROCESSED
+                      success:
+                        type: boolean
+                        example: true
+                      to:
+                        type: string
+                        example: '2024-10-16T23:59:59.999+05:30'
+                      type:
+                        type: string
+                        example: SBM_WELCOME_OFFER
+                      updated_at:
+                        type: string
+                        example: '2024-03-19T15:39:06.811+05:30'
+                  example:
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:35:45.060+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/sbm-welcome-offer-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842744841114
+                      params:
+                        report_type: SBM_WELCOME_OFFER
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: SBM_WELCOME_OFFER
+                      updated_at: '2024-03-19T15:39:06.811+05:30'
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:34:15.810+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/sbm-welcome-offer-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842655773188
+                      params:
+                        report_type: SBM_WELCOME_OFFER
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: SBM_WELCOME_OFFER
+                      updated_at: '2024-03-19T15:39:00.207+05:30'
+                meta:
+                  type: object
+                  properties:
+                    current_page:
+                      nullable: true
+                      example: null
+                    first_page:
+                      type: number
+                      example: 1
+                    first_page_url:
+                      type: string
+                      example: /?page=1
+                    last_page:
+                      type: number
+                      example: 1
+                    last_page_url:
+                      type: string
+                      example: /?page=1
+                    next_page_url:
+                      nullable: true
+                      example: null
+                    per_page:
+                      type: number
+                      example: 10
+                    previous_page_url:
+                      nullable: true
+                      example: null
+                    total:
+                      type: number
+                      example: 3
+
+/admin/v1/report/spense-callback:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Generate Spense Callback Report
+    description: Generate Spense Callback Report
+    operationId: generateSpenseCallbackReport
+    parameters:
+      - name: from
+        in: query
+        schema:
+          type: string
+          example: '2025-01-01'
+        required: true
+      - name: to
+        in: query
+        schema:
+          type: string
+          example: '2025-02-01'
+        required: true
+      - name: spenseWebhookName
+        in: query
+        schema:
+          type: string
+          example: BANKING_CREDIT_CARD_ENHANCE_LIMIT_SUCCESS
+      - name: customerCode
+        in: query
+        schema:
+          type: string
+          example: ABCD006601
+    responses:
+      '200':
+        description: success
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 10:05:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '16'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+            examples:
+              New Request:
+                value:
+                  success: true
+
+/admin/v1/report/spense-callback/logs:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    description: Spense callback report Logs
+    summary: Fetch Spense callback Report Logs
+    operationId: fetchSpenseCallbackReportLogs
+    parameters:
+      - name: page
+        in: query
+        schema:
+          type: string
+          example: '1'
+      - name: limit
+        in: query
+        schema:
+          type: string
+          example: '10'
+    responses:
+      '200':
+        description: success
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 13:25:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '10286'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      admin_id:
+                        type: number
+                        example: 1712572422165807
+                      created_at:
+                        type: string
+                        example: '2024-03-19T15:35:45.060+05:30'
+                      error:
+                        type: boolean
+                        example: false
+                      error_details:
+                        nullable: true
+                        example: null
+                      file_url:
+                        type: string
+                        example: https://reports-cdn.novio.in/reports/spense-call-back-report-2024-04-09-17-45-42-z60NW.csv
+                      from:
+                        type: string
+                        example: '1998-10-16T00:00:00.000+05:30'
+                      id:
+                        type: number
+                        example: 1712664942782142
+                      params:
+                        type: object
+                        properties:
+                          report_type:
+                            type: string
+                            example: SPENSE_CALLBACK_REPORT
+                      status:
+                        type: string
+                        example: PROCESSED
+                      success:
+                        type: boolean
+                        example: true
+                      to:
+                        type: string
+                        example: '2024-10-16T23:59:59.999+05:30'
+                      type:
+                        type: string
+                        example: SPENSE_CALLBACK_REPORT
+                      updated_at:
+                        type: string
+                        example: '2024-03-19T15:39:06.811+05:30'
+                  example:
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:35:45.060+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/spense-call-back-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842744841114
+                      params:
+                        report_type: SPENSE_CALLBACK_REPORT
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: SPENSE_CALLBACK_REPORT
+                      updated_at: '2024-03-19T15:39:06.811+05:30'
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:34:15.810+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/spense-call-back-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842655773188
+                      params:
+                        report_type: SPENSE_CALLBACK_REPORT
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: SPENSE_CALLBACK_REPORT
+                      updated_at: '2024-03-19T15:39:00.207+05:30'
+                meta:
+                  type: object
+                  properties:
+                    current_page:
+                      nullable: true
+                      example: null
+                    first_page:
+                      type: number
+                      example: 1
+                    first_page_url:
+                      type: string
+                      example: /?page=1
+                    last_page:
+                      type: number
+                      example: 1
+                    last_page_url:
+                      type: string
+                      example: /?page=1
+                    next_page_url:
+                      nullable: true
+                      example: null
+                    per_page:
+                      type: number
+                      example: 10
+                    previous_page_url:
+                      nullable: true
+                      example: null
+                    total:
+                      type: number
+                      example: 3                      
+
+/admin/v1/report/customer-sbm-summary:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Generate Customer Sbm Summary
+    description: Generate Customer Sbm Summary
+    operationId: generateCustomerSbmSummaryReport
+    parameters:
+      - name: from
+        in: query
+        schema:
+          type: string
+          example: '2025-01-01'
+        required: true
+      - name: to
+        in: query
+        schema:
+          type: string
+          example: '2025-02-01'
+        required: true
+      - name: customerCode
+        in: query
+        schema:
+          type: string
+          example: ABCD006601
+      - name: customerMobileNumber
+        in: query
+        schema:
+          type: number
+          example: 6068376685
+      - name: customerSbmSummaryReportType
+        in: query
+        schema:
+          type: string
+          example: CARD_ISSUED
+    responses:
+      '200':
+        description: success
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 10:05:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '16'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+            examples:
+              New Request:
+                value:
+                  success: true
+
+/admin/v1/report/customer-sbm-summary/logs:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    description: Customer Sbm Summary Logs
+    summary: Fetch Customer Sbm Summary Logs
+    operationId: fetchSbmCustomerSbmSummaryReportLogs
+    parameters:
+      - name: page
+        in: query
+        schema:
+          type: string
+          example: '1'
+      - name: limit
+        in: query
+        schema:
+          type: string
+          example: '10'
+    responses:
+      '200':
+        description: success
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 13:25:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '10286'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      admin_id:
+                        type: number
+                        example: 1712572422165807
+                      created_at:
+                        type: string
+                        example: '2024-03-19T15:35:45.060+05:30'
+                      error:
+                        type: boolean
+                        example: false
+                      error_details:
+                        nullable: true
+                        example: null
+                      file_url:
+                        type: string
+                        example: https://reports-cdn.novio.in/reports/customer-sbm-summary-report-2024-04-09-17-45-42-z60NW.csv
+                      from:
+                        type: string
+                        example: '1998-10-16T00:00:00.000+05:30'
+                      id:
+                        type: number
+                        example: 1712664942782142
+                      params:
+                        type: object
+                        properties:
+                          report_type:
+                            type: string
+                            example: CUSTOMER_SBM_SUMMARY
+                      status:
+                        type: string
+                        example: PROCESSED
+                      success:
+                        type: boolean
+                        example: true
+                      to:
+                        type: string
+                        example: '2024-10-16T23:59:59.999+05:30'
+                      type:
+                        type: string
+                        example: CUSTOMER_SBM_SUMMARY
+                      updated_at:
+                        type: string
+                        example: '2024-03-19T15:39:06.811+05:30'
+                  example:
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:35:45.060+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-sbm-summary-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842744841114
+                      params:
+                        report_type: CUSTOMER_SBM_SUMMARY
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_SBM_SUMMARY
+                      updated_at: '2024-03-19T15:39:06.811+05:30'
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:34:15.810+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-sbm-summary-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842655773188
+                      params:
+                        report_type: CUSTOMER_SBM_SUMMARY
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_SBM_SUMMARY
+                      updated_at: '2024-03-19T15:39:00.207+05:30'
+                meta:
+                  type: object
+                  properties:
+                    current_page:
+                      nullable: true
+                      example: null
+                    first_page:
+                      type: number
+                      example: 1
+                    first_page_url:
+                      type: string
+                      example: /?page=1
+                    last_page:
+                      type: number
+                      example: 1
+                    last_page_url:
+                      type: string
+                      example: /?page=1
+                    next_page_url:
+                      nullable: true
+                      example: null
+                    per_page:
+                      type: number
+                      example: 10
+                    previous_page_url:
+                      nullable: true
+                      example: null
+                    total:
+                      type: number
+                      example: 3
+                     
+/admin/v1/report/customer-sbm-transaction-ledger:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Generate Customer Sbm Transaction Ledger
+    description: Generate Customer Sbm Transaction Ledger
+    operationId: generateCustomerSbmTransactionLedgerReport
+    parameters:
+      - name: from
+        in: query
+        schema:
+          type: string
+          example: '2025-01-01'
+        required: true
+      - name: to
+        in: query
+        schema:
+          type: string
+          example: '2025-02-01'
+        required: true
+      - name: customerCode
+        in: query
+        schema:
+          type: string
+          example: ABCD006601
+    responses:
+      '200':
+        description: success
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 10:05:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '16'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+            examples:
+              New Request:
+                value:
+                  success: true
+
+/admin/v1/report/customer-sbm-transaction-ledger/logs:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    description: Customer Sbm Transaction Ledger Report Logs
+    summary: Fetch Customer Sbm Transaction Ledger Report Logs
+    operationId: fetchSbmCustomerSbmTransactionLedgerReportLogs
+    parameters:
+      - name: page
+        in: query
+        schema:
+          type: string
+          example: '1'
+      - name: limit
+        in: query
+        schema:
+          type: string
+          example: '10'
+    responses:
+      '200':
+        description: success
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 13:25:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '10286'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      admin_id:
+                        type: number
+                        example: 1712572422165807
+                      created_at:
+                        type: string
+                        example: '2024-03-19T15:35:45.060+05:30'
+                      error:
+                        type: boolean
+                        example: false
+                      error_details:
+                        nullable: true
+                        example: null
+                      file_url:
+                        type: string
+                        example: https://reports-cdn.novio.in/reports/customer-sbm-transaction-ledger-report-2024-04-09-17-45-42-z60NW.csv
+                      from:
+                        type: string
+                        example: '1998-10-16T00:00:00.000+05:30'
+                      id:
+                        type: number
+                        example: 1712664942782142
+                      params:
+                        type: object
+                        properties:
+                          report_type:
+                            type: string
+                            example: CUSTOMER_SBM_TRANSACTION_LEDGER
+                      status:
+                        type: string
+                        example: PROCESSED
+                      success:
+                        type: boolean
+                        example: true
+                      to:
+                        type: string
+                        example: '2024-10-16T23:59:59.999+05:30'
+                      type:
+                        type: string
+                        example: CUSTOMER_SBM_TRANSACTION_LEDGER
+                      updated_at:
+                        type: string
+                        example: '2024-03-19T15:39:06.811+05:30'
+                  example:
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:35:45.060+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-sbm-transaction-ledger-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842744841114
+                      params:
+                        report_type: CUSTOMER_SBM_TRANSACTION_LEDGER
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_SBM_TRANSACTION_LEDGER
+                      updated_at: '2024-03-19T15:39:06.811+05:30'
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:34:15.810+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-sbm-transaction-ledger-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842655773188
+                      params:
+                        report_type: CUSTOMER_SBM_TRANSACTION_LEDGER
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_SBM_TRANSACTION_LEDGER
+                      updated_at: '2024-03-19T15:39:00.207+05:30'
+                meta:
+                  type: object
+                  properties:
+                    current_page:
+                      nullable: true
+                      example: null
+                    first_page:
+                      type: number
+                      example: 1
+                    first_page_url:
+                      type: string
+                      example: /?page=1
+                    last_page:
+                      type: number
+                      example: 1
+                    last_page_url:
+                      type: string
+                      example: /?page=1
+                    next_page_url:
+                      nullable: true
+                      example: null
+                    per_page:
+                      type: number
+                      example: 10
+                    previous_page_url:
+                      nullable: true
+                      example: null
+                    total:
+                      type: number
+                      example: 3
+                     
+/admin/v1/report/customer-dcb-transaction-ledger:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Generate Customer Dcb Transaction Ledger
+    description: Generate Customer Dcb Transaction Ledger
+    operationId: generateCustomerDcbTransactionLedgerReport
+    parameters:
+      - name: from
+        in: query
+        schema:
+          type: string
+          example: '2025-01-01'
+        required: true
+      - name: to
+        in: query
+        schema:
+          type: string
+          example: '2025-02-01'
+        required: true
+      - name: customerCode
+        in: query
+        schema:
+          type: string
+          example: ABCD006601
+    responses:
+      '200':
+        description: success
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 10:05:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '16'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+            examples:
+              New Request:
+                value:
+                  success: true
+
+/admin/v1/report/customer-dcb-transaction-ledger/logs:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    description: Customer Dcb Transaction Ledger Report Logs
+    summary: Fetch Customer Dcb Transaction Ledger Report Logs
+    operationId: fetchCustomerDcbTransactionLedgerReportLogs
+    parameters:
+      - name: page
+        in: query
+        schema:
+          type: string
+          example: '1'
+      - name: limit
+        in: query
+        schema:
+          type: string
+          example: '10'
+    responses:
+      '200':
+        description: success
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Tue, 19 Mar 2024 13:25:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '10286'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      admin_id:
+                        type: number
+                        example: 1712572422165807
+                      created_at:
+                        type: string
+                        example: '2024-03-19T15:35:45.060+05:30'
+                      error:
+                        type: boolean
+                        example: false
+                      error_details:
+                        nullable: true
+                        example: null
+                      file_url:
+                        type: string
+                        example: https://reports-cdn.novio.in/reports/customer-dcb-transaction-ledger-report-2024-04-09-17-45-42-z60NW.csv
+                      from:
+                        type: string
+                        example: '1998-10-16T00:00:00.000+05:30'
+                      id:
+                        type: number
+                        example: 1712664942782142
+                      params:
+                        type: object
+                        properties:
+                          report_type:
+                            type: string
+                            example: CUSTOMER_DCB_TRANSACTION_LEDGER
+                      status:
+                        type: string
+                        example: PROCESSED
+                      success:
+                        type: boolean
+                        example: true
+                      to:
+                        type: string
+                        example: '2024-10-16T23:59:59.999+05:30'
+                      type:
+                        type: string
+                        example: CUSTOMER_DCB_TRANSACTION_LEDGER
+                      updated_at:
+                        type: string
+                        example: '2024-03-19T15:39:06.811+05:30'
+                  example:
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:35:45.060+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-dcb-transaction-ledger-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842744841114
+                      params:
+                        report_type: CUSTOMER_DCB_TRANSACTION_LEDGER
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_DCB_TRANSACTION_LEDGER
+                      updated_at: '2024-03-19T15:39:06.811+05:30'
+                    - admin_id: 1712572422165807
+                      created_at: '2024-03-19T15:34:15.810+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/customer-dcb-transaction-ledger-report-2024-04-09-17-45-42-z60NW.csv
+                      from: '1998-10-16T00:00:00.000+05:30'
+                      id: 1710842655773188
+                      params:
+                        report_type: CUSTOMER_DCB_TRANSACTION_LEDGER
+                      status: PROCESSED
+                      success: true
+                      to: '2024-10-16T23:59:59.999+05:30'
+                      type: CUSTOMER_DCB_TRANSACTION_LEDGER
+                      updated_at: '2024-03-19T15:39:00.207+05:30'
+                meta:
+                  type: object
+                  properties:
+                    current_page:
+                      nullable: true
+                      example: null
+                    first_page:
+                      type: number
+                      example: 1
+                    first_page_url:
+                      type: string
+                      example: /?page=1
+                    last_page:
+                      type: number
+                      example: 1
+                    last_page_url:
+                      type: string
+                      example: /?page=1
+                    next_page_url:
+                      nullable: true
+                      example: null
+                    per_page:
+                      type: number
+                      example: 10
+                    previous_page_url:
+                      nullable: true
+                      example: null
+                    total:
+                      type: number
+                      example: 3
+
+/admin/v1/report/customer-lead-report:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Generate Customer Lead Report
+    description: Generate Customer Lead Report with Credilio lead details and AppsFlyer webhook data
+    operationId: generateCustomerLeadReport
+    parameters:
+      - name: from
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+          example: '2026-01-01'
+        description: Start date for the report (YYYY-MM-DD)
+      - name: to
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+          example: '2026-02-26'
+        description: End date for the report (YYYY-MM-DD)
+      - name: customer_code
+        in: query
+        required: false
+        schema:
+          type: string
+          example: 'N123456789'
+        description: Optional customer code to filter report
+      - name: customer_mobile_number
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 9876543210
+        description: Optional customer mobile number to filter report
+    responses:
+      '200':
+        description: Report generation request submitted successfully
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Wed, 26 Feb 2026 10:05:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '16'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+            examples:
+              Success:
+                value:
+                  success: true
+
+/admin/v1/report/customer-lead-report/logs:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Fetch Lead Report Logs
+    description: Fetch logs of generated Lead Reports
+    operationId: fetchLeadReportLogs
+    parameters:
+      - name: page
+        in: query
+        schema:
+          type: string
+          example: '1'
+        description: Page number for pagination
+      - name: limit
+        in: query
+        schema:
+          type: string
+          example: '10'
+        description: Number of records per page
+    responses:
+      '200':
+        description: AppsFlyer Attribution Report Logs
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Wed, 26 Feb 2026 13:25:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '10286'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      admin_id:
+                        type: number
+                        example: 1712572422165807
+                      created_at:
+                        type: string
+                        example: '2026-02-26T15:35:45.060+05:30'
+                      error:
+                        type: boolean
+                        example: false
+                      error_details:
+                        nullable: true
+                        example: null
+                      file_url:
+                        type: string
+                        example: https://reports-cdn.novio.in/reports/appsflyer-attribution-report-2026-02-26-15-39-03-FArme.csv
+                      from:
+                        type: string
+                        example: '2026-01-01T00:00:00.000+05:30'
+                      id:
+                        type: number
+                        example: 1710842744841114
+                      params:
+                        type: object
+                        properties:
+                          report_type:
+                            type: string
+                            example: APPSFLYER_ATTRIBUTION_REPORT
+                          customer_code:
+                            type: string
+                            nullable: true
+                            example: null
+                          customer_mobile_number:
+                            type: number
+                            nullable: true
+                            example: null
+                      status:
+                        type: string
+                        example: PROCESSED
+                      success:
+                        type: boolean
+                        example: true
+                      to:
+                        type: string
+                        example: '2026-02-26T23:59:59.999+05:30'
+                      type:
+                        type: string
+                        example: APPSFLYER_ATTRIBUTION_REPORT
+                      updated_at:
+                        type: string
+                        example: '2026-02-26T15:39:06.811+05:30'
+                  example:
+                    - admin_id: 1712572422165807
+                      created_at: '2026-02-26T15:35:45.060+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/appsflyer-attribution-report-2026-02-26-15-39-03-FArme.csv
+                      from: '2026-01-01T00:00:00.000+05:30'
+                      id: 1710842744841114
+                      params:
+                        report_type: APPSFLYER_ATTRIBUTION_REPORT
+                        customer_code: null
+                        customer_mobile_number: null
+                      status: PROCESSED
+                      success: true
+                      to: '2026-02-26T23:59:59.999+05:30'
+                      type: APPSFLYER_ATTRIBUTION_REPORT
+                      updated_at: '2026-02-26T15:39:06.811+05:30'
+                    - admin_id: 1712572422165807
+                      created_at: '2026-02-25T15:34:15.810+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/appsflyer-attribution-report-2026-02-25-15-38-57-IbgEt.csv
+                      from: '2026-01-01T00:00:00.000+05:30'
+                      id: 1710842655773188
+                      params:
+                        report_type: APPSFLYER_ATTRIBUTION_REPORT
+                        customer_code: N123456789
+                        customer_mobile_number: 9876543210
+                      status: PROCESSED
+                      success: true
+                      to: '2026-02-25T23:59:59.999+05:30'
+                      type: APPSFLYER_ATTRIBUTION_REPORT
+                      updated_at: '2026-02-25T15:39:00.207+05:30'
+                meta:
+                  type: object
+                  properties:
+                    current_page:
+                      nullable: true
+                      example: null
+                    first_page:
+                      type: number
+                      example: 1
+                    first_page_url:
+                      type: string
+                      example: /?page=1
+                    last_page:
+                      type: number
+                      example: 1
+                    last_page_url:
+                      type: string
+                      example: /?page=1
+                    next_page_url:
+                      nullable: true
+                      example: null
+                    per_page:
+                      type: number
+                      example: 10
+                    previous_page_url:
+                      nullable: true
+                      example: null
+                    total:
+                      type: number
+                      example: 2
+
+/admin/v1/report/refer-earn-report:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Generate Refer Earn Report
+    description: Generate Refer Earn Report with referral details for referrer and referee journeys
+    operationId: generateReferEarnReport
+    parameters:
+      - name: from
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+          example: '2026-01-01'
+        description: Start date for the report (YYYY-MM-DD)
+      - name: to
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+          example: '2026-02-26'
+        description: End date for the report (YYYY-MM-DD)
+      - name: customerCode
+        in: query
+        required: false
+        schema:
+          type: string
+          example: 'N123456789'
+        description: Optional customer code to filter report
+      - name: customerMobileNumber
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 9876543210
+        description: Optional customer mobile number to filter report
+    responses:
+      '200':
+        description: Report generation request submitted successfully
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Wed, 26 Feb 2026 10:05:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '16'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+            examples:
+              Success:
+                value:
+                  success: true
+
+/admin/v1/report/refer-earn-report/logs:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Reports
+    summary: Fetch Refer Earn Report Logs
+    description: Fetch logs of generated Refer Earn Reports
+    operationId: fetchReferEarnReportLogs
+    parameters:
+      - name: page
+        in: query
+        schema:
+          type: string
+          example: '1'
+        description: Page number for pagination
+      - name: limit
+        in: query
+        schema:
+          type: string
+          example: '10'
+        description: Number of records per page
+    responses:
+      '200':
+        description: Refer Earn Report Logs
+        headers:
+          Connection:
+            schema:
+              type: string
+              example: keep-alive
+          Date:
+            schema:
+              type: string
+              example: Wed, 26 Feb 2026 13:25:44 GMT
+          Keep-Alive:
+            schema:
+              type: string
+              example: timeout=5
+          content-length:
+            schema:
+              type: string
+              example: '10286'
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      admin_id:
+                        type: number
+                        example: 1712572422165807
+                      created_at:
+                        type: string
+                        example: '2026-02-26T15:35:45.060+05:30'
+                      error:
+                        type: boolean
+                        example: false
+                      error_details:
+                        nullable: true
+                        example: null
+                      file_url:
+                        type: string
+                        example: https://reports-cdn.novio.in/reports/refer-earn-referral-report-2026-02-26-15-39-03-FArme.csv
+                      from:
+                        type: string
+                        example: '2026-01-01T00:00:00.000+05:30'
+                      id:
+                        type: number
+                        example: 1710842744841114
+                      params:
+                        type: object
+                        properties:
+                          report_type:
+                            type: string
+                            example: REFER_EARN_REPORT
+                          customer_code:
+                            type: string
+                            nullable: true
+                            example: null
+                          customer_mobile_number:
+                            type: number
+                            nullable: true
+                            example: null
+                      status:
+                        type: string
+                        example: PROCESSED
+                      success:
+                        type: boolean
+                        example: true
+                      to:
+                        type: string
+                        example: '2026-02-26T23:59:59.999+05:30'
+                      type:
+                        type: string
+                        example: REFER_EARN_REPORT
+                      updated_at:
+                        type: string
+                        example: '2026-02-26T15:39:06.811+05:30'
+                  example:
+                    - admin_id: 1712572422165807
+                      created_at: '2026-02-26T15:35:45.060+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/refer-earn-referral-report-2026-02-26-15-39-03-FArme.csv
+                      from: '2026-01-01T00:00:00.000+05:30'
+                      id: 1710842744841114
+                      params:
+                        report_type: REFER_EARN_REPORT
+                        customer_code: null
+                        customer_mobile_number: null
+                      status: PROCESSED
+                      success: true
+                      to: '2026-02-26T23:59:59.999+05:30'
+                      type: REFER_EARN_REPORT
+                      updated_at: '2026-02-26T15:39:06.811+05:30'
+                    - admin_id: 1712572422165807
+                      created_at: '2026-02-25T15:34:15.810+05:30'
+                      error: false
+                      error_details: null
+                      file_url: https://reports-cdn.novio.in/reports/refer-earn-referral-report-2026-02-25-15-38-57-IbgEt.csv
+                      from: '2026-01-01T00:00:00.000+05:30'
+                      id: 1710842655773188
+                      params:
+                        report_type: REFER_EARN_REPORT
+                        customer_code: N123456789
+                        customer_mobile_number: 9876543210
+                      status: PROCESSED
+                      success: true
+                      to: '2026-02-25T23:59:59.999+05:30'
+                      type: REFER_EARN_REPORT
+                      updated_at: '2026-02-25T15:39:00.207+05:30'
+                meta:
+                  type: object
+                  properties:
+                    current_page:
+                      nullable: true
+                      example: null
+                    first_page:
+                      type: number
+                      example: 1
+                    first_page_url:
+                      type: string
+                      example: /?page=1
+                    last_page:
+                      type: number
+                      example: 1
+                    last_page_url:
+                      type: string
+                      example: /?page=1
+                    next_page_url:
+                      nullable: true
+                      example: null
+                    per_page:
+                      type: number
+                      example: 10
+                    previous_page_url:
+                      nullable: true
+                      example: null
+                    total:
+                      type: number
+                      example: 2

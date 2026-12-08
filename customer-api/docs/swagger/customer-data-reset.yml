@@ -1,0 +1,46 @@
+/data-reset/v1/customer:
+  post:
+    security:
+      - ApiKeyAuth: []
+    tags:
+      - Data Reset
+    summary: Reset customer pan & mobile
+    requestBody:
+      description: Reset customer pan and mobile data
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              mobile:
+                type: array
+                items:
+                  type: number
+                  example: 9999999994
+              pan:
+                type: array
+                items:
+                  type: string
+                  example: UXBCI7959B
+              email:
+                type: array
+                items:
+                  type: string
+                  example: customer@example.com
+            required:
+              - mobile
+    responses:
+      200:
+        description: Success
+
+/data-reset/v1/customer/logs:
+  get:
+    security:
+      - ApiKeyAuth: []
+    tags:
+      - Data Reset
+    summary: Logs of customer data reset requests
+    description: Logs of customer data reset requests
+    responses:
+      200:
+        description: Success

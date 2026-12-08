@@ -1,0 +1,28 @@
+export type NovioTrackingDataType = {
+  leadId?: number;
+  leadDate?: string;
+  advisorCode?: string;
+  assignedAdvisor?: string;
+  organizationCode?: string;
+  organizationName?: string;
+  currentRelationshipManagerName?: string;
+  regionalSalesManagerName?: string;
+  channelName?: string;
+  displayStatus?: string;
+  techStatus?: string;
+  currentSubStatus?: string;
+  submitDate?: string;
+  cardIssuedDate?: string;
+  applicationType?: string;
+  utmSource?: string;
+  utmPartnerName?: string;
+  utmCampaignName?: string;
+  utmOrgCode?: string;
+  utmAdvisorCode?: string;
+  utmAgentId?: string;
+  utmCard?: string;
+  utmCustomerId?: string;
+  utmApplyFor?: string;
+  utmTerm?: string;
+  utmMedium?: string;
+};

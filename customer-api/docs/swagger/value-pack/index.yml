@@ -1,0 +1,361 @@
+/customer/v1/value-pack/list:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Value Packs
+    summary: Value packs list for customer
+    requestBody:
+      description: value pack filter payload
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              grouped:
+                example: true
+              categories:
+                example: ['Travel']
+              sort:
+                example: 'Rating'
+    responses:
+      200:
+        description: Success
+
+/customer/v1/value-pack/purchase/{valuePackId}:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Value Packs
+    summary: Purchase a value pack
+    parameters:
+      - in: path
+        name: valuePackId
+        schema:
+          type: string
+          example: 7S7ile9xR6
+        required: true
+    requestBody:
+      required: true
+      description: purchase value pack payload
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              isTermsAccepted:
+                type: boolean
+                example: true
+            required:
+              - isTermsAccepted
+    responses:
+      200:
+        description: Success
+
+/customer/v1/value-pack/transaction-status/{orderId}:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Value Packs
+    summary: Get value pack transaction status
+    parameters:
+      - in: path
+        name: orderId
+        schema:
+          type: string
+          example: 7S7ile9xR6
+        required: true
+    responses:
+      200:
+        description: Success
+
+/customer/v1/value-pack/details:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Value Packs
+    summary: Get details of a specific value pack
+    parameters:
+      - in: query
+        name: valuePackId
+        description: ID of the value pack to retrieve
+        schema:
+          type: string
+      - in: query
+        name: groupId
+        description: ID of the group of value pack to retrieve
+        schema:
+          type: string
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                name:
+                  type: string
+                display_name:
+                  type: string
+                category:
+                  type: string
+                tag:
+                  type: string
+                benefit_worth:
+                  type: number
+                buy_for_amount:
+                  type: number
+                discount_percentage:
+                  type: number
+                header:
+                  type: string
+                long_description:
+                  type: string
+                short_description:
+                  type: string
+                benefit_worth_currency:
+                  type: string
+                value_pack_offers:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      logo:
+                        type: string
+                      offer_text:
+                        type: string
+                      offer_worth:
+                        type: number
+
+/customer/v1/value-pack/faq:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Value Packs
+    summary: get value pack faq
+    parameters:
+      - in: query
+        name: groupId
+        schema:
+          type: string
+          example: amazonbigbasket
+      - in: query
+        name: valuePackId
+        schema:
+          type: string
+          example: EvLKAGD2t7
+    responses:
+      200:
+        description: Success
+
+/customer/v1/value-pack/purchased:
+  get:
+    tags:
+      - Value Packs
+    summary: purchased value packs
+    parameters:
+      - in: query
+        name: valuePackId
+        schema:
+          type: string
+    security:
+      - BearerAuth: []
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                active:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/PurchasedValuePack'
+                pending:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/PurchasedValuePack'
+                expired:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/PurchasedValuePack'
+components:
+  schemas:
+    PurchasedValuePack:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        display_name:
+          type: string
+        category:
+          type: string
+        tag:
+          type: string
+        benefit_worth:
+          type: number
+        buy_for_amount:
+          type: number
+        discount_percentage:
+          type: number
+        header:
+          type: string
+        long_description:
+          type: string
+        short_description:
+          type: string
+        benefit_worth_currency:
+          type: string
+        value_pack_offers:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              logo:
+                type: string
+              offer_text:
+                type: string
+              offer_worth:
+                type: number
+
+/customer/v1/value-pack/special-offers/{offerId}:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Value Packs
+    summary: Special Offer value packs
+    parameters:
+      - in: path
+        name: offerId
+        required: true
+        description: offer id to get value packs
+        schema:
+          type: number
+    responses:
+      200:
+        description: Success
+
+/customer/v1/value-pack/special-offers/purchase/{valuePackId}:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Value Packs
+    summary: Purchase Special offer value pack
+    parameters:
+      - in: path
+        name: valuePackId
+        schema:
+          type: string
+          example: 7S7ile9xR6
+        required: true
+    requestBody:
+      required: true
+      description: purchase special offer value pack payload
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              offerId:
+                type: number
+                example: 1702874753336607
+              isTermsAccepted:
+                type: boolean
+                example: true
+            required:
+              - isTermsAccepted
+    responses:
+      200:
+        description: Success
+
+/customer/v1/value-pack/share:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Value Packs
+    summary: Share value pack
+    description: Retrieve value pack and share
+    parameters:
+      - name: valuePackId
+        in: query
+        description: ValuePackId
+        schema:
+          type: string
+          example: G9jFCpBcB2
+      - name: groupId
+        in: query
+        description: value pack group Id
+        schema:
+          type: string
+          example: amazonbigbasket
+    responses:
+      '200':
+        description: Successful response
+
+/customer/v1/value-pack/invoice/{valuePackId}:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Value Packs
+    summary: Invoice
+    description: Get invoice of purchased value pack
+    parameters:
+      - in: path
+        name: valuePackId
+        required: true
+        description: ID of the value pack to retrieve
+        schema:
+          type: string
+          example: G9jFCpBcB2
+    responses:
+      200:
+        description: Success
+
+/customer/v1/value-pack/thriwe-status/{orderId}:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Value Packs
+    parameters:
+      - in: path
+        name: orderId
+        required: true
+        schema:
+          type: string
+          example: 7S7ile9xR6
+    responses:
+      200:
+        description: Success
+        content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: SUCCESS
+                  dashboardUrl:
+                    type: string
+                    example: https://www.thriwe-dasboard-url.com
+                  waitTime:
+                    type: number
+                    example: 5

@@ -1,0 +1,50 @@
+paths:
+  /public/v1/splash-screen:
+    get:
+      tags:
+        - Public
+      summary: Fetch current splash screen for application
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  id: DEFAULT_SPLASH_SCREEN
+                  url: https://cdn.credilio.in/static/splash/credilio.gif
+                  duration: 1000
+
+  /public/v1/app-version:
+    post:
+      tags:
+        - Public
+      summary: App version API
+      requestBody:
+        description: Provide the App Version
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  enum: [ADVISOR, CUSTOMER]
+                version:
+                  type: string
+                  example: '1.0.0'
+                platform:
+                  type: string
+                  enum: [ANDROID, IOS]
+                sdkVersion:
+                  type: number
+                  example: 26
+              required:
+                - type
+                - version
+                - platform
+                - sdkVersion
+      responses:
+        200:
+          description: Success

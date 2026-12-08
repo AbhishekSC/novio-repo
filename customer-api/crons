@@ -1,0 +1,199 @@
+# 0 6 * * *      cd /usr/src/app && /usr/local/bin/node ace thriwe:store_value_pack  >> /opt/cron-logs/thriwe-store-value-pack 2>&1
+
+# 30 6 * * *     cd /usr/src/app && /usr/local/bin/node ace clevertap:value-pack-purchased  >> /opt/cron-logs/clevertap-value-pack-purchased.txt 2>&1
+
+# 0 7 * * *      cd /usr/src/app && /usr/local/bin/node ace report:external-partner-api-error-log  >> /opt/cron-logs/external-partner-api-error-log.txt 2>&1
+
+# 0 */1 * * *    cd /usr/src/app && /usr/local/bin/node ace value-pack:remove-duplicate-entries  >> /opt/cron-logs/value-pack-remove-duplicate-log.txt 2>&1
+
+1-59/30 * * * *   cd /usr/src/app && /usr/local/bin/node ace clevertap:retry >> /opt/cron-logs/clevertap-retry.log 2>&1
+
+# */30 * * * *   cd /usr/src/app && /usr/local/bin/node ace singular:retry >> /opt/cron-logs/singular-retry.log 2>&1
+
+# 0 */1 * * *    cd /usr/src/app && /usr/local/bin/node ace customer:kpi-report  >> /opt/cron-logs/customer-kpi-report-log.txt 2>&1
+
+# 2 12 * * *     cd /usr/src/app && /usr/local/bin/node ace card:remove_pending  >> /opt/cron-logs/remove-pending-cards-log.txt 2>&1
+
+1-59/20 * * * *   cd /usr/src/app && /usr/local/bin/node ace spense:webhook-retry >> /opt/cron-logs/webhook-retry-log.txt 2>&1
+
+3-59/30 * * * *   cd /usr/src/app && /usr/local/bin/node ace clevertap:webhook-retry >> /opt/cron-logs/clevertap-webhook-retry.log 2>&1
+
+# */15 * * * *   cd /usr/src/app && /usr/local/bin/node ace payment:transaction_callback_retry >> /opt/cron-logs/payment-transaction-callback-retry.log 2>&1
+
+# */15 * * * *   cd /usr/src/app && /usr/local/bin/node ace thriwe:reprocess >> /opt/cron-logs/thriwe-reprocess-log.txt 2>&1
+
+# */15 * * * *   cd /usr/src/app && /usr/local/bin/node ace value-pack:retry-invoice >> /opt/cron-logs/vp-retry-invoice-log.txt 2>&1
+
+# */30 * * * *   cd /usr/src/app && /usr/local/bin/node ace cache:dashboard >> /opt/cron-logs/customer-dashboard.log 2>&1
+
+*/10 * * * *   cd /usr/src/app && /usr/local/bin/node ace generate:query-report >> /opt/cron-logs/query-report.log 2>&1
+
+*/1 * * * *   cd /usr/src/app && /usr/local/bin/node ace payment:mark-cancelled-for-missing-callback >> /opt/cron-logs/payment-mark-cancelled-for-missing-callback.log 2>&1
+
+# */5 * * * *   cd /usr/src/app && /usr/local/bin/node ace thriwe:retry >> /opt/cron-logs/retry-failed-thriwe.log 2>&1
+
+7-59/30 * * * *   cd /usr/src/app && /usr/local/bin/node ace mixpanel:retry >> /opt/cron-logs/mixpanel-retry.log 2>&1
+
+12 9 * * *   cd /usr/src/app && /usr/local/bin/node --max-old-space-size=3072 ace report:sbm-callback-report >> /opt/cron-logs/sbm-callback-report.log 2>&1
+
+9-59/10 * * * *   cd /usr/src/app && /usr/local/bin/node ace retry:bureau-report >> /opt/cron-logs/bureau-report-retry.log 2>&1
+
+41-50/40 * * * *   cd /usr/src/app && /usr/local/bin/node ace credilio:sbm-status-update-retry >> /opt/cron-logs/credilio-sbm-status-update-retry.log 2>&1
+
+06 05,13,21 * * * cd /usr/src/app && /usr/local/bin/node ace spense:customer-mark-card-issued >> /opt/cron-logs/customer-spense-mark-card-issued.log 2>&1
+
+# 0 9 * * *   cd /usr/src/app && /usr/local/bin/node ace customer:upi-enable >> /opt/cron-logs/customer-upi-enable.log 2>&1
+
+# Migrated to novio-reward-service — its own crons file now runs this instead.
+# 7-59/10 * * * *   cd /usr/src/app && /usr/local/bin/node ace rewards:assignment-retry >> /opt/cron-logs/rewards-assignment-retry.log 2>&1
+
+# Migrated to novio-reward-service — its own crons file now runs this instead.
+# 23 0 * * *   cd /usr/src/app && /usr/local/bin/node ace reward:expire-promotional-coins >> /opt/cron-logs/rewards-expire-promotional-coins.log 2>&1
+
+*/15 * * * *   cd /usr/src/app && /usr/local/bin/node ace payment:status-update >> /opt/cron-logs/payment-status-update.log 2>&1
+
+0 8 1 * *   cd /usr/src/app && /usr/local/bin/node ace report:rewards-redemption >> /opt/cron-logs/rewards-redemption.log 2>&1
+
+5 6 * * *   cd /usr/src/app && /usr/local/bin/node ace rewards:sbm-coins-fetch >> /opt/cron-logs/rewards-sbm-coins-fetch.log 2>&1
+
+*/15 * * * *   cd /usr/src/app && /usr/local/bin/node ace rewards:sbm-queue-retry >> /opt/cron-logs/rewards-sbm-queue-retry.log 2>&1
+
+*/5 * * * *   cd /usr/src/app && /usr/local/bin/node ace rewards:earned-rewards-retry >> /opt/cron-logs/earned-rewards-retry.log 2>&1
+
+0 10,15 * * * cd /usr/src/app && /usr/local/bin/node ace report:sbm-card-closure-withdrawal-failure >> /opt/cron-logs/sbm-card-closure-withdrawal-failure.log 2>&1
+
+# reprocess sbm summary command
+#*/30 * * * * ubuntu pkill -9 -f "node ace customer-summary:sbm-reprocess" || true && \cd /usr/src/app && /usr/local/bin/node ace customer-summary:sbm-reprocess >> /opt/cron-logs/customer-summary-process.log 2>&1
+
+# reprocess sbm transaction ledger cmd
+#*/30 * * * * ubuntu pkill -9 -f "node ace customer-ledger:sbm-reprocess" || true && \cd /usr/src/app && /usr/local/bin/node ace customer-ledger:sbm-reprocess >> /opt/cron-logs/customer-ledger-process.log 2>&1
+
+*/10 * * * * cd /usr/src/app && /usr/local/bin/node ace customer-summary:sbm-generate >> /opt/cron-logs/sbm-summary-generate.log 2>&1
+
+*/10 * * * * cd /usr/src/app && /usr/local/bin/node ace customer-summary:dcb-generate >> /opt/cron-logs/dcb-summary-generate.log 2>&1
+
+*/15 * * * * cd /usr/src/app && /usr/local/bin/node ace customer-ledger:sbm-generate >> /opt/cron-logs/sbm-ledger-generate.log 2>&1
+
+*/15 * * * * cd /usr/src/app && /usr/local/bin/node ace customer-ledger:dcb-generate >> /opt/cron-logs/dcb-ledger-generate.log 2>&1
+
+# reprocess dcb transaction ledger cmd
+#*/30 * * * * ubuntu pkill -9 -f "customer-ledger:dcb-reprocess" || true && \cd /usr/src/app && /usr/local/bin/node ace customer-ledger:dcb-reprocess >> /opt/cron-logs/customer-dcb-ledger-re-process.log 2>&1
+
+# 0 10,15,18 * * * cd /usr/src/app && /usr/local/bin/node ace report:payment-cards-issued >> /opt/cron-logs/payment-cards-issued.log 2>&1
+
+# 0 7 1 * * cd /usr/src/app && /usr/local/bin/node ace reward:reset-milestones >> /opt/cron-logs/reward-reset-milestones.log 2>&1
+
+# 0 */3 1 * * cd /usr/src/app && /usr/local/bin/node ace reward:retry-reset-milestones >> /opt/cron-logs/reward-retry-reset-milestones.log 2>&1
+
+*/20 * * * *   cd /usr/src/app && /usr/local/bin/node ace rewards:transaction-reprocess >> /opt/cron-logs/reward-transaction-reprocess 2>&1
+
+*/15 * * * *   cd /usr/src/app && /usr/local/bin/node ace rewards:velocity-alert-report >> /opt/cron-logs/reward-velocity-alert-report 2>&1
+
+0 18 * * *   cd /usr/src/app && /usr/local/bin/node ace customer:spense-webhook-event-master >> /opt/cron-logs/customer-spense-webhook-event-master 2>&1
+
+20 8,14,20 * * *   cd /usr/src/app && /usr/local/bin/node ace report:device-security-detail >> /opt/cron-logs/device-security-detail.log 2>&1
+
+*/30 * * * *   cd /usr/src/app && /usr/local/bin/node ace apps-flyer:retry >> /opt/cron-logs/apps-flyer-retry.log 2>&1
+
+# Migrated to novio-reward-service — its own crons file now runs this instead.
+# 0 */1 * * *   cd /usr/src/app && /usr/local/bin/node ace rewards:assignment-retry --step IN_PROGRESS  >> /opt/cron-logs/rewards-assignment-retry.log 2>&1
+
+0 5,13 */1 * *  cd /usr/src/app && /usr/local/bin/node ace bureau:report-refresh >> /opt/cron-logs/bureau-report-refresh.log 2>&1
+
+0 1,19 */1 * *  cd /usr/src/app && /usr/local/bin/node ace novio-score:reset-history >> /opt/cron-logs/novio-score-reset-history.log 2>&1
+
+30 1,19 */1 * *  cd /usr/src/app && /usr/local/bin/node ace novio-score:update-status >> /opt/cron-logs/novio-score-update-status.log 2>&1
+
+*/15 * * * *   cd /usr/src/app && /usr/local/bin/node ace dcb:spense-webhook-retry >> /opt/cron-logs/dcb-spense-webhook-retry.log 2>&1
+
+5 9,13,16 * * *   cd /usr/src/app && /usr/local/bin/node ace sbm:vkyc-calling-report-upload-sftp >> /opt/cron-logs/sbm-vkyc-calling-report-upload-sftp.log 2>&1
+
+# refer earn start
+# 40 6 1 * *   cd /usr/src/app && /usr/local/bin/node ace refer-earn:coins-process >> /opt/cron-logs/refer-earn-coins-process.log 2>&1
+
+*/30 * * * *  cd /usr/src/app && /usr/local/bin/node ace refer-earn:payout-event --receipt-type REFERRER >> /opt/cron-logs/refer-earn-payout-event-referrer.log 2>&1
+
+*/30 * * * *  cd /usr/src/app && /usr/local/bin/node ace refer-earn:payout-event --receipt-type REFEREE >> /opt/cron-logs/refer-earn-payout-event-referee.log 2>&1
+# refer earn end
+
+# Moved to novio-reward-service's own crontab — BookingTransaction lives
+# there now, and onarrival:process-fulfillment-coins here is just a loud
+# no-op stub.
+# 15 8 * * *  cd /usr/src/app && /usr/local/bin/node ace onarrival:process-fulfillment-coins >> /opt/cron-logs/onarrival-fulfillment-coins.log 2>&1
+
+30 5 * * *   cd /usr/src/app && /usr/local/bin/node ace google-ads:conversion-upload-sftp >> /opt/cron-logs/google-ads-conversion-upload-sftp.log 2>&1
+
+# Moved to novio-reward-service's own crontab — see the note above.
+# 0 8 * * *   cd /usr/src/app && /usr/local/bin/node ace onarrival:process-fulfillment-coins >> /opt/cron-logs/onarrival-fulfillment-coins.log 2>&1
+
+0 2 * * *      cd /usr/src/app && /usr/local/bin/node ace cleanup:idempotency-keys >> /opt/cron-logs/idempotency-cleanup.log 2>&1
+
+# Moved to novio-reward-service's own crontab — BookingTransaction (and its
+# refund metadata) lives there now, and on-arrival:refund-retry here is just
+# a loud no-op stub.
+# */5 * * * *   cd /usr/src/app && /usr/local/bin/node ace on-arrival:refund-retry >> /opt/cron-logs/on-arrival-refund-retry.log 2>&1
+
+15 14 * * *  cd /usr/src/app && /usr/local/bin/node ace dcb:earned-rewards-process >> /opt/cron-logs/dcb-earned-rewards-process.log 2>&1
+
+42 0,2,4,6 * * *   cd  /usr/src/app && /usr/local/bin/node ace lead:expire --lender CREDILIO_GILD >> /opt/cron-logs/lead-expire.log 2>&1
+
+48 0,2,4,6 * * *   cd  /usr/src/app && /usr/local/bin/node ace lead:expire --lender DCB_NOVIO >> /opt/cron-logs/lead-expire.log 2>&1
+
+56 0,2,4,6 * * *   cd  /usr/src/app && /usr/local/bin/node ace lead:expire --lender YES_NOVIO >> /opt/cron-logs/lead-expire.log 2>&1
+
+52 0,2,4 * * *   cd  /usr/src/app && /usr/local/bin/node ace lead:expire --lender IOB_NOVIO >> /opt/cron-logs/lead-expire.log 2>&1
+
+10 */2 * * *   cd  /usr/src/app && /usr/local/bin/node ace sbm:rewards-burn-retry >> /opt/cron-logs/sbm-rewards-burn-retry.log 2>&1
+
+25 8 * * *  cd /usr/src/app && /usr/local/bin/node ace iob:vkyc-timeline-expiry >> /opt/cron-logs/iob-vkyc-timeline-expiry.log 2>&1
+
+45 8 * * *  cd /usr/src/app && /usr/local/bin/node ace report:sbm-visa-migration-outstanding >> /opt/cron-logs/report-sbm-visa-migration-outstanding.log 2>&1
+
+5 */1 * * *  cd /usr/src/app && /usr/local/bin/node ace iob:vkyc-status-process >> /opt/cron-logs/iob-vkyc-status-process.log 2>&1
+
+10 8 * * *  cd /usr/src/app && /usr/local/bin/node ace iob:aadhaar-timeline-expiry >> /opt/cron-logs/iob-aadhaar-timeline-expiry.log 2>&1
+
+20 8 * * *  cd /usr/src/app && /usr/local/bin/node ace iob:retry-failed-refund >> /opt/cron-logs/iob-retry-failed-refund.log 2>&1
+
+*/10 * * * *    cd /usr/src/app && /usr/local/bin/node ace iob:check-payment-status >> /opt/cron-logs/iob-check-payment-status.log 2>&1
+
+10 23 * * *  cd /usr/src/app && /usr/local/bin/node ace iob-cc:data-purge >> /opt/cron-logs/iob-cc-data-purge.log 2>&1
+
+10 8,12,16,20 * * *  cd /usr/src/app && /usr/local/bin/node ace iob:check-refund-status >> /opt/cron-logs/iob-check-refund-status.log 2>&1
+
+0 23 * * *  cd /usr/src/app && /usr/local/bin/node ace sync:novio-card-issued-lead-with-credilio-lead >> /opt/cron-logs/novio-card-issued-lead-with-credilio-lead.log 2>&1
+
+*/30 * * * *  cd /usr/src/app && /usr/local/bin/node ace iob:etb-customer-process >> /opt/cron-logs/iob-etb-customer-process.log 2>&1
+
+12 4 * * *  cd /usr/src/app && /usr/local/bin/node ace iob:expired-order-status >> /opt/cron-logs/iob-expired-order-status.log 2>&1
+
+23 4 * * *  cd /usr/src/app && /usr/local/bin/node ace iob:stuck-lead-refund-process >> /opt/cron-logs/iob-stuck-lead-refund-process.log 2>&1
+
+# stopped crons are moved here
+# 10 9,13,16 * * *   cd /usr/src/app && /usr/local/bin/node ace dcb:vkyc-calling-report-upload-sftp >> /opt/cron-logs/dcb-vkyc-calling-report-upload-sftp.log 2>&1
+
+# refer cron job 
+
+45 6 * * 2  cd /usr/src/app && /usr/local/bin/node ace report:refer-earn-payout >> /opt/cron-logs/report-refer-earn-payout-finance.log 2>&1
+
+10 9,20 * * *  cd /usr/src/app && /usr/local/bin/node ace report:upi-webhook --type raw >> /opt/cron-logs/report-upi-webhook 2>&1
+
+30 8,18 * * *  cd /usr/src/app && /usr/local/bin/node ace report:refer-earn-report --type referral >> /opt/cron-logs/report-refer-earn 2>&1
+
+40 7 1 * * cd /usr/src/app && /usr/local/bin/node ace report:refer-earn-report --type credit-coin >> /opt/cron-logs/report-refer-earn 2>&1
+
+# kafka consumer retry job (enable once verified)
+*/10 * * * *   cd /usr/src/app && /usr/local/bin/node ace kafka:consumer-retry >> /opt/cron-logs/kafka-consumer-retry.log 2>&1
+
+# reward-service reliability sweeps — built during the coins/vouchers migration,
+# never scheduled until now. Each catches a different class of stuck/lost event
+# between customer-api and reward-service (see Reward_Service_Migration_Checklist.xlsx).
+2-59/10 * * * *   cd /usr/src/app && /usr/local/bin/node ace kafka:outbox-retry >> /opt/cron-logs/kafka-outbox-retry.log 2>&1
+
+4-59/15 * * * *   cd /usr/src/app && /usr/local/bin/node ace onarrival:reconcile-coin-transitions >> /opt/cron-logs/onarrival-reconcile-coin-transitions.log 2>&1
+
+6-59/15 * * * *   cd /usr/src/app && /usr/local/bin/node ace rewards:earn-ack-timeout-sweep >> /opt/cron-logs/rewards-earn-ack-timeout-sweep.log 2>&1
+
+8-59/15 * * * *   cd /usr/src/app && /usr/local/bin/node ace dcb:earn-ack-timeout-sweep >> /opt/cron-logs/dcb-earn-ack-timeout-sweep.log 2>&1
+
+15 * * * *   cd /usr/src/app && /usr/local/bin/node ace cache:reconcile-payment-transactions --hours=2 >> /opt/cron-logs/cache-reconcile-payment-transactions.log 2>&1

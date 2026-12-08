@@ -1,0 +1,649 @@
+{
+  "info": {
+    "name": "Reward Service <-> Novio API (Voucher Migration) v3",
+    "description": "Internal service-to-service endpoints built during the Coins + Voucher migration from novio-api (customer-api) into novio-reward-service. All requests use x-api-key auth, not customer login tokens.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "rewardServiceBaseUrl",
+      "value": "http://localhost:3333"
+    },
+    {
+      "key": "novioApiBaseUrl",
+      "value": "http://localhost:3334"
+    },
+    {
+      "key": "rewardServiceApiKey",
+      "value": "REPLACE_WITH_REWARD_SERVICE_API_KEY_ENV_VALUE"
+    },
+    {
+      "key": "customerId",
+      "value": "1707886611121867"
+    },
+    {
+      "key": "voucherId",
+      "value": "Zomato_QC_1_500"
+    },
+    {
+      "key": "transactionId",
+      "value": "1790268189706620"
+    },
+    {
+      "key": "rewardTransactionId",
+      "value": "5146"
+    },
+    {
+      "key": "orderId",
+      "value": "novio_test_order_123"
+    }
+  ],
+  "item": [
+    {
+      "name": "Reward Service - Internal APIs (novio-api calls these)",
+      "item": [
+        {
+          "name": "BURN - Initiate hold",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/burn/initiate",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "burn",
+                "initiate"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": {{customerId}},\n  \"coins\": 75,\n  \"voucherId\": \"{{voucherId}}\",\n  \"orderId\": \"{{orderId}}\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BURN - Complete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/burn/{{rewardTransactionId}}/complete",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "burn",
+                "{{rewardTransactionId}}",
+                "complete"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BURN - Cancel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/burn/{{rewardTransactionId}}/cancel",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "burn",
+                "{{rewardTransactionId}}",
+                "cancel"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isReprocess\": false\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BURN - Refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/burn/{{rewardTransactionId}}/refund",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "burn",
+                "{{rewardTransactionId}}",
+                "refund"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BURN - Mark refund initiated",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/burn/{{rewardTransactionId}}/mark-refund-initiated",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "burn",
+                "{{rewardTransactionId}}",
+                "mark-refund-initiated"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BURN - Update refund status to success",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/burn/{{rewardTransactionId}}/update-refund-status-to-success",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "burn",
+                "{{rewardTransactionId}}",
+                "update-refund-status-to-success"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Vouchers - Catalog list",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/vouchers?customerId={{customerId}}&page=1&limit=20",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "vouchers"
+              ],
+              "query": [
+                {
+                  "key": "customerId",
+                  "value": "{{customerId}}"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "V1 (denormalized VoucherMaster) catalog listing, owned end-to-end by reward-service. Self-contained: uses the customer's own reward-service balance, no cross-service call needed. Add &appVersion=1.9.6 (or above) to switch to the V2 (pricing-tier-aware) listing instead."
+          },
+          "response": []
+        },
+        {
+          "name": "Vouchers - Purchase prepare",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/vouchers/purchase/prepare",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "vouchers",
+                "purchase",
+                "prepare"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": {{customerId}},\n  \"voucherId\": \"{{voucherId}}\",\n  \"appVersion\": \"1.9.6\"\n}"
+            },
+            "description": "Voucher lookup + pricing-tier resolution + coins/eligibility decision, owned by reward-service. Omit appVersion (or use a pre-1.9.6 value) to test the V1 path instead. Calls back into novio-api for card-tier + velocity/block-list/monthly-cap checks. Read-only \u2014 does NOT touch Payment or place a coin hold, safe to call freely."
+          },
+          "response": []
+        },
+        {
+          "name": "Customers - Transaction history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/customers/{{customerId}}/transaction-history?page=1&limit=20",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "customers",
+                "{{customerId}}",
+                "transaction-history"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "status",
+                  "value": "CREDIT",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Reward-service's own copy of transaction history (every migrated source). novio-api merges this with its remaining local (OnArrival-only) rows in getRewardsTransactionHistory() \u2014 post-migration coin activity was previously missing from the customer's history screen entirely, since novio-api never queried reward-service for it. status is optional (SUCCESS/FAILED/IN_PROGRESS/REFUND/CREDIT/EXPIRED)."
+          },
+          "response": []
+        },
+        {
+          "name": "Customers - Get balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/customers/{{customerId}}/balance",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "customers",
+                "{{customerId}}",
+                "balance"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Customers - Monthly earned",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/customers/{{customerId}}/monthly-earned?month=current",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "customers",
+                "{{customerId}}",
+                "monthly-earned"
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "current"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Customers - Current month coin spent",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/customers/{{customerId}}/current-month-coin-spent",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "customers",
+                "{{customerId}}",
+                "current-month-coin-spent"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Voucher Assignment - Get status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/vouchers/assignment/status?customerId={{customerId}}&transactionId={{transactionId}}",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "vouchers",
+                "assignment",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "customerId",
+                  "value": "{{customerId}}"
+                },
+                {
+                  "key": "transactionId",
+                  "value": "{{transactionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Voucher Assignment - Mark refund initiated",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/vouchers/assignment/mark-refund-initiated",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "vouchers",
+                "assignment",
+                "mark-refund-initiated"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": {{customerId}},\n  \"transactionId\": {{transactionId}}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Voucher Assignment - Retry or create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{rewardServiceBaseUrl}}/internal/v1/vouchers/assignment/retry-or-create",
+              "host": [
+                "{{rewardServiceBaseUrl}}"
+              ],
+              "path": [
+                "internal",
+                "v1",
+                "vouchers",
+                "assignment",
+                "retry-or-create"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": {{customerId}},\n  \"voucherId\": \"{{voucherId}}\",\n  \"transactionId\": {{transactionId}},\n  \"voucherPartner\": \"QWIKCILVER\",\n  \"rewardTransactionId\": {{rewardTransactionId}}\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Novio API - Reward Service facing APIs (reward-service calls these)",
+      "item": [
+        {
+          "name": "Vouchers - Initiate payment refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{novioApiBaseUrl}}/reward-service/v1/vouchers/refund",
+              "host": [
+                "{{novioApiBaseUrl}}"
+              ],
+              "path": [
+                "reward-service",
+                "v1",
+                "vouchers",
+                "refund"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": {{customerId}},\n  \"transactionId\": {{transactionId}}\n}"
+            },
+            "description": "Note: this will attempt a REAL Airpay/PayU gateway refund call unless PaymentGateway is stubbed. Only hit this against a real transactionId you actually intend to refund."
+          },
+          "response": []
+        },
+        {
+          "name": "Customers - Get profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{novioApiBaseUrl}}/reward-service/v1/customers/{{customerId}}/profile",
+              "host": [
+                "{{novioApiBaseUrl}}"
+              ],
+              "path": [
+                "reward-service",
+                "v1",
+                "customers",
+                "{{customerId}}",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Customers - Get card tier",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{novioApiBaseUrl}}/reward-service/v1/customers/{{customerId}}/card-tier",
+              "host": [
+                "{{novioApiBaseUrl}}"
+              ],
+              "path": [
+                "reward-service",
+                "v1",
+                "customers",
+                "{{customerId}}",
+                "card-tier"
+              ]
+            },
+            "description": "Fresh (never cached) read of the customer's SBM/DCB/YesBank/IOB card-issuance state, used by reward-service's pricing-tier resolution and purchase eligibility."
+          },
+          "response": []
+        },
+        {
+          "name": "Vouchers - Purchase eligibility check",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{rewardServiceApiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{novioApiBaseUrl}}/reward-service/v1/vouchers/purchase-eligibility-check",
+              "host": [
+                "{{novioApiBaseUrl}}"
+              ],
+              "path": [
+                "reward-service",
+                "v1",
+                "vouchers",
+                "purchase-eligibility-check"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": {{customerId}},\n  \"voucherId\": \"{{voucherId}}\",\n  \"voucherName\": \"Test Voucher\",\n  \"brandName\": \"Test Brand\"\n}"
+            },
+            "description": "Velocity check + redemption block list + current-month redeemed-denomination amount \u2014 Payment/Phase-3-scoped data that stays in novio-api. Called by reward-service's purchase-prepare flow."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

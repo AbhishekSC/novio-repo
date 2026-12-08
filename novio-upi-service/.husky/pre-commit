@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+set -e
+
+echo "🔍 Running lint-staged..."
+npx lint-staged
+
+
+echo "🔍 Running SonarQube analysis..."
+npx sonar-scanner
+
+echo "✅ Pre-commit checks passed."

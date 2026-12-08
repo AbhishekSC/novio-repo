@@ -1,0 +1,293 @@
+paths:
+  /customer/v1/register/store-hash-mobile:
+    post:
+      tags:
+        - Customer registration
+      summary: Store hash and mobile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mobile:
+                  type: integer
+                  example: 9876543210
+                hash:
+                  type: string
+                  example: randomHash
+                fullName:
+                  type: string
+                  example: john doe
+                deviceData:
+                  type: object
+                  properties:
+                    token:
+                      type: string
+                      example: cI-Bb591TomeUZpaK2GF5i:APA91bHaHNHlh8tyG-LkgRLyZa1TKDQaM24o8RH6tIrauFn0GPvDvjQOR710CG_5_yctbAjXsTrlWbZT7Bctfku4Y7Gs9TSKlU1gnUjBICTIAKW16Nnf-xDfzxY6qwZCedirzdFITuf_
+                    deviceId:
+                      type: string
+                      example: f2c8a3c79c06ae98
+                    platform:
+                      type: string
+                      example: ANDROID
+                    deviceInfo:
+                      type: object
+                      properties:
+                        model:
+                          type: string
+                          example: Oneplus 8
+                        brand:
+                          type: string
+                          example: Oneplus
+                        imei:
+                          type: string
+                          example: 876HGB786GB
+                        osVersion:
+                          type: number
+                          example: 14
+                        location:
+                          type: object
+                          properties:
+                            lat:
+                              type: string
+                              example: 41.40338
+                            lng:
+                              type: string
+                              example: 2.17403
+                    androidId:
+                      type: string
+                      example: f959a2d0c476b89f
+                    androidAdvId:
+                      type: string
+                      example: 7feba82c-2900-4f31-92aa-ee61dfa7d509
+                    androidSetId:
+                      type: string
+                      example: 43c5ce11-f6ec-5c34-6add-21ae4fe15d06
+      responses:
+        200:
+          description: Success
+
+  /customer/v1/register/store-pan:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - Customer registration
+      summary: Store Pan
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pan:
+                  type: string
+                  example: AAAPA1111A
+                firstName:
+                  type: string
+                  example: John
+                middleName:
+                  type: string
+                  example: Chanel
+                lastName:
+                  type: string
+                  example: Doe
+                isTermsAccepted:
+                  type: boolean
+                  example: true
+              required:
+                - pan
+                - lastName
+                - isTermsAccepted
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: number
+                    example: 1702874753336607
+                  action:
+                    type: object
+                    properties:
+                      screen:
+                        type: string
+                        example: BUREAU_VERIFICATION_SCREEN
+                  fullName:
+                    type: string
+                    example: John Chanel Doe
+                  firstName:
+                    type: string
+                    example: John
+                  lastName:
+                    type: string
+                    example: Doe
+
+  /customer/v1/register/mobile-mismatch:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - Customer registration
+      summary: Mobile mismatch - get previous mobile
+      responses:
+        200:
+          description: Success
+
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - Customer registration
+      summary: Mobil mismatch - confirm mobile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mobile:
+                  type: number
+                  example: 9876543210
+              required:
+                - mobile
+      responses:
+        200:
+          description: Success
+
+  /customer/v1/register/bureau/get-masked-mobiles:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - Customer registration
+      summary: Customer Verify OTP
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                  example: XXX34333XX, XXX34334XX
+
+  /customer/v1/register/request-otp:
+    get:
+      security:
+        - BearerAuth: []
+      tags:
+        - Customer registration
+      summary: Customer can request for a new registration otp
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  otp: 5481
+
+  /customer/v1/register/verify-otp:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - Customer registration
+      summary: Customer will verify otp for the registration which he/she initiated
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                otp:
+                  type: number
+                  example: 5481
+              required:
+                - otp
+      responses:
+        200:
+          description: Success
+
+  /customer/v1/register/store-personal-info:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - Customer registration
+      summary: Store customer personal information (name, PAN, DOB)
+      description: |
+        Store customer's full name, PAN, and date of birth. 
+        When customer.meta.customerDetailsCaptureType = 'NAME_PAN_DOB', PAN and DOB are required.
+        Otherwise, only fullName is required.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fullName:
+                  type: string
+                  example: John Doe
+                  minLength: 3
+                  maxLength: 150
+                pan:
+                  type: string
+                  example: ABCDE1234F
+                  description: Individual PAN card number (optional unless customerDetailsCaptureType is NAME_PAN_DOB)
+                dob:
+                  type: string
+                  example: 15/08/1990
+                  pattern: ^\d{2}/\d{2}/\d{4}$
+                  description: Date of birth in DD/MM/YYYY format (optional unless customerDetailsCaptureType is NAME_PAN_DOB)
+              required:
+                - fullName
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: number
+                    example: 1702874753336607
+                  action:
+                    type: object
+                    properties:
+                      screen:
+                        type: string
+                        example: CUSTOMER_DASHBOARD
+                  customerType:
+                    type: string
+                    example: NEW
+        422:
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errors:
+                    type: object
+                    properties:
+                      pan:
+                        type: array
+                        items:
+                          type: string
+                        example: ['PAN is required']
+                      dob:
+                        type: array
+                        items:
+                          type: string
+                        example: ['Date of Birth is required']

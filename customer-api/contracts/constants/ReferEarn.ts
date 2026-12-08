@@ -1,0 +1,1 @@
+export const REFER_EARN_MAX_RETRY_COUNT = 5;

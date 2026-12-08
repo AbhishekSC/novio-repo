@@ -1,0 +1,50 @@
+paths:
+  /common/v1/pan-detail:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - Pan Details
+      summary: Get Pan Details
+      requestBody:
+        description: requestBody for the pan Details
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pan:
+                  type: string
+                  example: 'EFR1K6916O'
+              required:
+                - pan
+      responses:
+        200:
+          description: Success
+
+  /customer/v1/clevertap/button-click:
+    post:
+      security:
+        - BearerAuth: []
+      tags:
+        - Clevertap
+      summary: Trigger clevertap event on button click
+      requestBody:
+        description: requestBody for button click event
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                screen:
+                  type: string
+                  example: PERSONAL_LOAN_SCREEN
+                title:
+                  type: string
+                  example: HDFC Bank
+                customerLeadId:
+                  type: number
+                  example: 123245576876
+      responses:
+        200:
+          description: Success

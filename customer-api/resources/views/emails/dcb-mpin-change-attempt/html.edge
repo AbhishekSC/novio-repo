@@ -1,0 +1,38 @@
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-text font-family="'Helvetica Neue', Arial, sans-serif" font-size="14px" line-height="22px" color="#555555" />
+      <mj-table padding="8px" border="1px solid #dddddd"></mj-table>
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f9f9f9" width="2400px">
+    <mj-section background-color="#ffffff" padding="20px" >
+      <mj-column>
+      <mj-text>Dear Customer,</mj-text>
+        <mj-spacer height="10px" />
+      <mj-section padding="5px 20px 5px 20px">
+      <mj-text>We noticed an attempt to change the mPIN for your DCB novio Credit Card via the novio app.</mj-text>
+      <mj-spacer height="10px" />
+      <mj-text>Details of the request:</mj-text>
+       </mj-section>
+      <mj-text padding='5px 50px'> • Login time (IST): <mj-text>{{loginTime}}</mj-text> </mj-text>
+      <mj-text padding='5px 50px'> • Device: <mj-text>{{deviceInfo}}</mj-text></mj-text> 
+      <mj-section padding="5px 20px 5px 20px" >
+        <mj-spacer height="10px" />
+      <mj-text >If this action was initiated by you, no further steps are needed.</mj-text>
+      <mj-spacer height="10px" />
+      <mj-text>If you did not initiate this request, please contact our support team immediately.</mj-text>
+      <mj-spacer height="10px" />
+       <mj-text>
+       <strong>Contact Support</strong>: 
+        <a href="mailto:care@novio.in">care@novio.in</a>
+       </mj-text>
+      </mj-section>
+      <mj-section background-color="#ffffff" padding=" 10px 20px " >
+        <mj-text>Regards,</mj-text>
+        <mj-text>Team novio</mj-text>
+      </mj-section>
+    </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

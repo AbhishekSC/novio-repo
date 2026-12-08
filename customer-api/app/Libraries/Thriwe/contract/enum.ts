@@ -1,0 +1,14 @@
+export enum ThriweStepEnum {
+  GET_BENEFIT_GROUPS = 'GET_BENEFIT_GROUPS',
+  GET_BENEFIT_GROUP_DETAILS = 'GET_BENEFIT_GROUP_DETAILS',
+  USER_REGISTRATION = 'USER_REGISTRATION',
+  BENEFIT_GROUP_USER_MAPPING = 'BENEFIT_GROUP_USER_MAPPING',
+  USER_MEMBERSHIP_DETAILS = 'USER_MEMBERSHIP_DETAILS',
+}
+
+export enum ThriweErrorEnum {
+  VALUE_PACK_NOT_FOUND = 'Value pack not found',
+  MEMBERSHIP_NOT_FOUND = 'Membership not found',
+  VALUE_PACK_DASHBOARD_URL_NOT_FOUND = 'Value pack dashboard url not found',
+  VALUE_PACK_EXPIRY_DATE_NOT_FOUND = 'Value Pack expiry date not found',
+}

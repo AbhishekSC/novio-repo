@@ -1,0 +1,39 @@
+# Dependencies and AdonisJS build
+node_modules
+build
+tmp/*
+!tmp/.gitkeep
+
+# Secrets
+.env
+.env.local
+.env.production.local
+.env.development.local
+
+# Vault Agent output (rendered secrets, never committed)
+generated/
+
+# Frontend assets compiled code
+public/assets
+
+# Build tools specific
+newrelic_agent.log
+npm-debug.log
+yarn-error.log
+
+# Editors specific
+.fleet
+.idea
+.vscode
+.adonisjs
+.data
+
+# Platform specific
+.DS_Store
+
+# Coverage
+coverage/
+
+# SonarQube
+.scannerwork/
+sonar-project.properties

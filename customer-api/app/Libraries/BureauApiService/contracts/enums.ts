@@ -1,0 +1,10 @@
+export enum BureauServiceStepEnum {
+  FETCH_BUREAU = 'FETCH_BUREAU',
+  FETCH_BUREAU_SUMMARY = 'FETCH_BUREAU_SUMMARY',
+  FETCH_EXISTING_BUREAU = 'FETCH_EXISTING_BUREAU',
+  DATA_RESET_MOBILE = 'DATA_RESET_MOBILE',
+}
+
+export enum BureauServiceSourceEnum {
+  NOVIO = 'NOVIO',
+}

@@ -1,0 +1,110 @@
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-text font-family="'Helvetica Neue', Arial, sans-serif" font-size="14px" line-height="22px" color="#555555" />
+      <mj-table padding="8px" border="1px solid #dddddd"></mj-table>
+    </mj-attributes>
+    <mj-style inline="inline">
+      .red-bg {
+        background-color: #ff0000 !important;
+        font-weight:bold;
+      }
+      .orange-bg {
+        background-color: #ffa500 !important;
+        font-weight:bold;
+      }
+      .yellow-bg {
+        background-color: #ffff00 !important;
+        font-weight:bold;
+      }
+      .ok-bg {
+        background-color: #ffffff !important;
+        font-weight:bold;
+      }
+      .table-header-row {
+        background-color: #eeeeee;
+      }
+      .table-cell {
+        border: 1px solid #dddddd;
+        padding: 8px;
+      }
+      .align-right {
+        text-align:right;
+      }
+    </mj-style>
+  </mj-head>
+
+
+  <mj-body background-color="#f9f9f9" width="2400px">
+    <mj-section background-color="#ffffff" padding="20px 20px 10px 20px">
+      <mj-column>
+        <mj-text><a target="_blank" href="{{ link }}">Download Report</a></mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="20px 20px 10px 20px">
+      <mj-column>
+      <mj-text><strong>Summary</strong></mj-text>
+        <mj-table width="500px">
+          <tr class="table-header-row">
+            <th class="table-cell"> </th>
+            <th class="table-cell">Red</th>
+            <th class="table-cell">Orange</th>
+            <th class="table-cell">Yellow</th>
+          </tr>
+          <tr>
+            <td class="table-cell"><strong>Hour</strong></td>
+            <td class="table-cell">{{ redHourCount }}</td>
+            <td class="table-cell">{{ orangeHourCount }}</td>
+            <td class="table-cell">{{ yellowHourCount }}</td>
+          </tr>
+          <tr>
+            <td class="table-cell"><strong>Day</strong></td>
+            <td class="table-cell">{{ redDayCount }}</td>
+            <td class="table-cell">{{ orangeDayCount }}</td>
+            <td class="table-cell">{{ yellowDayCount }}</td>
+          </tr>
+        </mj-table>>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="0px 20px 20px 20px">
+      <mj-column>
+      <mj-text><strong>Details</strong></mj-text>
+        <mj-table cellpadding="0" cellspacing="0">
+          <tr class="table-header-row">
+            <th class="table-cell" style="width:220px">Event Name</th>
+            <th class="table-cell" style="width:60px">Threshold %</th>
+            <th class="table-cell" style="width:55px">Hour #</th>
+            <th class="table-cell" style="width:75px">Hour %</th>
+            <th class="table-cell" style="width:75px">Hour Status</th>
+            <th class="table-cell" style="width:55px">Day #</th>
+            <th class="table-cell" style="width:75px">Day %</th>
+            <th class="table-cell" style="width:75px">Day Status</th>
+          </tr>
+
+          @each(row in rows)
+          <tr>
+            <td class="table-cell">{{ row.event_name || '' }}</td>
+            <td class="table-cell align-right">{{ row.error_threshold_percent || 0 }}%</td>
+            <td class="table-cell align-right">{{ row.hour_event_count || 0 }}</td>
+            <td class="table-cell align-right">{{ row.hour_error_percent || 0 }}%</td>
+            <td class="table-cell align-right {{ camelCase(row.hour_error_percent_status) }}-bg">{{ row.hour_error_percent_status }}</td>
+            <td class="table-cell align-right">{{ row.day_event_count || 0 }}</td>
+            <td class="table-cell align-right">{{ row.day_error_percent || 0 }}%</td>
+            <td class="table-cell align-right {{ camelCase(row.day_error_percent_status) }}-bg">{{ row.day_error_percent_status }}</td>
+          </tr>
+          @endeach
+        </mj-table>
+      </mj-column>
+    </mj-section>
+
+    <mj-section>
+      <mj-column>
+        <mj-text font-size="12px" color="#999999" align="center">
+          Credilio Financial Technologies Private Limited
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

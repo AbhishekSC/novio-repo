@@ -1,0 +1,452 @@
+/customer/v1/cc/card/list:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - My Cards
+    summary: List all Customer Credit Cards
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                  example:
+                    - lender_id: HDFC
+                      lender_name: HDFC Bank
+                      lender_icon: https://cdn.credilio.in/static/lenders/logo/hdfc-icon.svg
+                      customer_credit_card_id: 1604657741206432
+                      credit_card_variant_id: HDFC_001
+                      credit_card_variant_name: HDFC Bank Business MoneyBack Credit Card
+                      credit_card_variant_savings: Upto 8.3% p.a
+                      is_verified: true
+                      action:
+                        screen: CARD_VERIFIED_CONGRATULATIONS_SCREEN
+                        disableBackOnCardVariantSelection: true
+                    - lender_id: HDFC
+                      lender_name: HDFC Bank
+                      lender_icon: https://cdn.credilio.in/static/lenders/logo/hdfc-icon.svg
+                      customer_credit_card_id: 1604657741206433
+                      credit_card_variant_id: HDFC_002
+                      credit_card_variant_name: HDFC Bank Business Regalia Credit Card
+                      credit_card_variant_savings: Upto 8.3% p.a
+                      is_verified: false
+                      action:
+                        screen: SELECT_CARD_VARIANT_SCREEN
+                        disableBackOnCardVariantSelection: true
+                total_cards_count:
+                  type: number
+                  example: 2
+                verified_cards_count:
+                  type: number
+                  example: 1
+                not_verified_cards_count:
+                  type: number
+                  example: 1
+
+/customer/v1/cc/card/fetch:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - My Cards
+    summary: fetch customer cards from Bureau Report and Credilio Pro
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                  example:
+                    - lender_id: HDFC
+                      lender_name: HDFC Bank
+                      lender_icon: https://cdn.credilio.in/static/lenders/logo/hdfc-icon.svg
+                      customer_credit_card_id: 1604657741206432
+                      credit_card_variant_id: HDFC_001
+                      credit_card_variant_name: HDFC Bank Business MoneyBack Credit Card
+                      credit_card_variant_savings: Upto 8.3% p.a
+                      is_verified: true
+                      action:
+                        screen: CARD_VERIFIED_CONGRATULATIONS_SCREEN
+                        disableBackOnCardVariantSelection: true
+                    - lender_id: HDFC
+                      lender_name: HDFC Bank
+                      lender_icon: https://cdn.credilio.in/static/lenders/logo/hdfc-icon.svg
+                      customer_credit_card_id: 1604657741206432
+                      credit_card_variant_id: HDFC_002
+                      credit_card_variant_name: HDFC Bank Business Regalia Credit Card
+                      credit_card_variant_savings: Upto 8.3% p.a
+                      is_verified: false
+                      action:
+                        screen: SELECT_CARD_VARIANT_SCREEN
+                        disableBackOnCardVariantSelection: true
+                screen:
+                  type: string
+                  example: SHOW_NEW_CARDS_FETCHED_SCREEN
+
+/customer/v1/cc/card/add:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - My Cards
+    summary: Add a new credit card
+    requestBody:
+      required: true
+      description: add new card
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              lenderId:
+                type: string
+            required:
+              - lenderId
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                success: true
+                data:
+                  lenderId: HDFC
+                  customer_credit_card_id: 1604657741206432
+                  action:
+                    screen: SELECT_CARD_VARIANT_SCREEN
+                    disableBackOnCardVariantSelection: false
+
+/customer/v1/cc/card/update:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - My Cards
+    summary: update customer credit card
+    requestBody:
+      required: true
+      description: Update Variant, Network and Verify
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: number
+                example: 1604657741206432
+              creditCardVariantId:
+                type: string
+                example: HDFC_001
+              creditCardNetworkId:
+                type: string
+                example: VISA
+            required:
+              - id
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                success: true
+                data:
+                  lenderId: AMEX
+                  lenderIcon: https://cdn.credilio.in/static/lenders/logo/amex-icon.svg
+                  creditCardVariantName: American Express SmartEarn Credit Card
+                  creditCardVariantImage: https://cdn.credilio.in/static/credit-card/amex/smart-earn.png
+                  creditCardNetworkName: HDFC Bank Business Regalia Credit Card
+                  creditCardNetworkImage: https://cdn.credilio.in/static/lenders/logo/zest-icon.svg
+                  isVerified: true
+                  action:
+                    screen: CARD_VERIFIED_CONGRATULATIONS_SCREEN
+
+/customer/v1/cc/card/remove/{id}:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - My Cards
+    summary: removes a credit card
+    parameters:
+      - in: path
+        name: id
+        schema:
+          type: number
+          example: 1604657741206432
+        required: true
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                success: true
+
+/customer/v1/cc/recommendation:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Credit Card
+    summary: Fetch credit card recommendation
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recommendations:
+                  type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        type: object
+                        example:
+                          id: 1605878671175750
+                          lender_id: HDFC
+                          name: HDFC BANK BUSINESS MONEYBACK CREDIT CARD
+                          category: Premium
+                          category_rank: 2
+                          card_rank: 2
+                          lender_rank: 2
+                          headline: Best Credit Card for Business Owners
+                          feature_1: Interest free Credit for up to 50 days
+                          feature_2: Get Cash on all Reward Points earned
+                          detailed_headline: Credit Card for Self Employed
+                          welcome_benefit:
+                            {
+                              points:
+                                [
+                                  Complimentary Annual Zomato Gold Membership when you spend Rs. 75000 and above in the first three months.,
+                                ],
+                            }
+                          feature_and_benefit: { points: [
+                                  Interest free credit for up to 50 days
+                                  Redeem Reward Points as Cashback (100 Pts= Rs. 20)
+                                  4 Reward Points per Rs. 150 spent online & 2 Points on other spends
+                                  2500 Pts for Rs. 180000 retail spends in a year
+                                  1% Fuel Surcharge waiver at all fuel stations across India
+                                  5% Cashback on Telecom Utility Government. Max - Rs. 250,
+                                ] }
+                          special_benefit:
+                            {
+                              points:
+                                [
+                                  Current Account Holders:
+                                    Get double cashback on all Business essentials such as Telecom Utility Govt and Tax payments only upto Rs. 500 per statement.
+                                    'POS Rental Reversal On monthly spend of Rs 30000 on your credit card and monthly volume of Rs 25000 on POS machine - Max. Rs.1000 per month.',
+                                ],
+                            }
+                          renewal_fee: Life Time Free
+                          joining_fee: NIL
+                          disclaimer: Conditions Apply. Visit <a href='www.hdfcbank.com' target='_blank'>www.hdfcbank.com></a> for details
+                          rating: 5
+                          offer: null
+                          tooltip_info: null
+                          image: https://public-s.s3.ap-south-1.amazonaws.com/credit-card/hdfc/business-moneyback-visa.png
+                          created_at: 2020-12-01T13:19:53.068+05:30
+                          updated_at: 2020-12-01T13:19:53.068+05:30
+                          credit_card_master_id: 1605878671152340
+                          product_code: INPINC
+                          surrogate: Payslip
+                    unsecuredCardCount:
+                      type: number
+                      example: 8
+                    noOfCards:
+                      type: number
+                      example: 10
+                showBanner:
+                  type: boolean
+                  example: false
+                sbmBanner:
+                  type: object
+                  properties:
+                    image:
+                      type: string
+                      example: https://cdn.credilio.in/banner/sbm-banner-20240109.png
+                    screen:
+                      type: string
+                      example: DASHBOARD
+                    target:
+                      type: string
+                      example: 'SBM_CARD_DETAILS'
+                    targetUrl:
+                      type: string
+                      example: ''
+
+/customer/v1/cc/lead/new:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Credit Card
+    summary: Add new customer lead
+    requestBody:
+      required: true
+      description: request body add new customer lead
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              employmentType:
+                type: string
+                example: SALARIED
+              netMonthlySalary:
+                type: number
+              annualIncome:
+                type: number
+              pincode:
+                type: number
+            required:
+              - employmentType
+              - pincode
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                redirectUrl:
+                  type: string
+                  example: base_url/credit-card/lender-recommendation/123456789
+
+/customer/v1/cc/lead/utm/new:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Credit Card
+    summary: Add new customer utm lead
+    parameters:
+      - in: query
+        name: creditCardMasterId
+        required: true
+        schema:
+          type: string
+          example: CREDILIO_GILD_001
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+
+/customer/v1/cc/lead/mobile-verification/request-otp:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Existing Mobile Verification
+    summary: Request otp for existing mobile
+    requestBody:
+      required: true
+      description: request body to verify mobile
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              mobile:
+                type: number
+                example: 1234567890
+            required:
+              - mobile
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                otp:
+                  type: number
+                  example: 1234
+
+/customer/v1/cc/lead/mobile-verification/verify-otp:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Existing Mobile Verification
+    summary: Verify otp for existing mobile
+    requestBody:
+      required: true
+      description: request body to verify otp
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              mobile:
+                type: number
+                example: 1234567890
+              otp:
+                type: number
+                example: 1234
+            required:
+              - mobile
+              - otp
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                redirectUrl:
+                  type: string
+                  example: https://d13-customer-api.credilio.in/credit-card/lender-recommendation/123456789
+
+/customer/v1/cc/card/popup:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - My Cards
+    summary: List all Customer Credit Cards
+    responses:
+      200:
+        description: Success
+
+/customer/v1/cc/secured-card/list:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - My Cards
+    summary: List all secured credit cards
+    responses:
+      200:
+        description: Success

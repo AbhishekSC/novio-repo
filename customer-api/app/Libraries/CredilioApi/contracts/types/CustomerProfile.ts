@@ -1,0 +1,36 @@
+import { CustomerEmploymentTypeEnum } from 'Contracts/enums/Customer';
+import { GenderEnum } from 'Contracts/enums/GenderEnum';
+
+export type CredilioCustomerProfileType = {
+  status: string;
+  salutation: string;
+  fullName: string;
+  lastName: string;
+  fatherName: string;
+  gender: GenderEnum;
+  email: string;
+  pan: string;
+  pincode: number;
+  employmentType: CustomerEmploymentTypeEnum;
+  birthDate: string;
+  companyName: string;
+  primaryBankId: string;
+  secondaryBankId: string;
+  annualIncome: number;
+  netMonthlySalary: number;
+  officeEmail: string;
+  highestEducation: string;
+  indianNationality: boolean;
+  userId: number;
+  typeOfIndustry: string;
+  modeOfReceivingSalary: string;
+  homeLoanEmi: number;
+  personalLoanEmi: number;
+  creditCardEmi: number;
+  otherLoanEmi: number;
+  moratorium: boolean;
+  isBpoCompany: boolean;
+  firstName: string;
+  middleName: string;
+  nameOnCreditCard: string;
+};

@@ -1,0 +1,29 @@
+{
+  "id": 1780471002187711,
+  "customer_id": 1778159279867944,
+  "transaction_id": 1780471002227851,
+  "airpayTransactionId": 1780471002227851,
+  "voucherId": null,
+  "amount": 8009,
+  "coins": 1000,
+  "type": "DEBIT",
+  "purpose": "FLIGHT_BOOKING",
+  "source": null,
+  "display_message": null,
+  "status": "COMPLETED",
+  "meta": {
+    "bookingReference": "BOOKING_1780471002150885",
+    "bookingTransactionId": 1780471002150885
+  },
+  "created_at": "2026-06-03T07:16:42.187Z",
+  "order_id": "07wN6rojA7L853lF",
+  "bookingTransactionId": 1780471002150885,
+  "bookingReference": "null",
+  "onArrivalOrderId": "NOVFLTORD1780470934970ZXNC5YG8",
+  "airpayId": null,
+  "paymentId": "403993715537593784",
+  "canViewVoucherDetails": false,
+  "canViewBookingDetails": true,
+  "title": "novio flight booking",
+  "logo": "https://cdn.novio.in/static/icons/flight-icon.png"
+}

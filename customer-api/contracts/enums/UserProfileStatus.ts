@@ -1,0 +1,7 @@
+export enum CustomerProfileStatusEnum {
+  REGISTERED = 'REGISTERED',
+  PROGRESS = 'PROGRESS',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+  BLOCKED = 'BLOCKED',
+}

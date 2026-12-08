@@ -1,0 +1,89 @@
+/customer/v1/sbm/welcome-offers/store:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Welcome Offers
+    summary: Store Offer
+    requestBody:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              selectedOffer:
+                type: string
+                example: Option 1
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+                promoCode:
+                  type: string
+                  example: AJEJHKEJHH132
+                partnerName:
+                  type: string
+                  example: THRIWE
+                screen:
+                  type: string
+                  example: SBM_WELCOME_OFFER_REDEMPTION_SCREEN
+
+/customer/v1/sbm/welcome-offers/current-state:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Welcome Offers
+    summary: Get Current Screen With Promo Code
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                promoCode:
+                  type: string
+                  example: AJEJHKEJHH132
+                partnerName:
+                  type: string
+                  example: THRIWE
+                screen:
+                  type: string
+                  example: SBM_WELCOME_OFFER_REDEMPTION_SCREEN
+
+/customer/v1/sbm/welcome-offers/redemption-details:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Welcome Offers
+    summary: Get Offer Redemption Details
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                promoCode:
+                  type: string
+                  example: AHJGEHJNBNBE
+                redirectionUrl:
+                  type: string
+                  example: https://thriwe.com
+                partnerName:
+                  type: string
+                  example: THRIWE
+                offerSelectedDate:
+                  type: string
+                  example: 2025-05-21T10:29:50.091Z

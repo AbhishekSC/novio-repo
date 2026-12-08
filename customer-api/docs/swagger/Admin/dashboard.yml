@@ -1,0 +1,1078 @@
+/admin/v1/customer/find:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: Find id by mobile
+    parameters:
+      - in: query
+        name: mobile
+        required: true
+        schema:
+          type: number
+          example: 8169411111
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: number
+                  example: 1706855582412922
+
+/admin/v1/customer/onboarding-status:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: Get status and onboarding status mapping
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  displayStatus:
+                    type: string
+                    example: Mobile Entered
+                  status:
+                    type: string
+                    example: MOBILE_ENTERED
+
+/admin/v1/customer/list:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: List customer by filter
+    parameters:
+      - in: query
+        name: status
+        schema:
+          type: string
+          example: REGISTRATION_COMPLETED
+      - in: query
+        name: from
+        schema:
+          type: string
+          example: '2024-01-01'
+      - in: query
+        name: to
+        schema:
+          type: string
+          example: '2024-02-29'
+      - in: query
+        name: mobile
+        schema:
+          type: number
+          example: 8169411111
+      - in: query
+        name: customerCode
+        schema:
+          type: string
+          example: N946488928
+      - in: query
+        name: page
+        schema:
+          type: number
+          example: 1
+      - in: query
+        name: limit
+        schema:
+          type: number
+          example: 20
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                  example:
+                    - customerId: 1706855582412922
+                      registrationStartDate: '2024-02-02T06:33:02.426Z'
+                      fullName: jon doe
+                      displayStatus: REGISTRATION_COMPLETED
+                    - customerId: 1706855582412923
+                      registrationStartDate: '2024-02-02T06:33:02.426Z'
+                      fullName: jon doe
+                      displayStatus: REGISTRATION_COMPLETED
+
+/admin/v1/customer/details/{id}:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: Get customer details
+    parameters:
+      - in: path
+        name: id
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customerDetails:
+                  type: object
+                  example:
+                    customerId: 1706855582412922
+                    status: REGISTRATION_COMPLETED
+                    registrationDate: '2024-02-02T12:03:02.426+05:30'
+                    pan: AAAPA1111H
+                    dateOfBirth: '14/01/1995'
+                    mobile: 8169411111
+                credilioDetails:
+                  type: object
+                  example:
+                    leadType: Advisor App
+                    sourceType: Credilio
+                    sourceName: Sushil Waghmare
+                    createdAt: '2024-02-02T12:03:02.426+05:30'
+                    mobile: 8169411111
+                bureauReport:
+                  type: object
+                  properties:
+                    bureauScoreData:
+                      type: object
+                      example:
+                        value: 750
+                        band: FAIR
+                        lastUpdatedDate: '2023-08-01'
+                    creditFactorData:
+                      type: object
+                      properties:
+                        onTimePayment:
+                          type: object
+                          example:
+                            value: 88 %
+                            range: Good
+                            impact: High
+
+/admin/v1/customer/unmask/details:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: Get unmask customer details
+    parameters:
+      - in: query
+        name: fieldName
+        schema:
+          type: string
+          enum:
+            - pan
+            - mobile
+            - email
+            - dcbEmail
+            - sbmEmail
+            - dateOfBirth
+            - bureauScore
+            - creditLimit
+            - maritalStatus
+            - gender
+            - age
+            - permanentAddress
+            - presentAddress
+            - totalTransactionAmount
+            - atmTransactionAmount
+            - onlineTransactionAmount
+            - domesticAtmEnabled
+            - domesticPosEnabled
+            - domesticOnlineEnabled
+            - domesticContactlessEnabled
+            - internationalAtmEnabled
+            - internationalPosEnabled
+            - internationalOnlineEnabled
+            - internationalContactlessEnabled
+      - in: query
+        name: screen
+        schema:
+          type: string
+          enum:
+            - CUSTOMER_DETAILS
+            - CUSTOMER_SBM_SUMMARY
+            - CUSTOMER_DCB_SUMMARY
+      - in: query
+        name: customerId
+        schema:
+          type: number
+      - in: query
+        name: responsePath
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customerDetails:
+                  type: object
+/admin/v1/customer/application/list/{customerId}:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: List customer application
+    parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: number
+          example: 1
+        required: true
+      - in: query
+        name: limit
+        schema:
+          type: number
+          example: 5
+        required: true
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    example:
+                      lenderName: HDFC Bank
+                      cardName: HDFC Bank Credit Cards
+                      currentValue: Application Not Completed
+                      subStatus: Enter Customer Information
+                      initiatedDate: '2023-07-18T12:34:57.412+05:30'
+                      lastUpdatedDate: '25 Jul, 2023'
+                      sourceType: Credilio Pro
+                      status: Incomplete Application
+
+/admin/v1/customer/credit-card/list/{customerId}:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: List customer credit card
+    parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: number
+          example: 1
+        required: true
+      - in: query
+        name: limit
+        schema:
+          type: number
+          example: 5
+        required: true
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    example:
+                      lenderName: HDFC Bank
+                      cardName: HDFC Bank Credit Cards
+                      sourceBy: Credilio Pro
+                      createdAt: '2023-07-18T12:34:57.412+05:30'
+                      status: Non Verified
+
+/admin/v1/customer/value-pack/details/{customerValuePackId}:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Admin Dashboard
+    summary: Get details of a specific value pack
+    parameters:
+      - in: path
+        name: customerValuePackId
+        required: true
+        description: ID of the customer value pack to retrieve
+        schema:
+          type: number
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                name:
+                  type: string
+                display_name:
+                  type: string
+                category:
+                  type: string
+                tag:
+                  type: string
+                benefit_worth:
+                  type: number
+                buy_for_amount:
+                  type: number
+                discount_percentage:
+                  type: number
+                header:
+                  type: string
+                long_description:
+                  type: string
+                short_description:
+                  type: string
+                benefit_worth_currency:
+                  type: string
+                value_pack_offers:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      logo:
+                        type: string
+                      offer_text:
+                        type: string
+                      offer_worth:
+                        type: number
+
+/admin/v1/customer/value-pack/list/{customerId}:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: List customer value packs
+    parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: number
+          example: 1
+        required: true
+      - in: query
+        name: limit
+        schema:
+          type: number
+          example: 5
+        required: true
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    example:
+                      id: 1712172566599660
+                      name: 'HUber Rides & Yatra -Travel meets savings'
+                      price: 149
+                      purchaseDate: '2024-04-10 16:01:13.211+00'
+                      orderId: 'Sk3BomwZeKJHlbIg'
+                      modeOfPayment: 'Payment gateway'
+                      thriweUserId: '4a6e70d4-5f54-4ce1-ae89-1497c06e4288'
+                      valuePackId: 'J5Q6hZir1L'
+
+/admin/v1/customer/timeline/list/{id}:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: 'Get Customer Timelines'
+    parameters:
+      - in: path
+        name: id
+        description: 'Customer ID or Customer Registration ID'
+        required: true
+        schema:
+          type: number
+          example: 1604657741206432
+      - in: query
+        name: page
+        description: 'Page number'
+        schema:
+          type: number
+          example: 1
+      - in: query
+        name: limit
+        description: 'Number of items per page'
+        schema:
+          type: number
+          example: 10
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      customer_registration_id:
+                        type: integer
+                      status:
+                        type: string
+                      meta:
+                        type: object
+                      created_at:
+                        type: string
+                        format: date-time
+                      updated_at:
+                        type: string
+                        format: date-time
+                      customer_id:
+                        type: integer
+                      title:
+                        type: string
+                      comment:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                            model_id:
+                              type: integer
+                            admin_id:
+                              type: integer
+                            model_name:
+                              type: string
+                            remark:
+                              type: string
+                            created_at:
+                              type: string
+                              format: date-time
+                            updated_at:
+                              type: string
+                              format: date-time
+                            meta:
+                              type: object
+
+/admin/v1/customer/timeline/comment:
+  post:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: Add Comment to Customer Timeline
+    description: This endpoint allows authenticated administrators to add comments to the customer timeline.
+    requestBody:
+      required: true
+      description: Request body to add a comment to customer timeline
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              timelineId:
+                type: integer
+                example: 1709717244378196
+                description: The ID of the timeline model.
+              remark:
+                type: string
+                example: 'hello'
+                description: The comment remark.
+            required:
+              - timelineId
+              - remark
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                model_id:
+                  type: integer
+                  description: The ID of the timeline model.
+                remark:
+                  type: string
+                  description: The comment remark.
+                meta:
+                  type: object
+                  description: Additional metadata for the comment.
+                admin_id:
+                  type: integer
+                  description: The ID of the administrator.
+                model_name:
+                  type: string
+                  description: The name of the timeline model.
+                id:
+                  type: integer
+                  description: The ID of the comment.
+                created_at:
+                  type: string
+                  description: The timestamp when the comment was created.
+                updated_at:
+                  type: string
+                  description: The timestamp when the comment was last updated.
+
+/admin/v1/customer/sbm-welcome-offers:
+  post:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: Batch Upload Sbm Customer Welcome offers
+    requestBody:
+      content:
+        multipart/form-data:
+          schema:
+            type: object
+            properties:
+              file:
+                type: string
+                format: binary
+            required:
+              - file
+    responses:
+      200:
+        description: success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: Get Sbm Customer Welcome offers Batch Upload Logs
+    parameters:
+      - in: query
+        name: page
+        schema:
+          type: number
+          example: 1
+      - in: query
+        name: limit
+        schema:
+          type: number
+          example: 10
+    responses:
+      200:
+        description: success
+
+/admin/v1/customer/sbm-welcome-offers/documents/{sbmWelcomeOfferLogId}:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: Download Sbm Customer Batch Upload File
+    parameters:
+      - in: path
+        name: sbmWelcomeOfferLogId
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+    responses:
+      200:
+        description: success
+
+/admin/v1/customer/sbm-welcome-offers/details/{customerId}:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: Get Customer Sbm Welcome Offer
+    parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+    responses:
+      200:
+        description: success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sbmStatus:
+                  type: string
+                  example: Card Issued
+                offer:
+                  type: string
+                  example: Option 1
+                offerSelectedDate:
+                  type: string
+                  example: 2025-01-01
+                  
+/admin/v1/customer/spense-webhooks:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Dashboard
+    summary: Get Spense Webhooks
+    responses:
+      200:
+        description: Success
+                 
+
+/admin/v1/customer/sbm/summary/{customerId}:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin One View
+    summary: Get Customer One View
+    parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+    responses:
+      200:
+        description: success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customer_id:
+                  type: integer
+                credit_limit:
+                  type: integer
+                marital_status:
+                  type: string
+                referer:
+                  type: string
+                utm_source:
+                  type: string
+                utm_campaign:
+                  type: string
+                age:
+                  type: integer
+                gender:
+                  type: string
+                  enum: [MALE, FEMALE, OTHER]
+                permanent_address:
+                  type: string
+                present_address:
+                  type: string
+                pincode:
+                  type: integer
+                card_issued_date:
+                  type: string
+                  format: date-time
+                virtual_card_activated:
+                  type: boolean
+                physical_card_eligible:
+                  type: boolean
+                dispatch_date:
+                  type: string
+                  format: date-time
+                awb:
+                  type: string
+                physical_card_activated:
+                  type: boolean
+                card_closed:
+                  type: boolean
+                card_blocked:
+                  type: boolean
+                statement_generated_date:
+                  type: string
+                  format: date-time
+                bill_paid:
+                  type: boolean
+                payment_due_status:
+                  type: string
+                payment_due_amount:
+                  type: number
+                  format: float
+                card_utilization:
+                  type: number
+                  format: float
+                dpd:
+                  type: integer
+                status_change_date:
+                  type: string
+                  format: date-time
+                billing_cycle_changed:
+                  type: boolean
+                transactions_enabled:
+                  type: boolean
+                number_of_transactions:
+                  type: integer
+                total_transaction_amount:
+                  type: integer
+                atm_transaction_amount:
+                  type: integer
+                credit_card_utilization:
+                  type: number
+                  format: float
+                pos_transaction_amount:
+                  type: integer
+                ecom_transaction_amount:
+                  type: integer
+                domestic_atm_enabled:
+                  type: boolean
+                domestic_pos_enabled:
+                  type: boolean
+                domestic_online_enabled:
+                  type: boolean
+                domestic_contactless_enabled:
+                  type: boolean
+                international_atm_enabled:
+                  type: boolean
+                international_pos_enabled:
+                  type: boolean
+                international_online_enabled:
+                  type: boolean
+                international_contactless_enabled:
+                  type: boolean
+                international_enabled:
+                  type: boolean
+                dynamic_currency_conversion:
+                  type: boolean
+                top_ups_done:
+                  type: boolean
+                total_top_ups:
+                  type: integer
+                total_reward_coins_earned:
+                  type: integer
+                promotional_reward_coins:
+                  type: integer
+                sbm_reward_coins:
+                  type: integer
+                total_used_reward_coins:
+                  type: integer
+                created_at:
+                  type: string
+                  format: date-time
+                updated_at:
+                  type: string
+                  format: date-time
+
+/admin/v1/customer/sbm/summary/timeline/{customerId}:
+  post:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin One View
+    summary: Get Customer One View Timelines
+    parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+    requestBody:
+      required: true
+      description: Request body to add a comment to customer timeline
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              timelineType:
+                type: string
+                example: ONBOARDING
+                description: The type of the one view timeline.
+            required:
+              - timelineType
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: number
+                    example: 1703154907309060
+                  customerId:
+                    type: number
+                    example: 1703154417387460
+                  event:
+                    type: string
+                    example: ONBOARDING_UPDATE
+                  type:
+                    type: string
+                    example: ONBOARDING
+                  rewardTransactionDetails:
+                    type: object
+                    example: { "status": "Pending", "title": "Amazon Voucher worth 500/-", "amount" : 100, "coins" : 1000 }
+                  creditUtilization:
+                    type: number
+                    example: 50   
+                  createdAt:
+                    type: string
+                    format: date-time
+                    example: "2025-06-09T11:26:08.746+05:30" 
+                                                                
+/admin/v1/customer/dcb/summary/{customerId}:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin One View
+    summary: Get Dcb Customer One View
+    parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+    responses:
+      200:
+        description: success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customer_id:
+                  type: integer
+                credit_limit:
+                  type: integer
+                marital_status:
+                  type: string
+                referer:
+                  type: string
+                utm_source:
+                  type: string
+                utm_campaign:
+                  type: string
+                age:
+                  type: integer
+                gender:
+                  type: string
+                  enum: [MALE, FEMALE, OTHER]
+                permanent_address:
+                  type: string
+                present_address:
+                  type: string
+                pincode:
+                  type: integer
+                card_issued_date:
+                  type: string
+                  format: date-time
+                virtual_card_activated:
+                  type: boolean
+                physical_card_eligible:
+                  type: boolean
+                dispatch_date:
+                  type: string
+                  format: date-time
+                awb:
+                  type: string
+                physical_card_activated:
+                  type: boolean
+                card_closed:
+                  type: boolean
+                card_blocked:
+                  type: boolean
+                statement_generated_date:
+                  type: string
+                  format: date-time
+                bill_paid:
+                  type: boolean
+                payment_due_status:
+                  type: string
+                payment_due_amount:
+                  type: number
+                  format: float
+                card_utilization:
+                  type: number
+                  format: float
+                dpd:
+                  type: integer
+                status_change_date:
+                  type: string
+                  format: date-time
+                billing_cycle_changed:
+                  type: boolean
+                transactions_enabled:
+                  type: boolean
+                number_of_transactions:
+                  type: integer
+                total_transaction_amount:
+                  type: integer
+                atm_transaction_amount:
+                  type: integer
+                credit_card_utilization:
+                  type: number
+                  format: float
+                pos_transaction_amount:
+                  type: integer
+                ecom_transaction_amount:
+                  type: integer
+                domestic_atm_enabled:
+                  type: boolean
+                domestic_pos_enabled:
+                  type: boolean
+                domestic_online_enabled:
+                  type: boolean
+                domestic_contactless_enabled:
+                  type: boolean
+                international_atm_enabled:
+                  type: boolean
+                international_pos_enabled:
+                  type: boolean
+                international_online_enabled:
+                  type: boolean
+                international_contactless_enabled:
+                  type: boolean
+                international_enabled:
+                  type: boolean
+                dynamic_currency_conversion:
+                  type: boolean
+                top_ups_done:
+                  type: boolean
+                total_top_ups:
+                  type: integer
+                created_at:
+                  type: string
+                  format: date-time
+                updated_at:
+                  type: string
+                  format: date-time
+
+/admin/v1/customer/dcb/summary/timeline/{customerId}:
+  post:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin One View
+    summary: Get Dcb Customer One View Timelines
+    parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+    requestBody:
+      required: true
+      description: Request body to add a comment to customer timeline
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              timelineType:
+                type: string
+                example: ONBOARDING
+                description: The type of the one view timeline.
+            required:
+              - timelineType
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: number
+                    example: 1703154907309060
+                  customerId:
+                    type: number
+                    example: 1703154417387460
+                  event:
+                    type: string
+                    example: ONBOARDING_UPDATE
+                  type:
+                    type: string
+                    example: ONBOARDING
+                  rewardTransactionDetails:
+                    type: object
+                    example: { "status": "Pending", "title": "Amazon Voucher worth 500/-", "amount" : 100, "coins" : 1000 }
+                  creditUtilization:
+                    type: number
+                    example: 50   
+                  createdAt:
+                    type: string
+                    format: date-time
+                    example: "2025-06-09T11:26:08.746+05:30"                                                                   

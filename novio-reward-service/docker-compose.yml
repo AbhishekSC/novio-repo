@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: ${PROJECT_NAME}-postgres-${NODE_ENV}
+    environment:
+      TZ: UTC
+      PGTZ: UTC
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    ports:
+      - ${DB_PORT}:${DB_PORT}
+    volumes:
+      - ./.data/postgres:/var/lib/postgresql/data:delegated
+    command: postgres -c shared_preload_libraries=pg_stat_statements -c pg_stat_statements.track=all -c max_connections=200
+    restart: unless-stopped
+
+  kafka-zookeeper:
+    image: confluentinc/cp-zookeeper:7.3.0
+    container_name: ${PROJECT_NAME}-kafka-zookeeper-${NODE_ENV}
+    volumes:
+      - ./.data/zookeeper/data:/var/lib/zookeeper/data
+      - ./.data/zookeeper/log:/var/lib/zookeeper/log
+    environment:
+      KAFKA_JVM_PERFORMANCE_OPTS: '-XX:-UseContainerSupport'
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 60000
+    ports:
+      - 2181:2181
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: 5
+
+  kafka-broker:
+    image: confluentinc/cp-kafka:7.3.0
+    container_name: ${PROJECT_NAME}-kafka-broker-${NODE_ENV}
+    ports:
+      - 9092:9092
+    depends_on:
+      - kafka-zookeeper
+    volumes:
+      - ./.data/kafka-broker:/var/lib/kafka/data
+    environment:
+      KAFKA_JVM_PERFORMANCE_OPTS: '-XX:-UseContainerSupport'
+      KAFKA_ZOOKEEPER_CONNECT: ${PROJECT_NAME}-kafka-zookeeper-${NODE_ENV}:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://${KAFKA_BROKER_LIST}
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_CFG_MESSAGE_MAX_BYTES: 500000000
+      KAFKA_CFG_REPLICA_FETCH_MAX_BYTES: 500000000
+      KAFKA_CFG_MAX_REQUEST_SIZE: 500000000
+      KAFKA_CFG_FETCH_MAX_BYTES: 500000000
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: 5

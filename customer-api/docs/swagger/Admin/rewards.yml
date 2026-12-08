@@ -1,0 +1,103 @@
+/admin/v1/rewards/list/{customerId}:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Rewards
+    summary: Customer Rewards List
+    parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: number
+          example: 1
+        required: true
+      - in: query
+        name: limit
+        schema:
+          type: number
+          example: 5
+        required: true
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                meta:
+                  type: object
+
+/admin/v1/rewards/transaction-history/{customerId}:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Rewards
+    summary: Customer rewards transaction history
+    parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: number
+          example: 1
+        required: true
+      - in: query
+        name: limit
+        schema:
+          type: number
+          example: 5
+        required: true
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: object
+                meta:
+                  type: object
+
+/admin/v1/rewards/coins/{customerId}:
+  get:
+    security:
+      - AdminAuth: []
+    tags:
+      - Admin Rewards
+    summary: Customer rewards coins
+    parameters:
+      - in: path
+        name: customerId
+        schema:
+          type: number
+          example: 1706855582412922
+        required: true
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object

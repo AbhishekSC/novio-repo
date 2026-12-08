@@ -1,0 +1,10 @@
+/customer/v1/upi/initiate:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Olive UPI
+    summary: get banner
+    responses:
+      200:
+        description: Success

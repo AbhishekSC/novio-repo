@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: ${PROJECT_NAME}-postgres-${NODE_ENV}
+    environment:
+      TZ: UTC
+      PGTZ: UTC
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - ${DB_PORT}:${DB_PORT}
+    volumes:
+      - ./.data/postgres:/var/lib/postgresql/data:delegated
+    command: postgres -c shared_preload_libraries=pg_stat_statements -c pg_stat_statements.track=all -c max_connections=200
+    restart: unless-stopped
+
+  sonarqube:
+    image: sonarqube:community
+    container_name: ${PROJECT_NAME}-sonarqube-${NODE_ENV}
+    ports:
+      - '9000:9000'
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:9000/api/system/status']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  sonar-scanner:
+    image: sonarsource/sonar-scanner-cli
+    container_name: ${PROJECT_NAME}-sonar-scanner-${NODE_ENV}
+    depends_on:
+      sonarqube:
+        condition: service_healthy
+    volumes:
+      - ./:/usr/src
+    working_dir: /usr/src
+    environment:
+      SONAR_HOST_URL: http://sonarqube:9000
+    profiles:
+      - scan

@@ -1,0 +1,39 @@
+/customer/v1/fixed-deposit/{fixedDepositId}:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Fixed Deposit
+    summary: Get fixed deposit redirect link
+    parameters:
+      - in: path
+        name: fixedDepositId
+        required: true
+        description: ID of the fixed deposit to retrieve
+        schema:
+          type: string
+          example: '1734090416341258'
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: string
+              example: 'https://example.com/redirect-link'
+
+/customer/v1/fixed-deposit/portfolio:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Fixed Deposit
+    summary: Get fixed deposit porfolio redirect link
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: string
+              example: 'https://example.com/redirect-link'

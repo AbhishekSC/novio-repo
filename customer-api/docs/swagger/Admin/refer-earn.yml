@@ -1,0 +1,248 @@
+paths:
+  /admin/v1/refer-earn-payout-upload:
+    post:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Refer Earn
+      summary: Upload Refer Earn payout file
+      description: Upload an XLSX file for Refer Earn payout processing.
+      operationId: storeReferEarnPayoutFile
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+              required:
+                - file
+      responses:
+        '200':
+          description: Refer Earn payout file uploaded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Refer Earn
+      summary: Fetch Refer Earn payout logs
+      description: Fetch paginated Refer Earn payout upload logs.
+      operationId: showReferEarnPayoutLogs
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: number
+            example: 1
+        - in: query
+          name: limit
+          schema:
+            type: number
+            example: 10
+      responses:
+        '200':
+          description: Refer Earn payout logs fetched successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: number
+                          example: 1
+                        document_id:
+                          type: number
+                          example: 101
+                        admin_id:
+                          type: number
+                          example: 1
+                        success:
+                          type: boolean
+                          example: true
+                        is_completed:
+                          type: boolean
+                          example: true
+                        error:
+                          type: boolean
+                          example: false
+                        error_at:
+                          nullable: true
+                          example: null
+                        error_details:
+                          nullable: true
+                          example: null
+                        admin:
+                          type: object
+                          nullable: true
+                        document:
+                          type: object
+                          nullable: true
+                        created_at:
+                          type: string
+                          example: '2026-04-28T10:30:00.000+05:30'
+                        updated_at:
+                          type: string
+                          example: '2026-04-28T10:35:00.000+05:30'
+                  meta:
+                    type: object
+                    properties:
+                      total:
+                        type: number
+                        example: 1
+                      per_page:
+                        type: number
+                        example: 10
+                      current_page:
+                        type: number
+                        example: 1
+                      last_page:
+                        type: number
+                        example: 1
+                      first_page:
+                        type: number
+                        example: 1
+                      first_page_url:
+                        type: string
+                        example: '/?page=1'
+                      last_page_url:
+                        type: string
+                        example: '/?page=1'
+                      next_page_url:
+                        nullable: true
+                        example: null
+                      previous_page_url:
+                        nullable: true
+                        example: null
+
+  /admin/v1/refer-earn-payout-upload/documents/{referEarnRewardQueueLogId}:
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Refer Earn
+      summary: Download Refer Earn payout processed file
+      description: Download the generated XLSX file for a completed Refer Earn payout log.
+      operationId: downloadReferEarnPayoutDocument
+      parameters:
+        - in: path
+          name: referEarnRewardQueueLogId
+          required: true
+          schema:
+            type: number
+            example: 1
+      responses:
+        '200':
+          description: Refer Earn payout document downloaded successfully
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+
+  /admin/v1/refer-earn/list/{customerId}:
+    get:
+      security:
+        - AdminAuth: []
+      tags:
+        - Admin Refer Earn
+      summary: Fetch customer referral logs
+      description: Fetch paginated Refer Earn referral logs for a customer.
+      operationId: getCustomerReferralLogs
+      parameters:
+        - in: path
+          name: customerId
+          required: true
+          schema:
+            type: number
+            example: 1706855582412922
+        - in: query
+          name: page
+          schema:
+            type: number
+            example: 1
+        - in: query
+          name: limit
+          schema:
+            type: number
+            example: 10
+      responses:
+        '200':
+          description: Customer referral logs fetched successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: number
+                          example: 10
+                        referee_id:
+                          type: number
+                          example: 1706855582412999
+                        full_name:
+                          type: string
+                          example: Test Customer
+                        status:
+                          type: string
+                          example: CARD_ISSUED
+                        payout:
+                          type: string
+                          example: PAYOUT_PENDING
+                        registration_date:
+                          type: string
+                          example: '2026-04-12T09:15:00.000+05:30'
+                        card_issue_date:
+                          type: string
+                          example: '2026-04-12T09:15:00.000+05:30'
+                  meta:
+                    type: object
+                    properties:
+                      total:
+                        type: number
+                        example: 3
+                      per_page:
+                        type: number
+                        example: 10
+                      current_page:
+                        type: number
+                        example: 1
+                      last_page:
+                        type: number
+                        example: 1
+                      first_page:
+                        type: number
+                        example: 1
+                      first_page_url:
+                        type: string
+                        example: '/?page=1'
+                      last_page_url:
+                        type: string
+                        example: '/?page=1'
+                      next_page_url:
+                        nullable: true
+                        example: null
+                      previous_page_url:
+                        nullable: true
+                        example: null

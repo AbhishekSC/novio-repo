@@ -1,0 +1,3 @@
+class {{ model }}Service {}
+
+export default new {{ model }}Service();

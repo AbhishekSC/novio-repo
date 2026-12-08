@@ -1,0 +1,118 @@
+export type EnforcePaymentListItemType = {
+  payment_type: string;
+  enforce_ibiboCode?: string;
+};
+
+export type InitiatePayUTransactionResponseType = {
+  key: string;
+  transactionId: string;
+  amount: string;
+  productinfo: string;
+  firstname: string;
+  email: string;
+  phone: string;
+  environment: string;
+  userCredential: string;
+  ios_surl: string;
+  ios_furl: string;
+  android_surl: string;
+  android_furl: string;
+};
+
+export type PayUWebhookPayloadType = {
+  mihpayid: string;
+  mode?: string;
+  status: string;
+  key?: string;
+  txnid: string;
+  amount: string;
+  addedon?: string;
+  productinfo: string;
+  firstname: string;
+  lastname?: string;
+  address1?: string;
+  address2?: string;
+  city?: string;
+  state?: string;
+  country?: string;
+  zipcode?: string;
+  email: string;
+  phone?: string;
+  udf1?: string;
+  udf2?: string;
+  udf3?: string;
+  udf4?: string;
+  udf5?: string;
+  udf6?: string;
+  udf7?: string;
+  udf8?: string;
+  udf9?: string;
+  udf10?: string;
+  card_token?: string;
+  card_no?: string;
+  field0?: string;
+  field1?: string;
+  field2?: string;
+  field3?: string;
+  field4?: string;
+  field5?: string;
+  field6?: string;
+  field7?: string;
+  field8?: string;
+  field9?: string;
+  payment_source?: string;
+  cardToken?: string;
+  authenticaticationMethod?: string;
+  PG_TYPE?: string;
+  error?: string;
+  error_Message?: string;
+  net_amount_debit?: string;
+  discount?: string;
+  offer_key?: string;
+  offer_availed?: string;
+  unmappedstatus?: string;
+  hash: string;
+  bank_ref_no?: string;
+  bank_ref_num?: string;
+  bankcode?: string;
+  surl?: string;
+  curl?: string;
+  furl?: string;
+  psp_name?: string;
+  threeDSVersion?: string;
+  [key: string]: unknown;
+};
+
+export type PayURefundWebhookPayloadType = {
+  additionalValue1?: string | null;
+  bank_arn?: string | null;
+  refund_mode?: string;
+  bank_ref_num?: string;
+  key?: string;
+  amt?: string;
+  remark?: string | null;
+  status: string;
+  token?: string;
+  mihpayid?: string;
+  request_id?: string;
+  merchantTxnId?: string;
+  additionalValue2?: string | null;
+  action?: string;
+  [key: string]: unknown;
+};
+
+export type PayUDisputeWebhookPayloadType = {
+  type?: string;
+  event?: string;
+  reason_code?: string;
+  created_at?: string;
+  updated_at?: string;
+  mid?: string;
+  cb_id?: number;
+  txn_id?: string; // PayU transaction ID (equivalent to mihpayid)
+  cb_type?: string;
+  due_date?: string;
+  cb_amount?: string;
+  cb_status?: string;
+  [key: string]: unknown;
+};

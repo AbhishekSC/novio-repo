@@ -1,0 +1,14 @@
+23 0 * * *   cd /usr/src/app && /usr/local/bin/node ace reward:expire-promotional-coins >> /opt/cron-logs/rewards-expire-promotional-coins.log 2>&1
+
+7-59/10 * * * *   cd /usr/src/app && /usr/local/bin/node ace rewards:assignment-retry >> /opt/cron-logs/rewards-assignment-retry.log 2>&1
+
+0 */1 * * *   cd /usr/src/app && /usr/local/bin/node ace rewards:assignment-retry --step IN_PROGRESS  >> /opt/cron-logs/rewards-assignment-retry.log 2>&1
+
+# Moved from customer-api's crontab — BookingTransaction (and its refund
+# metadata) now live here, so these commands moved with the table. See the
+# retired stubs at the same command names in customer-api's own crons file.
+15 8 * * *  cd /usr/src/app && /usr/local/bin/node ace onarrival:process-fulfillment-coins >> /opt/cron-logs/onarrival-fulfillment-coins.log 2>&1
+
+0 8 * * *   cd /usr/src/app && /usr/local/bin/node ace onarrival:process-fulfillment-coins >> /opt/cron-logs/onarrival-fulfillment-coins.log 2>&1
+
+*/5 * * * *   cd /usr/src/app && /usr/local/bin/node ace on-arrival:refund-retry >> /opt/cron-logs/on-arrival-refund-retry.log 2>&1

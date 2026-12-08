@@ -1,0 +1,392 @@
+paths:
+  /admin/v1/auth/request-otp:
+    post:
+      tags:
+        - Admin
+      summary: Request Login Otp
+      description: Request Login Otp
+      operationId: requestLoginOtp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mobile:
+                  type: number
+                  example: 87794664643
+            example:
+              mobile: 87794664643
+      responses:
+        '200':
+          description: Request Login Otp
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Wed, 06 Mar 2024 09:01:28 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '12'
+            x-ratelimit-limit:
+              schema:
+                type: string
+                example: '10'
+            x-ratelimit-remaining:
+              schema:
+                type: string
+                example: '9'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  otp:
+                    type: number
+                    example: 7881
+              examples:
+                Request Login Otp:
+                  value:
+                    otp: 7881
+  /admin/v1/auth/login:
+    post:
+      tags:
+        - Admin
+      summary: Verify Login Otp
+      description: Verify Login Otp
+      operationId: verifyLoginOtp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mobile:
+                  type: number
+                  example: 87794664643
+                otp:
+                  type: number
+                  example: 2872
+            example:
+              mobile: 87794664643
+              otp: 2872
+      responses:
+        '200':
+          description: Verify Login Otp
+          headers:
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Date:
+              schema:
+                type: string
+                example: Wed, 06 Mar 2024 09:14:41 GMT
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5
+            content-length:
+              schema:
+                type: string
+                example: '1205'
+            x-ratelimit-limit:
+              schema:
+                type: string
+                example: '10'
+            x-ratelimit-remaining:
+              schema:
+                type: string
+                example: '7'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_control:
+                    type: object
+                    properties:
+                      credit_card:
+                        type: object
+                        properties:
+                          can_view_list:
+                            type: boolean
+                            example: true
+                          has_access:
+                            type: boolean
+                            example: true
+                          operations:
+                            type: object
+                            properties:
+                              create:
+                                type: boolean
+                                example: true
+                              delete:
+                                type: boolean
+                                example: true
+                              read:
+                                type: boolean
+                                example: true
+                              update:
+                                type: boolean
+                                example: true
+                      customer:
+                        type: object
+                        properties:
+                          bureau:
+                            type: object
+                            properties:
+                              can_view_summary:
+                                type: boolean
+                                example: true
+                              has_access:
+                                type: boolean
+                                example: true
+                          can_filter_search:
+                            type: boolean
+                            example: true
+                          can_list_registered_customer:
+                            type: boolean
+                            example: true
+                          can_list_registration_customer:
+                            type: boolean
+                            example: true
+                          can_search:
+                            type: boolean
+                            example: true
+                          can_view_list:
+                            type: boolean
+                            example: true
+                          has_access:
+                            type: boolean
+                            example: true
+                          operations:
+                            type: object
+                            properties:
+                              create:
+                                type: boolean
+                                example: true
+                              delete:
+                                type: boolean
+                                example: true
+                              read:
+                                type: boolean
+                                example: true
+                              update:
+                                type: boolean
+                                example: true
+                          profile:
+                            type: object
+                            properties:
+                              has_access:
+                                type: boolean
+                                example: true
+                              has_access_to_credilio_history:
+                                type: boolean
+                                example: true
+                              masked_data:
+                                type: array
+                                items: {}
+                                example: []
+                          timeline:
+                            type: object
+                            properties:
+                              comments:
+                                type: object
+                                properties:
+                                  can_view_list:
+                                    type: boolean
+                                    example: true
+                                  has_access:
+                                    type: boolean
+                                    example: true
+                                  operations:
+                                    type: object
+                                    properties:
+                                      create:
+                                        type: boolean
+                                        example: true
+                                      delete:
+                                        type: boolean
+                                        example: true
+                                      read:
+                                        type: boolean
+                                        example: true
+                                      update:
+                                        type: boolean
+                                        example: true
+                              has_access:
+                                type: boolean
+                                example: true
+                      personal_loan:
+                        type: object
+                        properties:
+                          can_view_list:
+                            type: boolean
+                            example: true
+                          has_access:
+                            type: boolean
+                            example: true
+                          operations:
+                            type: object
+                            properties:
+                              create:
+                                type: boolean
+                                example: true
+                              delete:
+                                type: boolean
+                                example: true
+                              read:
+                                type: boolean
+                                example: true
+                              update:
+                                type: boolean
+                                example: true
+                      report:
+                        type: object
+                        properties:
+                          applications:
+                            type: boolean
+                            example: true
+                          can_view_list:
+                            type: boolean
+                            example: true
+                          credit_card:
+                            type: boolean
+                            example: true
+                          customer:
+                            type: boolean
+                            example: true
+                          has_access:
+                            type: boolean
+                            example: true
+                          on_boarding:
+                            type: boolean
+                            example: true
+                          operations:
+                            type: object
+                            properties:
+                              create:
+                                type: boolean
+                                example: true
+                              delete:
+                                type: boolean
+                                example: true
+                              read:
+                                type: boolean
+                                example: true
+                              update:
+                                type: boolean
+                                example: true
+                      value_packs:
+                        type: object
+                        properties:
+                          can_view_list:
+                            type: boolean
+                            example: true
+                          has_access:
+                            type: boolean
+                            example: true
+                          operations:
+                            type: object
+                            properties:
+                              create:
+                                type: boolean
+                                example: true
+                              delete:
+                                type: boolean
+                                example: true
+                              read:
+                                type: boolean
+                                example: true
+                              update:
+                                type: boolean
+                                example: true
+                  token:
+                    type: string
+                    example: >-
+                      NA.HzQUZcmgnG4UJMScqvQvESF0XfHMMo9IGe1xmSEG74fS_yJRZ3-4v3Q5063a
+                  type:
+                    type: string
+                    example: bearer
+              examples:
+                Verify Login Otp:
+                  value:
+                    access_control:
+                      credit_card:
+                        can_view_list: true
+                        has_access: true
+                        operations:
+                          create: true
+                          delete: true
+                          read: true
+                          update: true
+                      customer:
+                        bureau:
+                          can_view_summary: true
+                          has_access: true
+                        can_filter_search: true
+                        can_list_registered_customer: true
+                        can_list_registration_customer: true
+                        can_search: true
+                        can_view_list: true
+                        has_access: true
+                        operations:
+                          create: true
+                          delete: true
+                          read: true
+                          update: true
+                        profile:
+                          has_access: true
+                          has_access_to_credilio_history: true
+                          masked_data: []
+                        timeline:
+                          comments:
+                            can_view_list: true
+                            has_access: true
+                            operations:
+                              create: true
+                              delete: true
+                              read: true
+                              update: true
+                          has_access: true
+                      personal_loan:
+                        can_view_list: true
+                        has_access: true
+                        operations:
+                          create: true
+                          delete: true
+                          read: true
+                          update: true
+                      report:
+                        applications: true
+                        can_view_list: true
+                        credit_card: true
+                        customer: true
+                        has_access: true
+                        on_boarding: true
+                        operations:
+                          create: true
+                          delete: true
+                          read: true
+                          update: true
+                      value_packs:
+                        can_view_list: true
+                        has_access: true
+                        operations:
+                          create: true
+                          delete: true
+                          read: true
+                          update: true
+                    token: >-
+                      NA.HzQUZcmgnG4UJMScqvQvESF0XfHMMo9IGe1xmSEG74fS_yJRZ3-4v3Q5063a
+                    type: bearer

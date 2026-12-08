@@ -1,0 +1,116 @@
+/customer/v1/spense/generate-token:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Spense SMT
+    summary: Generate a new token
+    requestBody:
+      required: true
+      description: Request to generate a new token
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              termsAndCondition:
+                type: boolean
+                description: Agreement to terms and conditions
+                example: true
+              email:
+                type: string
+                description: Customer's email address
+                example: 'customer@example.com'
+              moduleType:
+                type: string
+                description: Type of module
+                example: 'LANDING'
+            required:
+              - termsAndCondition
+              - email
+              - moduleType
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'
+
+/customer/v1/spense/application-status:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Spense SMT
+    summary: Get application status
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                screen:
+                  type: string
+                  example: 'GETTING_STARTED'
+                value_pack:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      title:
+                        type: string
+                        example: 'Pack A'
+                      contents:
+                        type: string
+                        example: 'Shopping, Dining, Travel, & Entertainment voucher worth ₹4049*'
+                      image:
+                        type: string
+                        example: 'image URL'
+                t&cLastUpdatedDate:
+                  type: string
+                  format: date
+                  example: '2023-07-10'
+                banner:
+                  type: string
+                  example: 'cdn link 1'
+                is_next_action:
+                  type: boolean
+                  example: false
+                next_action:
+                  type: string
+                  example: ''
+                tag:
+                  type: string
+                  example: ''
+                title:
+                  type: string
+                  example: ''
+                sub_title:
+                  type: string
+                  example: ''
+                action:
+                  type: array
+                  items:
+                    type: object
+              example:
+                screen: 'GETTING_STARTED'
+                value_pack:
+                  - title: 'Pack A'
+                    contents: 'Shopping, Dining, Travel, & Entertainment voucher worth ₹4049*'
+                    image: 'image URL'
+                  - title: 'Pack B'
+                    contents: 'Shopping, Dining, Travel, & Entertainment voucher worth ₹3899*'
+                    image: 'image URL'
+                t&cLastUpdatedDate: '2023-07-10'
+                banner: 'cdn link 1'
+                is_next_action: false
+                next_action: ''
+                tag: ''
+                title: ''
+                sub_title: ''
+                action: []

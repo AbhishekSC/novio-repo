@@ -1,0 +1,126 @@
+/customer/v1/auth/get-token:
+  post:
+    tags:
+      - Customer Auth
+    summary: Fetch token by hash
+    requestBody:
+      required: true
+      description: Fetch token by hash
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              hash:
+                type: string
+                example: randomHash
+            required:
+              - hash
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mobile:
+                  type: integer
+                  example: 5647381920
+                hash:
+                  type: string
+                  example: hash
+
+/customer/v1/auth/request-otp:
+  post:
+    tags:
+      - Customer Auth
+    summary: Request OTP
+    requestBody:
+      required: true
+      description: Request OTP
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              mobile:
+                type: number
+                example: 6666611111
+            required:
+              - mobile
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                otp:
+                  type: number
+                  enum: [1234, null]
+
+/customer/v1/auth/login:
+  post:
+    tags:
+      - Customer Auth
+    summary: Login the customer
+    requestBody:
+      required: true
+      description: Login Customer through OTP
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              mobile:
+                type: number
+                example: 6666611111
+              otp:
+                type: number
+                example: 9970
+            required:
+              - mobile
+              - otp
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                type: bearer
+                token: Nzg5Mg.3iyUEogkS4S64jWP1x0K7HOA-MMQhiAFNeVbQDwNFXqE1XhjINVhy5JdSwjr
+
+/customer/v1/auth/logout:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Auth
+    summary: Logout the customer
+    description: Logout the current login Customer
+    responses:
+      200:
+        description: Success
+
+/customer/v1/auth/check-screen:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Customer Auth
+    summary: Check logged in Customer
+    description: Check the current login Customer
+    responses:
+      200:
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                screen: CUSTOMER_DASHBOARD
+

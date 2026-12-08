@@ -1,0 +1,579 @@
+/customer/v1/reward/voucher/details/{voucherId}:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Rewards
+    summary: Get Voucher Details including Banner, Product Name, Steps, and T&Cs
+    parameters:
+      - name: voucherId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the voucher to fetch detailed information
+    responses:
+      200:
+        description: Voucher details retrieved successfully
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    example: 'Amazon_QC_1_500'
+                  title:
+                    type: string
+                    example: 'Amazon e-Gift Voucher Rs. 500/-'
+                  voucherBanner:
+                    type: string
+                    format: uri
+                    example: 'https://cdn.credilio.in/banner/christmas-carnival-20211218.png'
+                  canRedeem:
+                    type: boolean
+                    example: true
+                  haveNovioCard:
+                    type: boolean
+                    example: true
+                  showTierUpgradeComponent:
+                    type: boolean
+                    example: true
+                  ctaText:
+                    type: string
+                    example: 'Slide to Pay'
+                  ctaSection:
+                    nullable: true
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        ctaText:
+                          type: string
+                          example: 'Upgrade for Rs. 150'
+                        highlighted:
+                          type: boolean
+                          example: true
+                        ctaAction:
+                          type: object
+                          properties:
+                            screen:
+                              type: string
+                              example: 'CARD_MANAGEMENT_SCREEN'
+      400:
+        description: Bad request (invalid or missing voucherId)
+      401:
+        description: Unauthorized
+      422:
+        description: Unprocessable Entity (e.g., voucher not found)
+
+/customer/v1/reward/wallet/details:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Rewards
+    summary: Get Wallet Details
+    responses:
+      200:
+        description: Wallet details retrieved successfully
+      400:
+        description: Bad request
+      401:
+        description: Unauthorized
+      422:
+        description: Unprocessable Entity (e.g., Wallet not found)
+
+/customer/v1/reward/purchase/{voucherId}:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Rewards
+    summary: Purchase a Voucher
+    parameters:
+      - in: path
+        name: voucherId
+        schema:
+          type: string
+          example: 7S7ile9xR6
+        required: true
+    responses:
+      200:
+        description: Success
+
+/customer/v1/reward/transaction-status/{orderId}:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Rewards
+    summary: Get Rewards transaction status
+    parameters:
+      - in: path
+        name: orderId
+        schema:
+          type: string
+          example: 7S7ile9xR6
+        required: true
+    responses:
+      200:
+        description: Success
+
+/customer/v1/reward/invoice/{rewardId}:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Rewards
+    summary: Invoice
+    description: Get invoice of purchased reward
+    parameters:
+      - in: path
+        name: rewardId
+        required: true
+        description: ID of the reward to retrieve
+        schema:
+          type: number
+          example: 1747229757215800
+    responses:
+      200:
+        description: Success
+
+/customer/v1/reward/initiate-refund/{orderId}:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Rewards
+    summary: Initiate reward refund and get status
+    parameters:
+      - in: path
+        name: orderId
+        schema:
+          type: string
+          example: 7S7ile9xR6
+        required: true
+    responses:
+      200:
+        description: Success
+
+/customer/v1/reward/transaction/history:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Rewards
+    summary: Get Rewards transaction History
+    parameters:
+      - in: query
+        name: page
+        schema:
+          type: number
+          example: 1
+      - in: query
+        name: limit
+        schema:
+          type: number
+          example: 20
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+            - SUCCESS
+            - FAILED
+            - IN_PROGRESS
+            - REFUND
+            - CREDIT
+            - EXPIRED
+    responses:
+      200:
+        description: Success
+
+/customer/v1/reward/voucher/purchased/details/{transactionId}:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Rewards
+    summary: Get Purchased reward Details including Banner, Product Name, Steps, and T&Cs
+    parameters:
+      - name: transactionId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the transaction id to fetch detailed information of purchased reward
+    responses:
+      200:
+        description: reward details retrieved successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                product_name:
+                  type: string
+                  example: 'Amazon e-Gift Voucher Rs. 300/-'
+                voucher_banner:
+                  type: string
+                  format: uri
+                  example: 'https://cdn.credilio.in/banner/christmas-carnival-20211218.png'
+                steps:
+                  type: object
+                  properties:
+                    points:
+                      type: array
+                      items:
+                        type: string
+                      example:
+                        - 'Step 1: Visit the official website or open the app where the voucher is accepted.'
+                        - 'Step 2: Navigate to the "Redeem Voucher" section and enter your unique voucher code.'
+                        - 'Step 3: Confirm the details and click "Redeem" to apply the voucher to your account or purchase.'
+                terms_and_condition:
+                  type: object
+                  properties:
+                    points:
+                      type: array
+                      items:
+                        type: string
+                      example:
+                        - 'The voucher is non-transferable and cannot be exchanged for cash.'
+                        - 'Each voucher is valid for a single use only and must be redeemed before the expiry date.'
+                        - 'The issuer reserves the right to modify or cancel the voucher at any time without prior notice.'
+      400:
+        description: Bad request (invalid or missing voucherId)
+      401:
+        description: Unauthorized
+      422:
+        description: Unprocessable Entity (e.g., voucher not found)
+
+/customer/v1/reward/booking/purchased/details/{bookingTransactionId}:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Rewards
+    summary: Get Purchased Booking Details including flight info, pricing, and rewards
+    parameters:
+      - name: bookingTransactionId
+        in: path
+        required: true
+        schema:
+          type: number
+        description: ID of the booking transaction to fetch detailed information of purchased booking
+    responses:
+      200:
+        description: Booking details retrieved successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                booking_reference:
+                  type: string
+                  example: 'BKNG123456'
+                  description: Unique booking reference number
+                booking_status:
+                  type: string
+                  enum: [PENDING, PAYMENT_SUCCESS, CONFIRMED, CANCELLED]
+                  example: 'CONFIRMED'
+                  description: Current status of the booking
+                transaction_status:
+                  type: string
+                  enum: [INITIATED, PAYMENT_SUCCESS, SUCCESS, FAILED, REFUND_INITIATED, REFUNDED, CANCELLED]
+                  example: 'SUCCESS'
+                  description: Transaction status
+                base_amount:
+                  type: number
+                  format: double
+                  example: 5000.00
+                  description: Base amount before fees and discounts
+                convenience_fee:
+                  type: number
+                  format: double
+                  example: 100.00
+                  description: Convenience fee charged
+                discount_amount:
+                  type: number
+                  format: double
+                  example: 200.00
+                  description: Discount applied on booking
+                final_amount:
+                  type: number
+                  format: double
+                  example: 4900.00
+                  description: Final amount after discount
+                effective_amount:
+                  type: number
+                  format: double
+                  example: 4700.00
+                  description: Effective amount paid after coin redemption
+                coins_redeemed:
+                  type: number
+                  example: 100
+                  description: Number of coins redeemed
+                coins_redeemed_value:
+                  type: number
+                  format: double
+                  example: 200.00
+                  description: Value of coins redeemed in rupees
+                coins_earned:
+                  type: number
+                  example: 250
+                  description: Coins earned from this booking
+                coins_earned_status:
+                  type: string
+                  enum: [PENDING, CREDITED, INELIGIBLE]
+                  example: 'CREDITED'
+                  description: Status of earned coins
+                fulfillment_date:
+                  type: string
+                  format: date-time
+                  example: '2024-03-15T10:30:00.000Z'
+                  description: Date when booking will be fulfilled
+                coins_credited_at:
+                  type: string
+                  format: date-time
+                  example: '2024-03-16T10:30:00.000Z'
+                  description: Date when coins were credited
+                date_of_travel:
+                  type: string
+                  format: date
+                  example: '2024-03-20'
+                  description: Travel date
+                eticket_download_link:
+                  type: string
+                  format: uri
+                  example: 'https://example.com/eticket.pdf'
+                  description: Link to download e-ticket
+                invoice_download_link:
+                  type: string
+                  format: uri
+                  example: 'https://example.com/invoice.pdf'
+                  description: Link to download invoice
+                flight_details:
+                  type: object
+                  description: Detailed flight information
+                  properties:
+                    trip_type:
+                      type: string
+                      example: 'ONE_WAY'
+                    trip_start_date:
+                      type: string
+                      format: date
+                    trip_end_date:
+                      type: string
+                      format: date
+                    contact_details:
+                      type: object
+                      properties:
+                        first_name:
+                          type: string
+                        last_name:
+                          type: string
+                        email:
+                          type: string
+                        phone_number:
+                          type: string
+                    travellers:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          first_name:
+                            type: string
+                          last_name:
+                            type: string
+                          type:
+                            type: string
+                          gender:
+                            type: string
+                earned_campaigns:
+                  type: array
+                  description: List of campaigns that earned rewards
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                        example: 'EARN'
+                      campaign_name:
+                        type: string
+                        example: 'Flight Booking Cashback'
+                      display_message:
+                        type: string
+                        example: 'Earn 5% coins on this booking'
+                      percentage_per_booking:
+                        type: number
+                        example: 5
+                      amount_per_booking:
+                        type: number
+                        example: 250
+                applied_campaigns:
+                  type: array
+                  description: List of discount campaigns applied
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      campaign_name:
+                        type: string
+                      display_message:
+                        type: string
+                promotional_coins:
+                  type: number
+                  example: 50
+                  description: Promotional coins used in this booking
+                coins:
+                  type: number
+                  example: 50
+                  description: Regular coins used in this booking
+                ticket_cost:
+                  type: number
+                  format: double
+                  example: 5000.00
+                  description: Total ticket cost (same as base_amount)
+                base_fare:
+                  type: number
+                  format: double
+                  example: 4500.00
+                  description: Base fare amount from flight details
+                tax_and_charges:
+                  type: number
+                  format: double
+                  example: 500.00
+                  description: Tax and charges from flight details
+                coins_redeemed_display_text:
+                  type: string
+                  example: 'Redeeming -₹200 novio coins'
+                  description: Display text for coins redemption
+                discount_display_text:
+                  type: string
+                  example: '5% INSTANT discount'
+                  description: Display text for discount (only when discount campaign is applied)
+                discount_type:
+                  type: string
+                  example: 'INSTANT'
+                  description: Type of discount applied
+                discount_percentage:
+                  type: number
+                  example: 5
+                  description: Percentage of discount applied
+                terms_and_conditions:
+                  type: array
+                  items:
+                    type: string
+                  example:
+                    - 'Novio coins are non-transferable and can only be used by the account holder'
+                    - 'Coins earned will be credited to your account within 7-10 business days after trip completion'
+                    - 'Refunds, if applicable, will be processed as per airline policies'
+                  description: List of terms and conditions applicable to this booking
+      400:
+        description: Bad request (invalid or missing bookingTransactionId)
+      401:
+        description: Unauthorized
+      422:
+        description: Unprocessable Entity (e.g., booking not found)
+/customer/v1/reward/promo-coins/notification-status:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Rewards
+    summary: Fetch promo coins for notification
+    responses:
+      '200':
+        description: Promo coins retrieved successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                promo_coins:
+                  type: number
+                can_show:
+                  type: boolean
+      '401':
+        description: Unauthorized
+
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Rewards
+    summary: Update notified status of promo coins
+    requestBody:
+      required: true
+      description: Update notified status of promo coins
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              hasViewed:
+                type: boolean
+                example: true
+            required:
+              - hasViewed
+    responses:
+      '200':
+        description: Promo coin notification status updated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+      '401':
+        description: Unauthorized
+
+/customer/v1/reward/list:
+  post:
+    security:
+      - BearerAuth: []
+    tags:
+      - Rewards
+    summary: Get Voucher rewards
+    requestBody:
+      required: true
+      description: Update notified status of promo coins
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              page: 
+                type: number
+                example: 1 
+              limit: 
+                type: number
+                example: 10
+              categories: 
+                type: array
+                items: 
+                  type: string
+                  example: ALL
+              sort: 
+                type: array
+                items: 
+                  type: object
+                  properties:
+                    key:
+                      type: string
+                      example: amount
+                    order:
+                      type: string
+                      enum:
+                        - desc
+                        - asc
+  
+    responses:
+      200:
+        description: Success

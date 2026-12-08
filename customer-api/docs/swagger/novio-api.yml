@@ -1,0 +1,69 @@
+/novio-api/v1/bureau/report:
+  get:
+    security:
+      - BearerAuth: []
+    tags:
+      - Novio API
+    summary: get customer bureau report
+    parameters:
+      - in: query
+        name: mobile
+        required: true
+        schema:
+          type: number
+          example: 9876543210
+    responses:
+      200:
+        description: Success
+/novio-api/v1/clevertap/rbl-novio-events:
+  post:
+    tags:
+      - Novio API
+    summary: Send data for trigger ct events
+    requestBody:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              mobile:
+                type: number
+                example: 9876543210
+              name:
+                type: string
+                example: Maninder Singh
+              eventName:
+                type: string
+                example: ct_rbl_check_eligibility_clicked
+              resumeLink:
+                type: string
+                example: https://resumelink.com
+              recommendedCardList:
+                type: string
+                example: Rbl Novio base Credit card, HDFC Millenia Credit Card
+              offeredRblCardVariants:
+                type: string
+                example: Rbl Novio base, Rbl Novio Premiere
+              selectedRblCardVariant:
+                type: string
+                example: Rbl Novio Premiere
+    responses:
+      200:
+        description: Success
+
+/novio-api/v1/screen-componet:
+  post:
+    tags:
+      - Customer Screen
+    summary: Get Screen component
+    description: Fetch screen component
+    parameters:
+      - in: query
+        name: screen
+        schema:
+          type: string
+          example: NOT_ELIGIBLE_SCREEN
+        required: true
+    responses:
+      200:
+        description: Success

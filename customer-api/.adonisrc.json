@@ -1,0 +1,74 @@
+{
+  "typescript": true,
+  "commands": [
+    "./commands",
+    "@adonisjs/core/build/commands/index.js",
+    "@adonisjs/repl/build/commands",
+    "@adonisjs/lucid/build/commands",
+    "@adonisjs/mail/build/commands",
+    "@adonisjs/bouncer/build/commands"
+  ],
+  "exceptionHandlerNamespace": "App/Exceptions/Handler",
+  "aliases": {
+    "App": "app",
+    "Config": "config",
+    "Database": "database",
+    "Contracts": "contracts",
+    "start": "start"
+  },
+  "preloads": [
+    "./start/routes",
+    "./start/kernel",
+    "./start/validationRules",
+    "./start/events",
+    "./start/NamingStrategy",
+    "./start/limiter",
+    "./start/bouncer",
+    "./start/cache-read"
+  ],
+  "providers": [
+    "./providers/AppProvider",
+    "@adonisjs/core",
+    "@adonisjs/lucid",
+    "@adonisjs/redis",
+    "@adonisjs/auth",
+    "@adonisjs/drive-s3",
+    "adonis5-cache",
+    "@adonisjs/limiter",
+    "@adonisjs/view",
+    "@adonisjs/mail",
+    "./providers/QueueProvider",
+    "@adonisjs/bouncer",
+    "@adonisjs/drive-gcs",
+    "@adonisjs/shield",
+    "adonis-fcm",
+    "./providers/ClickHouseProvider"
+  ],
+  "metaFiles": [
+    ".env",
+    ".adonisrc.json",
+    "templates/**/*.txt",
+    "certificates",
+    "resources/views/**/*.edge",
+    ".data/mobile-allowlist.json",
+    ".data/email-allowlist.json",
+    ".data/data-reset-auth.json"
+  ],
+  "aceProviders": [
+    "@adonisjs/repl"
+  ],
+  "tests": {
+    "suites": [
+      {
+        "name": "functional",
+        "files": [
+          "tests/functional/**/*.spec(.ts|.js)"
+        ],
+        "timeout": 60000
+      }
+    ]
+  },
+  "testProviders": [
+    "@japa/preset-adonis/TestsProvider"
+  ]
+}

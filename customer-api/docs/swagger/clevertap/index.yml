@@ -1,0 +1,33 @@
+/clevertap/banner/add/callback:
+  post:
+    security:
+      - ClevertapWebhookAuth: []
+    tags:
+      - Clevertap
+    summary: clevertap
+    requestBody:
+      description: purchase special offer value pack payload
+      content:
+        application/json:
+          schema:
+            type: object
+    responses:
+      200:
+        description: Success
+
+/clevertap/offer/complimentary/callback:
+  post:
+    security:
+      - ClevertapWebhookAuth: []
+    tags:
+      - Clevertap
+    summary: clevertap
+    requestBody:
+      description: purchase special offer value pack payload
+      content:
+        application/json:
+          schema:
+            type: object
+    responses:
+      200:
+        description: Success

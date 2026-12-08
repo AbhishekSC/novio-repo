@@ -1,0 +1,16 @@
+export enum CobrandDeeplinkStatus {
+  YES = 'YES',
+  SBM = 'SBM',
+  NONE = 'NONE',
+  OTHER = 'Other',
+}
+
+export enum CustomerNovioCardStatus {
+  NOT_INITIATED = 'NOT_INITIATED',
+  INITIATED = 'INITIATED',
+  REJECTED = 'REJECTED',
+  ISSUED = 'ISSUED',
+  NOT_ELIGIBLE = 'NOT_ELIGIBLE',
+  CARD_CLOSED = 'CARD_CLOSED',
+  VKYC_APPROVAL_IN_PROGRESS = 'VKYC_APPROVAL_IN_PROGRESS',
+}

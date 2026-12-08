@@ -1,0 +1,1205 @@
+{
+  "version": 1,
+  "title": "Novio Reward Service & Voucher Architecture",
+  "nodes": [
+    {
+      "id": "frame_ingress",
+      "type": "frame",
+      "position": {
+        "x": 40,
+        "y": 80
+      },
+      "width": 260,
+      "height": 720,
+      "data": {
+        "label": "1. Client & Ingress Tier",
+        "color": "#0ea5e9",
+        "strokeStyle": "dashed",
+        "fillStyle": "semi"
+      }
+    },
+    {
+      "id": "frame_customer_api",
+      "type": "frame",
+      "position": {
+        "x": 360,
+        "y": 80
+      },
+      "width": 440,
+      "height": 720,
+      "data": {
+        "label": "2. Core API Gateway (customer-api: 3334)",
+        "color": "#3b82f6",
+        "strokeStyle": "dashed",
+        "fillStyle": "semi"
+      }
+    },
+    {
+      "id": "frame_reward_service",
+      "type": "frame",
+      "position": {
+        "x": 860,
+        "y": 40
+      },
+      "width": 540,
+      "height": 800,
+      "data": {
+        "label": "3. Reward Microservice (novio-reward-service: 3333)",
+        "color": "#8b5cf6",
+        "strokeStyle": "solid",
+        "fillStyle": "semi"
+      }
+    },
+    {
+      "id": "frame_async_tier",
+      "type": "frame",
+      "position": {
+        "x": 1460,
+        "y": 80
+      },
+      "width": 380,
+      "height": 720,
+      "data": {
+        "label": "4. Async Queue & Background Jobs",
+        "color": "#f59e0b",
+        "strokeStyle": "dashed",
+        "fillStyle": "semi"
+      }
+    },
+    {
+      "id": "frame_external_tier",
+      "type": "frame",
+      "position": {
+        "x": 1900,
+        "y": 80
+      },
+      "width": 440,
+      "height": 720,
+      "data": {
+        "label": "5. External Partners & Security Vault",
+        "color": "#10b981",
+        "strokeStyle": "dashed",
+        "fillStyle": "semi"
+      }
+    },
+    {
+      "id": "frame_voucher_lifecycle",
+      "type": "frame",
+      "position": {
+        "x": 360,
+        "y": 880
+      },
+      "width": 1980,
+      "height": 380,
+      "data": {
+        "label": "System Design Deep-Dive: 5-Phase End-to-End Voucher Purchase & Fulfillment",
+        "color": "#ec4899",
+        "strokeStyle": "solid",
+        "fillStyle": "semi"
+      }
+    },
+    {
+      "id": "node_user",
+      "type": "icon",
+      "parentId": "frame_ingress",
+      "position": {
+        "x": 74,
+        "y": 60
+      },
+      "data": {
+        "label": "Customer User",
+        "iconId": "user",
+        "sublabel": "Novio Mobile/Web User"
+      }
+    },
+    {
+      "id": "node_mobile_app",
+      "type": "icon",
+      "parentId": "frame_ingress",
+      "position": {
+        "x": 74,
+        "y": 240
+      },
+      "data": {
+        "label": "Novio Mobile App",
+        "iconId": "mobile",
+        "sublabel": "SDUI / Flutter Client"
+      }
+    },
+    {
+      "id": "node_cdn_waf",
+      "type": "icon",
+      "parentId": "frame_ingress",
+      "position": {
+        "x": 74,
+        "y": 440
+      },
+      "data": {
+        "label": "Cloudflare WAF / CDN",
+        "iconId": "cloudflare",
+        "sublabel": "DDoS & SSL Termination"
+      }
+    },
+    {
+      "id": "node_alb",
+      "type": "icon",
+      "parentId": "frame_ingress",
+      "position": {
+        "x": 74,
+        "y": 590
+      },
+      "data": {
+        "label": "Load Balancer",
+        "iconId": "load-balancer",
+        "sublabel": "AWS ALB / Ingress"
+      }
+    },
+    {
+      "id": "node_core_gw",
+      "type": "icon",
+      "parentId": "frame_customer_api",
+      "position": {
+        "x": 40,
+        "y": 70
+      },
+      "data": {
+        "label": "API Gateway & Router",
+        "iconId": "api-gateway",
+        "sublabel": "JWT Auth & Rate Limit"
+      }
+    },
+    {
+      "id": "node_checkout_ctrl",
+      "type": "icon",
+      "parentId": "frame_customer_api",
+      "position": {
+        "x": 40,
+        "y": 250
+      },
+      "data": {
+        "label": "Customer & Checkout",
+        "iconId": "nodejs",
+        "sublabel": "AdonisJS v5 (Port 3334)"
+      }
+    },
+    {
+      "id": "node_bridge_service",
+      "type": "icon",
+      "parentId": "frame_customer_api",
+      "position": {
+        "x": 260,
+        "y": 250
+      },
+      "data": {
+        "label": "RewardBridgeService",
+        "iconId": "router",
+        "sublabel": "Internal Bridge Client"
+      }
+    },
+    {
+      "id": "node_customer_db",
+      "type": "icon",
+      "parentId": "frame_customer_api",
+      "position": {
+        "x": 40,
+        "y": 460
+      },
+      "data": {
+        "label": "Customer DB",
+        "iconId": "postgresql",
+        "sublabel": "db_customer (Port 5435)"
+      }
+    },
+    {
+      "id": "node_customer_redis",
+      "type": "icon",
+      "parentId": "frame_customer_api",
+      "position": {
+        "x": 260,
+        "y": 460
+      },
+      "data": {
+        "label": "Session Redis Cache",
+        "iconId": "redis",
+        "sublabel": "User Sessions & Config"
+      }
+    },
+    {
+      "id": "node_reward_bridge_api",
+      "type": "icon",
+      "parentId": "frame_reward_service",
+      "position": {
+        "x": 40,
+        "y": 80
+      },
+      "data": {
+        "label": "Internal Bridge API",
+        "iconId": "nodejs",
+        "sublabel": "37+ Private Endpoints"
+      }
+    },
+    {
+      "id": "node_voucher_engine",
+      "type": "icon",
+      "parentId": "frame_reward_service",
+      "position": {
+        "x": 40,
+        "y": 260
+      },
+      "data": {
+        "label": "Voucher Engine",
+        "iconId": "cart",
+        "sublabel": "Purchase & 2-Phase Commit"
+      }
+    },
+    {
+      "id": "node_coin_engine",
+      "type": "icon",
+      "parentId": "frame_reward_service",
+      "position": {
+        "x": 220,
+        "y": 150
+      },
+      "data": {
+        "label": "Coin & Balance Engine",
+        "iconId": "function",
+        "sublabel": "FIFO & Expiry Rules"
+      }
+    },
+    {
+      "id": "node_ledger_engine",
+      "type": "icon",
+      "parentId": "frame_reward_service",
+      "position": {
+        "x": 380,
+        "y": 260
+      },
+      "data": {
+        "label": "Double-Entry Ledger",
+        "iconId": "workflow",
+        "sublabel": "Debit / Credit / Hold"
+      }
+    },
+    {
+      "id": "node_reward_db",
+      "type": "icon",
+      "parentId": "frame_reward_service",
+      "position": {
+        "x": 100,
+        "y": 490
+      },
+      "data": {
+        "label": "Reward PostgreSQL",
+        "iconId": "postgresql",
+        "sublabel": "reward DB (Port 5432)"
+      }
+    },
+    {
+      "id": "node_reward_redis",
+      "type": "icon",
+      "parentId": "frame_reward_service",
+      "position": {
+        "x": 330,
+        "y": 490
+      },
+      "data": {
+        "label": "Reward Redis & Lock",
+        "iconId": "redis",
+        "sublabel": "Distributed Mutex & Cache"
+      }
+    },
+    {
+      "id": "node_reward_cron",
+      "type": "icon",
+      "parentId": "frame_reward_service",
+      "position": {
+        "x": 220,
+        "y": 650
+      },
+      "data": {
+        "label": "Reconciliation Cron",
+        "iconId": "cron",
+        "sublabel": "Failed Holds & Sync"
+      }
+    },
+    {
+      "id": "node_kafka",
+      "type": "icon",
+      "parentId": "frame_async_tier",
+      "position": {
+        "x": 50,
+        "y": 150
+      },
+      "data": {
+        "label": "Kafka Event Bus",
+        "iconId": "kafka",
+        "sublabel": "booking_completed topic"
+      }
+    },
+    {
+      "id": "node_reward_worker",
+      "type": "icon",
+      "parentId": "frame_async_tier",
+      "position": {
+        "x": 220,
+        "y": 150
+      },
+      "data": {
+        "label": "Reward Event Worker",
+        "iconId": "worker",
+        "sublabel": "Async Booking Coin Accrual"
+      }
+    },
+    {
+      "id": "node_batch_cron",
+      "type": "icon",
+      "parentId": "frame_async_tier",
+      "position": {
+        "x": 130,
+        "y": 450
+      },
+      "data": {
+        "label": "Expiry Scheduler",
+        "iconId": "cron",
+        "sublabel": "Monthly Coin Expiry Job"
+      }
+    },
+    {
+      "id": "node_payment_gw",
+      "type": "icon",
+      "parentId": "frame_external_tier",
+      "position": {
+        "x": 50,
+        "y": 90
+      },
+      "data": {
+        "label": "Payment Gateway",
+        "iconId": "payments",
+        "sublabel": "Airpay / PayU / Razorpay"
+      }
+    },
+    {
+      "id": "node_qwikcilver",
+      "type": "icon",
+      "parentId": "frame_external_tier",
+      "position": {
+        "x": 250,
+        "y": 90
+      },
+      "data": {
+        "label": "Brand Voucher API",
+        "iconId": "stripe",
+        "sublabel": "Qwikcilver / Pine Labs"
+      }
+    },
+    {
+      "id": "node_kms_encryption",
+      "type": "icon",
+      "parentId": "frame_external_tier",
+      "position": {
+        "x": 50,
+        "y": 380
+      },
+      "data": {
+        "label": "Key Management / KMS",
+        "iconId": "lock",
+        "sublabel": "AES-256 PIN Encryption"
+      }
+    },
+    {
+      "id": "node_gupshup_whatsapp",
+      "type": "icon",
+      "parentId": "frame_external_tier",
+      "position": {
+        "x": 250,
+        "y": 380
+      },
+      "data": {
+        "label": "Gupshup Messaging",
+        "iconId": "chat",
+        "sublabel": "WhatsApp / SMS Voucher PIN"
+      }
+    },
+    {
+      "id": "node_clevertap",
+      "type": "icon",
+      "parentId": "frame_external_tier",
+      "position": {
+        "x": 150,
+        "y": 560
+      },
+      "data": {
+        "label": "CleverTap CRM",
+        "iconId": "analytics",
+        "sublabel": "Burn / Earn Analytics"
+      }
+    },
+    {
+      "id": "step1_browse",
+      "type": "shape",
+      "parentId": "frame_voucher_lifecycle",
+      "position": {
+        "x": 40,
+        "y": 70
+      },
+      "width": 320,
+      "height": 250,
+      "data": {
+        "label": "Phase 1: Catalog & Tier Pricing\n\n• GET /reward/v1/vouchers\n• Calculates coin price vs cash price\n• Enforces category & user tier limits\n• Checks active voucher inventory",
+        "shape": "rounded",
+        "fill": "#eff6ff",
+        "stroke": "#3b82f6",
+        "textColor": "#1e3a8a",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "step2_hold",
+      "type": "shape",
+      "parentId": "frame_voucher_lifecycle",
+      "position": {
+        "x": 420,
+        "y": 70
+      },
+      "width": 320,
+      "height": 250,
+      "data": {
+        "label": "Phase 2: 2-Phase Commit (HOLD)\n\n• POST /reward/v1/burn/initiate\n• Redis Mutex locks customer coin bucket\n• Deducts balance & creates status='HOLD'\n• Issues burnTransactionId (15-min TTL)\n• Safe against race conditions & double-spends",
+        "shape": "rounded",
+        "fill": "#fef3c7",
+        "stroke": "#f59e0b",
+        "textColor": "#78350f",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "step3_payment",
+      "type": "shape",
+      "parentId": "frame_voucher_lifecycle",
+      "position": {
+        "x": 800,
+        "y": 70
+      },
+      "width": 320,
+      "height": 250,
+      "data": {
+        "label": "Phase 3: Gateway Payment\n\n• Airpay / PayU checkout for split cash\n• Webhook receives payment signature\n• If Payment Fails / Aborted:\n  POST /reward/v1/burn/:id/cancel\n  Coins instantly refunded back to user",
+        "shape": "rounded",
+        "fill": "#f3e8ff",
+        "stroke": "#a855f7",
+        "textColor": "#581c87",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "step4_commit",
+      "type": "shape",
+      "parentId": "frame_voucher_lifecycle",
+      "position": {
+        "x": 1180,
+        "y": 70
+      },
+      "width": 320,
+      "height": 250,
+      "data": {
+        "label": "Phase 4: Coin Commit & Voucher Fetch\n\n• POST /reward/v1/burn/:id/convert-hold-to-spent\n• Status flips: 'HOLD' -> 'SPENT'\n• Calls Qwikcilver / Pine Labs Gift API\n• Real-time card activation & PIN issue\n• Generates Invoice & GST document",
+        "shape": "rounded",
+        "fill": "#ecfdf5",
+        "stroke": "#10b981",
+        "textColor": "#064e3b",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "step5_delivery",
+      "type": "shape",
+      "parentId": "frame_voucher_lifecycle",
+      "position": {
+        "x": 1560,
+        "y": 70
+      },
+      "width": 340,
+      "height": 250,
+      "data": {
+        "label": "Phase 5: Encryption & Delivery\n\n• AES-256 PIN encryption saved in:\n  tbl_customer_rewards & tbl_vouchers\n• Instant WhatsApp & SMS via Gupshup\n• Real-time in-app voucher card display\n• Push notification & CleverTap sync",
+        "shape": "rounded",
+        "fill": "#fdf2f8",
+        "stroke": "#ec4899",
+        "textColor": "#831843",
+        "fontSize": 12
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "type": "labeled",
+      "source": "node_user",
+      "target": "node_mobile_app",
+      "sourceHandle": "b",
+      "targetHandle": "t",
+      "animated": false,
+      "data": {
+        "label": "Tap / View Vouchers",
+        "pathType": "smoothstep",
+        "color": "#0ea5e9",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#0ea5e9",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e2",
+      "type": "labeled",
+      "source": "node_mobile_app",
+      "target": "node_cdn_waf",
+      "sourceHandle": "b",
+      "targetHandle": "t",
+      "animated": false,
+      "data": {
+        "label": "HTTPS / TLS 1.3",
+        "pathType": "smoothstep",
+        "color": "#0ea5e9",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#0ea5e9",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e3",
+      "type": "labeled",
+      "source": "node_cdn_waf",
+      "target": "node_alb",
+      "sourceHandle": "b",
+      "targetHandle": "t",
+      "animated": false,
+      "data": {
+        "label": "Reverse Proxy",
+        "pathType": "smoothstep",
+        "color": "#0ea5e9",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#0ea5e9",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e4",
+      "type": "labeled",
+      "source": "node_alb",
+      "target": "node_core_gw",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "/api/v1/* Routing",
+        "pathType": "smoothstep",
+        "color": "#3b82f6",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#3b82f6",
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "e5",
+      "type": "labeled",
+      "source": "node_core_gw",
+      "target": "node_checkout_ctrl",
+      "sourceHandle": "b",
+      "targetHandle": "t",
+      "animated": false,
+      "data": {
+        "label": "Authenticated Request",
+        "pathType": "smoothstep",
+        "color": "#3b82f6",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#3b82f6",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e6",
+      "type": "labeled",
+      "source": "node_checkout_ctrl",
+      "target": "node_customer_db",
+      "sourceHandle": "b",
+      "targetHandle": "t",
+      "animated": false,
+      "data": {
+        "label": "SQL (Users/Orders)",
+        "pathType": "smoothstep",
+        "color": "#3b82f6",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#3b82f6",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e7",
+      "type": "labeled",
+      "source": "node_checkout_ctrl",
+      "target": "node_customer_redis",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "Cache / JWT",
+        "pathType": "smoothstep",
+        "color": "#64748b",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#64748b",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e8",
+      "type": "labeled",
+      "source": "node_checkout_ctrl",
+      "target": "node_bridge_service",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "Invoke Service Bridge",
+        "pathType": "smoothstep",
+        "color": "#3b82f6",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#3b82f6",
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "e9",
+      "type": "labeled",
+      "source": "node_bridge_service",
+      "target": "node_reward_bridge_api",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": true,
+      "data": {
+        "label": "Internal mTLS HTTP (Port 3333)",
+        "pathType": "smoothstep",
+        "color": "#8b5cf6",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2.5
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#8b5cf6",
+        "width": 13,
+        "height": 13
+      }
+    },
+    {
+      "id": "e10",
+      "type": "labeled",
+      "source": "node_reward_bridge_api",
+      "target": "node_voucher_engine",
+      "sourceHandle": "b",
+      "targetHandle": "t",
+      "animated": false,
+      "data": {
+        "label": "Voucher Purchases",
+        "pathType": "smoothstep",
+        "color": "#8b5cf6",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#8b5cf6",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e11",
+      "type": "labeled",
+      "source": "node_reward_bridge_api",
+      "target": "node_coin_engine",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "Balance & Summary",
+        "pathType": "smoothstep",
+        "color": "#8b5cf6",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#8b5cf6",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e12",
+      "type": "labeled",
+      "source": "node_voucher_engine",
+      "target": "node_coin_engine",
+      "sourceHandle": "r",
+      "targetHandle": "b",
+      "animated": false,
+      "data": {
+        "label": "Deduct / Hold Coins",
+        "pathType": "smoothstep",
+        "color": "#8b5cf6",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#8b5cf6",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e13",
+      "type": "labeled",
+      "source": "node_voucher_engine",
+      "target": "node_ledger_engine",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "Ledger Journal Entry",
+        "pathType": "smoothstep",
+        "color": "#8b5cf6",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#8b5cf6",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e14",
+      "type": "labeled",
+      "source": "node_voucher_engine",
+      "target": "node_reward_db",
+      "sourceHandle": "b",
+      "targetHandle": "t",
+      "animated": false,
+      "data": {
+        "label": "ACID Transaction",
+        "pathType": "smoothstep",
+        "color": "#8b5cf6",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#8b5cf6",
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "e15",
+      "type": "labeled",
+      "source": "node_coin_engine",
+      "target": "node_reward_redis",
+      "sourceHandle": "b",
+      "targetHandle": "t",
+      "animated": false,
+      "data": {
+        "label": "Distributed Mutex Lock",
+        "pathType": "smoothstep",
+        "color": "#dc2626",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#dc2626",
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "e16",
+      "type": "labeled",
+      "source": "node_reward_cron",
+      "target": "node_reward_db",
+      "sourceHandle": "l",
+      "targetHandle": "b",
+      "animated": false,
+      "data": {
+        "label": "Reconcile Stuck Holds",
+        "pathType": "smoothstep",
+        "color": "#64748b",
+        "arrows": "end",
+        "strokeStyle": "dashed",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#64748b",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e17",
+      "type": "labeled",
+      "source": "node_checkout_ctrl",
+      "target": "node_kafka",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": true,
+      "data": {
+        "label": "Publish: booking_completed",
+        "pathType": "smoothstep",
+        "color": "#f59e0b",
+        "arrows": "end",
+        "strokeStyle": "dashed",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#f59e0b",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e18",
+      "type": "labeled",
+      "source": "node_kafka",
+      "target": "node_reward_worker",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "Consume Booking Events",
+        "pathType": "smoothstep",
+        "color": "#f59e0b",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#f59e0b",
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "e19",
+      "type": "labeled",
+      "source": "node_reward_worker",
+      "target": "node_coin_engine",
+      "sourceHandle": "l",
+      "targetHandle": "r",
+      "animated": false,
+      "data": {
+        "label": "Accrue Earn Coins",
+        "pathType": "smoothstep",
+        "color": "#8b5cf6",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#8b5cf6",
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "e20",
+      "type": "labeled",
+      "source": "node_batch_cron",
+      "target": "node_reward_db",
+      "sourceHandle": "l",
+      "targetHandle": "r",
+      "animated": false,
+      "data": {
+        "label": "Expire Lapsed Coins",
+        "pathType": "smoothstep",
+        "color": "#f59e0b",
+        "arrows": "end",
+        "strokeStyle": "dashed",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#f59e0b",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e21",
+      "type": "labeled",
+      "source": "node_checkout_ctrl",
+      "target": "node_payment_gw",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "Collect Cash Portion",
+        "pathType": "smoothstep",
+        "color": "#10b981",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#10b981",
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "e22",
+      "type": "labeled",
+      "source": "node_voucher_engine",
+      "target": "node_qwikcilver",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": true,
+      "data": {
+        "label": "Issue Gift Card & PIN",
+        "pathType": "smoothstep",
+        "color": "#10b981",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#10b981",
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "e23",
+      "type": "labeled",
+      "source": "node_voucher_engine",
+      "target": "node_kms_encryption",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "AES-256 Encrypt PIN",
+        "pathType": "smoothstep",
+        "color": "#10b981",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#10b981",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e24",
+      "type": "labeled",
+      "source": "node_voucher_engine",
+      "target": "node_gupshup_whatsapp",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "Send WhatsApp Card",
+        "pathType": "smoothstep",
+        "color": "#10b981",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#10b981",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "e25",
+      "type": "labeled",
+      "source": "node_reward_bridge_api",
+      "target": "node_clevertap",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "Burn / Earn Analytics",
+        "pathType": "smoothstep",
+        "color": "#64748b",
+        "arrows": "end",
+        "strokeStyle": "dotted",
+        "strokeWidth": 1.75
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#64748b",
+        "width": 18,
+        "height": 18
+      }
+    },
+    {
+      "id": "step_e1",
+      "type": "labeled",
+      "source": "step1_browse",
+      "target": "step2_hold",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "1. User Selects & Initiates",
+        "pathType": "smoothstep",
+        "color": "#ec4899",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2.5
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#ec4899",
+        "width": 13,
+        "height": 13
+      }
+    },
+    {
+      "id": "step_e2",
+      "type": "labeled",
+      "source": "step2_hold",
+      "target": "step3_payment",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "2. Hold Active (15m TTL)",
+        "pathType": "smoothstep",
+        "color": "#ec4899",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2.5
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#ec4899",
+        "width": 13,
+        "height": 13
+      }
+    },
+    {
+      "id": "step_e3",
+      "type": "labeled",
+      "source": "step3_payment",
+      "target": "step4_commit",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "3. Payment Success Callback",
+        "pathType": "smoothstep",
+        "color": "#ec4899",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2.5
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#ec4899",
+        "width": 13,
+        "height": 13
+      }
+    },
+    {
+      "id": "step_e4",
+      "type": "labeled",
+      "source": "step4_commit",
+      "target": "step5_delivery",
+      "sourceHandle": "r",
+      "targetHandle": "l",
+      "animated": false,
+      "data": {
+        "label": "4. Voucher Issued & Locked",
+        "pathType": "smoothstep",
+        "color": "#ec4899",
+        "arrows": "end",
+        "strokeStyle": "solid",
+        "strokeWidth": 2.5
+      },
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#ec4899",
+        "width": 13,
+        "height": 13
+      }
+    }
+  ],
+  "canvas": {
+    "color": "#f8fafc"
+  }
+}

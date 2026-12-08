@@ -1,0 +1,8 @@
+/customer/v1/personal-loan:
+  get:
+    tags:
+      - Personal Loan
+    summary: get personal loan details
+    responses:
+      200:
+        description: Success

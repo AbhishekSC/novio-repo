@@ -1,0 +1,27 @@
+# trivy.yaml
+scan:
+  scanners:
+    - vuln
+    - secret
+    - misconfig
+
+pkg:
+  types:
+    - os
+    - library
+
+severity:
+  - CRITICAL
+  - HIGH
+
+exit-code: 1
+ignorefile: .trivyignore # only keep this if the file exists
+
+format: table
+timeout: 5m
+
+skip-dirs:
+  - node_modules/**/test
+  - coverage
+  - dist
+  - build

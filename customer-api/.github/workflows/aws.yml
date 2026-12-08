@@ -1,0 +1,71 @@
+name: main
+
+on:
+  workflow_dispatch:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted
+    env:
+      GITHUB_BRANCH: ${{ github.ref_name }}-${{ github.sha }}
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        role-to-assume: ${{ vars.AWS_ROLE_ARN_PROD_NOVIO }}
+        aws-region: ${{ vars.AWS_REGION_PROD }}
+    
+    - name: Login to ECR
+      id: ecr
+      uses: aws-actions/amazon-ecr-login@v2
+
+    - name: Build Docker image
+      env:
+        IMAGE_TAG: ${{ env.GITHUB_BRANCH }}
+      run: |
+        docker build -t ${{ vars.AWS_ECR_REPOSITORY_PROD_NOVIO }}:$IMAGE_TAG -f docker/novio-api.Dockerfile .
+    
+    - name: Tag and push to ECR
+      env:
+        IMAGE_TAG: ${{ env.GITHUB_BRANCH }}
+      run: |
+        docker tag ${{ vars.AWS_ECR_REPOSITORY_PROD_NOVIO }}:$IMAGE_TAG ${{ steps.ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_PROD_NOVIO }}:$IMAGE_TAG
+        docker push ${{ steps.ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_PROD_NOVIO }}:$IMAGE_TAG
+
+        git clone https://${{ secrets.GIT_OPS_GITHUB_TOKEN }}@github.com/credilio/gitops.git
+
+        cd gitops
+        ls
+        git checkout aws-prod
+
+        git config user.name "$GITHUB_ACTOR"
+        git config user.email "$GITHUB_ACTOR@wohlig.com"
+
+        yq e '.image.name = "'${{ steps.ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_PROD_NOVIO }}'"' -i novio-api/values.yaml
+        yq e '.image.tag = "'${{ env.GITHUB_BRANCH }}'"' -i novio-api/values.yaml
+
+        yq e '.image.name = "'${{ steps.ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_PROD_NOVIO }}'"' -i novio-consumer/values.yaml
+        yq e '.image.tag = "'${{ env.GITHUB_BRANCH }}'"' -i novio-consumer/values.yaml
+
+        yq e '.image.name = "'${{ steps.ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_PROD_NOVIO }}'"' -i novio-cron/values.yaml
+        yq e '.image.tag = "'${{ env.GITHUB_BRANCH }}'"' -i novio-cron/values.yaml
+
+        git add .
+        git commit --allow-empty -m "updating newer image"
+        git push --set-upstream origin aws-prod
+    
+    - name: Verify deployment
+      env:
+        IMAGE_TAG: ${{ env.GITHUB_BRANCH }}
+      run: |
+        echo "Image pushed to ECR: ${{ steps.ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_PROD_NOVIO }}:$IMAGE_TAG"

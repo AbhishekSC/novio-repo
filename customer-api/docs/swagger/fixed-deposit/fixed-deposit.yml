@@ -1,0 +1,10 @@
+paths:
+  /customer/v1/fixed-deposit/home:
+    get:
+      tags:
+        - fixed-deposit
+      summary: Fetch fixed deposit data on the landing page
+      responses:
+        200:
+          description: Success
+

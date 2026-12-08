@@ -1,0 +1,118 @@
+<mjml>
+  @include(`${commonPath}/head.edge`)
+  <mj-body background-color="#f9f9f9">
+    @include(`${commonPath}/header.edge`)
+    <mj-section background-color="#ffffff" border="1px solid #dddddd" border-top="0" padding="20px 10px 10px 10px">
+      <mj-column>
+        <mj-text font-size="16px" font-weight="bold" color="{{ status === 'success' ? '#5cb85c' : '#d9534f' }}">
+          DCB Earn Rewards Processing {{ status === 'success' ? 'Completed' : 'Failed' }}
+        </mj-text>
+        
+        <mj-text padding-top="20px">
+          <strong>File Name:</strong> {{ fileName }}
+        </mj-text>
+        
+        <mj-text>
+          <strong>Reporting Date:</strong> {{ reportingDate }}
+        </mj-text>
+        
+        <mj-text>
+          <strong>Processing Status:</strong> {{ processingStatus }}
+        </mj-text>
+        
+        <mj-text>
+          <strong>Processed At:</strong> {{ processedAt }}
+        </mj-text>
+        
+        @if(errorAt)
+        <mj-text>
+          <strong>Error At:</strong> {{ errorAt }}
+        </mj-text>
+        @endif
+        
+        @if(errorType)
+        <mj-divider border-color="#dddddd" border-width="1px" padding="20px 0"></mj-divider>
+        
+        <mj-text font-size="15px" font-weight="bold" color="#d9534f">
+          File Extraction Error
+        </mj-text>
+        
+        <mj-text>
+          <strong>Error Type:</strong> {{ errorTypeLabel }}
+        </mj-text>
+        
+        @if(errorMessage)
+        <mj-text>
+          <strong>Error Message:</strong> {{ errorMessage }}
+        </mj-text>
+        @endif
+
+        @if(errorDescription)
+        <mj-text color="#666666" font-style="italic">
+          {{ errorDescription }}
+        </mj-text>
+        @endif
+
+        @if(errorDetails)
+        <mj-text font-family="monospace" font-size="12px" background-color="#f5f5f5" padding="10px">
+          <pre style="white-space: pre-wrap; word-wrap: break-word;">{{ errorDetails }}</pre>
+        </mj-text>
+        @endif
+        @endif
+        
+        @if(totalRecords > 0)
+        <mj-divider border-color="#dddddd" border-width="1px" padding="20px 0"></mj-divider>
+        
+        <mj-text font-size="15px" font-weight="bold">
+          Processing Summary
+        </mj-text>
+        
+        <mj-text>
+          <strong>Total Records:</strong> {{ totalRecords }}
+        </mj-text>
+        
+        <mj-text>
+          <strong>Valid Records:</strong> {{ validRecords }}
+        </mj-text>
+        
+        <mj-text>
+          <strong>Invalid Records:</strong> {{ invalidRecords }}
+        </mj-text>
+        
+        <mj-text>
+          <strong>Processed Successfully:</strong> {{ processedRecords }}
+        </mj-text>
+        
+        <mj-text>
+          <strong>Processing Errors:</strong> {{ errorRecords }}
+        </mj-text>
+        
+        <mj-text>
+          <strong>Pending Processing:</strong> {{ pendingRecords }}
+        </mj-text>
+        @endif
+        
+        @if(errorDetails && !errorType)
+        <mj-divider border-color="#dddddd" border-width="1px" padding="20px 0"></mj-divider>
+        
+        <mj-text font-size="15px" font-weight="bold" color="#d9534f">
+          Error Details
+        </mj-text>
+        
+        <mj-text font-family="monospace" font-size="12px" background-color="#f5f5f5" padding="10px">
+          <pre style="white-space: pre-wrap; word-wrap: break-word;">{{ errorDetails }}</pre>
+        </mj-text>
+        @endif
+        
+        @if(totalRecords > 0)
+        <mj-divider border-color="#dddddd" border-width="1px" padding="20px 0"></mj-divider>
+        
+        <mj-text>
+          Please find the detailed processing report attached to this email.
+        </mj-text>
+        @endif
+      </mj-column>
+    </mj-section>
+    @include(`${commonPath}/footer.edge`)
+  </mj-body>
+</mjml>
